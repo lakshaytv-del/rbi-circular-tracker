@@ -26,6 +26,22 @@ export function passcodeOk(given, expected) {
   return timingSafeEqual(digest(given), digest(expected));
 }
 
+/**
+ * Wrong passcodes per address: after `max` misses in `windowMs`, that address is refused until the
+ * window passes. Per running copy of the function, like the daily cap.
+ */
+export function guessLimiter({ max = 8, windowMs = 60 * 60 * 1000 } = {}) {
+  const misses = new Map();
+  const live = (ip, now) => (misses.get(ip) ?? []).filter((t) => now - t < windowMs);
+  return {
+    blocked(ip, now = Date.now()) { return live(ip, now).length >= max; },
+    miss(ip, now = Date.now()) {
+      misses.set(ip, [...live(ip, now), now]);
+      if (misses.size > 5000) misses.delete(misses.keys().next().value); // keep memory bounded
+    },
+  };
+}
+
 /** Calls made today (IST), per running copy of the function. */
 export function dailyCounter() {
   let day = null, used = 0;
@@ -44,6 +60,8 @@ export function dailyCounter() {
 async function fetchRbiPage(id) {
   const res = await fetch(RBI_PAGE(id), { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`RBI site answered HTTP ${res.status}`);
+  // A redirect must not take the function off RBI's own site.
+  if (res.url && !/^https:\/\/(www\.)?rbi\.org\.in\//i.test(res.url)) throw new Error('RBI page redirected off rbi.org.in');
   return res.text();
 }
 
@@ -78,10 +96,12 @@ export function guessTitle(text) {
  */
 export async function handleExplain(body, {
   env = process.env, cfg = loadConfig(env), client, counter, fetchPage = fetchRbiPage, fetchFn = fetch, findSaved = savedRow,
-  now = new Date(), wait = (ms) => new Promise((r) => setTimeout(r, ms)),
+  now = new Date(), wait = (ms) => new Promise((r) => setTimeout(r, ms)), limiter, ip = 'unknown',
 } = {}) {
   if (!env.EXPLAIN_PASSCODE) return json(503, { error: 'The explainer is switched off: set EXPLAIN_PASSCODE in Vercel.' });
+  if (limiter?.blocked(ip, now.getTime())) return json(429, { error: 'Too many wrong passcodes. Try again in an hour.' });
   if (!passcodeOk(body?.passcode, env.EXPLAIN_PASSCODE)) {
+    limiter?.miss(ip, now.getTime());
     await wait(800); // slows guessing
     return json(401, { error: 'Wrong passcode.' });
   }
@@ -135,6 +155,7 @@ export async function handleExplain(body, {
     });
   } catch (e) {
     const quota = e.quota ? ' The free daily quota may be used up.' : '';
-    return json(502, { error: `${cfg.label} couldn't explain this one.${quota}`, detail: String(e.message).slice(0, 200) });
+    console.error('explain failed:', String(e.message).slice(0, 300)); // details stay in Vercel's logs, not the browser
+    return json(502, { error: `${cfg.label} couldn't explain this one.${quota}` });
   }
 }

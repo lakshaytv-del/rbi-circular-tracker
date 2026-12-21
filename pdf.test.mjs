@@ -45,6 +45,8 @@ test('only RBI\'s own PDF host is fetched', async () => {
   assert.equal(isRbiPdf('https://rbidocs.rbi.org.in.evil.example/rdocs/notification/PDFs/AB12.PDF'), false);
   await assert.rejects(fetchPdfText('https://evil.example/x.PDF', { fetchFn: pdfFetch() }), /not an RBI PDF/);
   await assert.rejects(fetchPdfText(PDF_URL, { fetchFn: pdfFetch(Buffer.from('<html>')) }), /not a PDF/);
+  const redirected = async () => ({ ok: true, status: 200, url: 'https://evil.example/x.PDF', headers: new Map(), arrayBuffer: async () => PDF });
+  await assert.rejects(fetchPdfText(PDF_URL, { fetchFn: redirected }), /redirected off/);
 });
 
 test('page text wins when the PDF says no more, and a failed fetch keeps the page text', async () => {
