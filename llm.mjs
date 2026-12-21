@@ -28,9 +28,18 @@ export class QuotaError extends Error {
   constructor(message) { super(message); this.quota = true; }
 }
 
+/** The provider's key: from cfg.keyEnv, or from another name listed in cfg.keyEnvAlso (e.g. GEMINI_API_RBI). */
+export function apiKey(cfg, env = process.env) {
+  for (const name of [cfg.keyEnv, ...(cfg.keyEnvAlso ?? [])]) {
+    const v = env[name]?.trim();
+    if (v) return v;
+  }
+  return null;
+}
+
 /** The client for cfg.provider, or null when its key isn't set (the job then runs on rules alone). */
 export async function createClient(cfg, env = process.env) {
-  const key = env[cfg.keyEnv]?.trim();
+  const key = apiKey(cfg, env);
   if (!key) return null;
   const mod = await import(`./providers/${cfg.provider}.mjs`);
   return mod.createClient(key);

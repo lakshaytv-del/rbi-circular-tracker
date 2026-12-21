@@ -41,7 +41,7 @@ Action items in the email carry the model's reason, what changed, the effective 
 
 ## Turning on AI scoring
 
-Create a free Gemini API key in Google AI Studio (no card needed) and add it as the repository secret `GEMINI_API_KEY`. Without it the job runs on the rules alone, as before. Turning it on re-sends nothing: circulars already emailed stay emailed.
+Create a free Gemini API key in Google AI Studio (no card needed) and add it as the repository secret `GEMINI_API_KEY` (the name `GEMINI_API_RBI` works too). Without it the job runs on the rules alone, as before. Turning it on re-sends nothing: circulars already emailed stay emailed.
 
 To switch provider or model without a code edit, set the repository variables `RADAR_PROVIDER` (`gemini` or `anthropic`) and `RADAR_MODEL`. Claude needs the `ANTHROPIC_API_KEY` secret.
 
@@ -60,7 +60,7 @@ The page needs `api/explain.mjs`, a Vercel function that holds the model key, so
 Set up once:
 
 1. Sign in at vercel.com with GitHub, then **Add New > Project** and import `rbi-circular-tracker`. Leave the settings as `vercel.json` sets them.
-2. Before deploying, add environment variables: `EXPLAIN_PASSCODE` (any passcode you choose) and `GEMINI_API_KEY` (the same free key as the GitHub secret).
+2. Before deploying, add environment variables: `EXPLAIN_PASSCODE` (any passcode you choose) and `GEMINI_API_KEY` or `GEMINI_API_RBI` (the same free key as the GitHub secret).
 3. Deploy, open `https://<project>.vercel.app/explain.html` and try one of the example Ids.
 
 If you change a variable later, redeploy for it to take effect.
