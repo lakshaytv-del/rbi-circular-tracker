@@ -13,7 +13,7 @@ concurrency: daily-refresh
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20 # free-tier calls are spaced a few seconds apart
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +24,9 @@ jobs:
       - run: npm test
       - name: Fetch, score and build the page
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RADAR_PROVIDER: ${{ vars.RADAR_PROVIDER }}
           RADAR_MODEL: ${{ vars.RADAR_MODEL }}
         run: node tracker.mjs
       - name: Commit the new page

@@ -1,60 +1,53 @@
-// A stand-in for Claude, so tests and dry runs work offline and cost nothing.
-// It answers in the same shape as client.messages.parse(): scoring calls echo the rule
-// score (or a score you set per Id), explainer calls cite a paragraph that is in the text.
-
-const idOf = (params) => {
-  const text = params.messages[0].content.map((b) => b.text ?? '').join('\n');
-  return { id: Number(text.match(/RBI notification Id: (\d+)/)?.[1]), text };
-};
+// A stand-in for the AI model, so tests and dry runs work offline and cost nothing.
+// It has the same shape as the provider clients (providers/*.mjs): generate(req) resolves to
+// { output, usage }. Scoring calls echo the rule score (or a score you set per Id); explainer
+// calls cite a paragraph that is in the text.
 
 /**
  * @param {Map<number, object>} items   items by RBI Id, each with .rule from scoreItem()
  * @param {object} [opts]
- * @param {Record<number, object>} [opts.scores]  Claude's answer per Id, e.g. { 13748: { score: 5, confidence: 0.95 } }
- * @param {(params) => void} [opts.onCall]        called before each answer; throw to simulate a failure
+ * @param {Record<number, object>} [opts.scores]  the model's answer per Id, e.g. { 13748: { score: 5, confidence: 0.95 } }
+ * @param {(req) => void} [opts.onCall]          called before each answer; throw to simulate a failure
  */
 export function simulatedClient(items, { scores = {}, onCall = () => {} } = {}) {
   const calls = [];
-  const client = {
+  return {
     calls,
-    messages: {
-      async parse(params) {
-        calls.push(params);
-        onCall(params);
-        const { id, text } = idOf(params);
-        const props = params.output_config.format.schema.properties;
-        const usage = { input_tokens: Math.round(text.length / 4), output_tokens: 120 };
-        if (props.score) {
-          const item = items.get(id);
-          const s = item?.rule?.score ?? 0;
-          const answer = {
+    async generate(req) {
+      calls.push(req);
+      onCall(req);
+      const id = Number(req.text.match(/RBI notification Id: (\d+)/)?.[1]);
+      const usage = { input: Math.round((req.system.length + req.text.length) / 4), output: 120 };
+      const { explainer, ...over } = scores[id] ?? {};
+      if (req.schema.properties.score) {
+        const item = items.get(id);
+        const s = item?.rule?.score ?? 0;
+        return {
+          usage,
+          output: {
             applies_to_nbfc: item?.rule?.gate?.multiplier === 1 ? 'yes' : 'no',
             tags: [item?.rule?.topic?.tag ?? 'other'],
             score: s,
             why: `simulated: echoes the rule score of ${s}.`,
             confidence: 0.9,
-          };
-          const { explainer, ...over } = scores[id] ?? {};
-          Object.assign(answer, over);
-          return { stop_reason: 'end_turn', parsed_output: answer, usage };
-        }
-        // Explainer: cite the first numbered paragraph the text really has.
-        const para = text.match(/\n(\d{1,2}(?:\.\d{1,2})?)\.? [A-Z]/)?.[1] ?? '1';
-        return {
-          stop_reason: 'end_turn',
-          usage,
-          parsed_output: {
-            what_changed: 'Simulated explainer: no model was called.',
-            applies_to: 'As quoted in the circular.',
-            effective_date: 'not stated',
-            actions: [{ team: 'Compliance', action: 'Review the circular against current processes', para, deadline: 'not stated' }],
-            supersedes: [],
-            open_questions: [],
-            ...(scores[id]?.explainer ?? {}),
+            ...over,
           },
         };
-      },
+      }
+      // Explainer: cite the first numbered paragraph the text really has.
+      const para = req.text.match(/\n(\d{1,2}(?:\.\d{1,2})?)\.? [A-Z]/)?.[1] ?? '1';
+      return {
+        usage,
+        output: {
+          what_changed: 'Simulated explainer: no model was called.',
+          applies_to: 'As quoted in the circular.',
+          effective_date: 'not stated',
+          actions: [{ team: 'Compliance', action: 'Review the circular against current processes', para, deadline: 'not stated' }],
+          supersedes: [],
+          open_questions: [],
+          ...(explainer ?? {}),
+        },
+      };
     },
   };
-  return client;
 }

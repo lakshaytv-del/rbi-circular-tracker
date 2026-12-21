@@ -12,11 +12,11 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const day = (iso) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]}`;
 
-/** The band the email goes by: Claude and rules combined (score-llm.mjs), or rules alone in older data. */
+/** The band the email goes by: the model and rules combined (score-llm.mjs), or rules alone in older data. */
 export function level(c) { return c.band ?? (c.alert ? 'act' : c.score >= 30 ? 'look' : c.score >= 10 ? 'low' : 'none'); }
 const scoreOf = (c) => c.final ?? c.score;
 
-/** Lines under an item: Claude's reason for Action and attention items, and the explainer for Action items. */
+/** Lines under an item: the model's reason for Action and attention items, and the explainer for Action items. */
 function details(c, key) {
   const out = [];
   if (key === 'low') return out;
@@ -66,14 +66,16 @@ export function buildSummary(data, state, trackerUrl = '') {
     const t = `${none === fresh.length ? 'All' : 'The other'} ${none} scored under 10, so unlikely to affect an NBFC.`.replace('All 1 scored', 'It scored').replace('other 1 scored', 'other one scored');
     text.push('', t); html.push(`<p>${esc(t)}</p>`);
   }
+  const ai = data.ai ?? data.claude; // data.claude: written before the provider became a choice
+  const label = ai?.label ?? 'Claude';
   const disagree = fresh.filter((c) => c.disagreement).length;
   if (disagree) {
-    const t = `Rules and Claude disagree on ${plural(disagree, 'item')}: see the tracker.`;
+    const t = `Rules and ${label} disagree on ${plural(disagree, 'item')}: see the tracker.`;
     text.push('', t); html.push(`<p>${esc(t)}</p>`);
   }
-  const rulesOnly = data.claude?.on ? fresh.filter((c) => c.scoredBy === 'rules').length : 0;
+  const rulesOnly = ai?.on ? fresh.filter((c) => c.scoredBy === 'rules').length : 0;
   if (rulesOnly) {
-    const t = `${plural(rulesOnly, 'item')} scored by rules only, because Claude could not be reached.`;
+    const t = `${plural(rulesOnly, 'item')} scored by rules only, because ${label} ${ai.stats?.quotaHit ? "reached its free daily limit; they'll be scored on a later run" : 'could not be reached'}.`;
     text.push('', t); html.push(`<p style="color:#b42318">${esc(t)}</p>`);
   }
   if (unread.length) {
@@ -81,7 +83,7 @@ export function buildSummary(data, state, trackerUrl = '') {
     text.push('', t); html.push(`<p style="color:#b42318">${esc(t)}</p>`);
   }
   if (trackerUrl) { text.push('', `Tracker: ${trackerUrl}`); html.push(`<p><a href="${esc(trackerUrl)}">Open the tracker</a></p>`); }
-  const foot = `Labels come from ${fresh.some((c) => c.llm) ? 'Claude and fixed rules' : 'fixed rules'}. Read the original circular before acting.`;
+  const foot = `Labels come from ${fresh.some((c) => c.llm) ? `${label} and fixed rules` : 'fixed rules'}. Read the original circular before acting.`;
   text.push('', foot); html.push(`<p style="color:#666;font-size:12px">${foot}</p>`);
 
   // Ids far below the current window can't come back, so drop them to keep the file small.

@@ -1,28 +1,36 @@
-// Offline tests for the Claude step: scoring, combining with the rules, the cache, the explainer
-// and the email. Claude is simulated (simulate.mjs), so nothing is called or billed.
+// Offline tests for the AI step: scoring, combining with the rules, the cache, the explainer,
+// the Gemini client and the email. The model is simulated (simulate.mjs), so nothing is called or billed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { scoreItem, parseFeed } from './radar.mjs';
 import { combine, runLlmStep, loadConfig, scoreSystemPrompt, cachedScoreFits, textHash, pruneCache, bandOf } from './score-llm.mjs';
-import { circularContent } from './claude.mjs';
+import { circularContent, createClient, QuotaError } from './llm.mjs';
+import { createClient as geminiClient, readQuotaError } from './providers/gemini.mjs';
 import { buildSummary } from './notify.mjs';
 import { simulatedClient } from './simulate.mjs';
 import { dryRun, fixtureItems, toRow } from './dry-run.mjs';
 import { LIVE_FEED_XML, PAGE } from './fixture.mjs';
 
-const cfg = loadConfig();
+const cfg = { ...loadConfig({}), secondsBetweenCalls: 0 };
 const items = fixtureItems();
 const byId = new Map(items.map((i) => [i.rbiId, i]));
 const one = (id) => [byId.get(id)];
 const UAPA = 13748;
 const DLD = 12848; // real Digital Lending Directions, 2025
 
-test('config: Haiku 5.5 by default, overridable without a code change', () => {
-  assert.equal(cfg.model, 'claude-haiku-5-5');
-  process.env.RADAR_MODEL = 'claude-sonnet-5-5';
-  assert.equal(loadConfig().model, 'claude-sonnet-5-5');
-  delete process.env.RADAR_MODEL;
+test('config: Gemini free tier by default; Claude or another model is a config change', async () => {
+  const g = loadConfig({});
+  assert.equal(g.provider, 'gemini');
+  assert.equal(g.model, 'gemini-3.5-flash-lite');
+  assert.equal(g.keyEnv, 'GEMINI_API_KEY');
+  const a = loadConfig({ RADAR_PROVIDER: 'anthropic' });
+  assert.equal(a.model, 'claude-haiku-5-5');
+  assert.equal(a.keyEnv, 'ANTHROPIC_API_KEY');
+  assert.equal(loadConfig({ RADAR_MODEL: 'gemini-3.5-flash' }).model, 'gemini-3.5-flash');
+  assert.throws(() => loadConfig({ RADAR_PROVIDER: 'nope' }), /Unknown provider/);
+  assert.equal(await createClient(g, {}), null, 'no key, no client: rules only');
+  assert.equal(typeof (await createClient(g, { GEMINI_API_KEY: 'k' })).generate, 'function');
 });
 
 test('the scoring prompt carries the profile and rubric, with no placeholders left', () => {
@@ -32,26 +40,26 @@ test('the scoring prompt carries the profile and rubric, with no placeholders le
   assert.ok(!p.includes('{{'));
 });
 
-test('combine: Claude score is final, with a hard-rule floor and a low-confidence bump', () => {
+test('combine: the model score is final, with a hard-rule floor and a low-confidence bump', () => {
   assert.deepEqual(combine({ score: 20, hardRule: false }, { score: 70, confidence: 0.9 }).band, 'act');
   const floored = combine({ score: 72, hardRule: true }, { score: 40, confidence: 0.9 });
   assert.equal(floored.final, 60);
   assert.deepEqual(floored.adjust, ['hard_rule_floor']);
   const unsure = combine({ score: 10, hardRule: false }, { score: 35, confidence: 0.4 });
-  assert.equal(unsure.band, 'act', 'look moves up to act when Claude is unsure');
+  assert.equal(unsure.band, 'act', 'look moves up to act when the model is unsure');
   assert.equal(combine({ score: 0, hardRule: false }, { score: 4, confidence: 0.5 }).band, 'low');
   assert.equal(combine({ score: 0, hardRule: false }, { score: 90, confidence: 0.3 }).adjust.length, 0, 'act has no band above');
 });
 
-test('combine: a gap of 30 or more is a disagreement; no Claude score means rules only', () => {
-  assert.deepEqual(combine({ score: 35, hardRule: false }, { score: 3, confidence: 0.95 }).disagreement, { rule: 35, claude: 3, gap: 32 });
+test('combine: a gap of 30 or more is a disagreement; no model score means rules only', () => {
+  assert.deepEqual(combine({ score: 35, hardRule: false }, { score: 3, confidence: 0.95 }).disagreement, { rule: 35, ai: 3, gap: 32 });
   assert.equal(combine({ score: 35, hardRule: false }, { score: 10, confidence: 0.95 }).disagreement, undefined);
   assert.deepEqual(combine({ score: 72, hardRule: true }, null), { final: 72, band: 'act', scoredBy: 'rules', adjust: [] });
   assert.equal(combine({ score: 45, hardRule: true }, null).final, 60);
   assert.equal(bandOf(59), 'look');
 });
 
-test('Claude is called once per Id: the second run reads everything from the cache', async () => {
+test('the model is called once per Id: the second run reads everything from the cache', async () => {
   const client = simulatedClient(byId);
   const cache = {};
   const first = await runLlmStep(items, { client, cfg, cache });
@@ -73,29 +81,29 @@ test('a new prompt version or model rescores; the same circular read from its ow
   assert.ok(cachedScoreFits(cache[UAPA], fromPage, cfg), 'feed text vs page text: layout only');
   assert.ok(!cachedScoreFits(cache[UAPA], { ...item, bodyText: item.bodyText + ' Corrigendum.' }, cfg), 'RBI edited the text');
   assert.ok(!cachedScoreFits(cache[UAPA], item, { ...cfg, scorePrompt: 'prompts/score-v2.md' }));
-  assert.ok(!cachedScoreFits(cache[UAPA], item, { ...cfg, model: 'claude-sonnet-5-5' }));
+  assert.ok(!cachedScoreFits(cache[UAPA], item, { ...cfg, model: 'gemini-3.5-flash' }));
   assert.equal(textHash('a  b\n c'), textHash('a b c'));
 });
 
-test('Claude failing twice falls back to the rules for that item only', async () => {
-  const client = simulatedClient(byId, { onCall: (p) => { if (p.messages[0].content.at(-1).text.includes(`Id: ${DLD}`)) throw new Error('HTTP 529 overloaded'); } });
+test('the model failing twice falls back to the rules for that item only', async () => {
+  const client = simulatedClient(byId, { onCall: (r) => { if (r.text.includes(`Id: ${DLD}`)) throw new Error('HTTP 529 overloaded'); } });
   const log = [];
   const { results, stats } = await runLlmStep([...one(DLD), ...one(UAPA)], { client, cfg, cache: {}, log: (l) => log.push(l) });
-  assert.equal(client.calls.filter((p) => p.messages[0].content.at(-1).text.includes(`Id: ${DLD}`)).length, 2, 'retried once');
+  assert.equal(client.calls.filter((r) => r.text.includes(`Id: ${DLD}`)).length, 2, 'retried once');
   assert.equal(stats.failed, 1);
   const r = results.get(DLD);
   assert.equal(r.scoredBy, 'rules');
   assert.equal(r.band, 'act', 'Digital Lending still alerts on the rule score');
-  assert.equal(results.get(UAPA).scoredBy, 'claude');
-  assert.match(log[0], /could not score 12848: HTTP 529/);
+  assert.equal(results.get(UAPA).scoredBy, 'ai');
+  assert.match(log[0], /gemini: could not score 12848: HTTP 529/);
 });
 
-test('a refusal or an out-of-range score counts as a failure', async () => {
+test('an empty reply or an out-of-range score counts as a failure', async () => {
   let n = 0;
-  const refusing = simulatedClient(byId);
-  const parse = refusing.messages.parse;
-  refusing.messages.parse = async (p) => (n++ === 0 ? { stop_reason: 'refusal', parsed_output: null } : parse(p));
-  assert.equal((await runLlmStep(one(UAPA), { client: refusing, cfg, cache: {} })).stats.scored, 1, 'the retry succeeds');
+  const empty = simulatedClient(byId);
+  const gen = empty.generate;
+  empty.generate = async (r) => (n++ === 0 ? { output: null } : gen(r));
+  assert.equal((await runLlmStep(one(UAPA), { client: empty, cfg, cache: {} })).stats.scored, 1, 'the retry succeeds');
   const bad = simulatedClient(byId, { scores: { [UAPA]: { score: 140 } } });
   const r = await runLlmStep(one(UAPA), { client: bad, cfg, cache: {} });
   assert.equal(r.stats.failed, 1);
@@ -132,23 +140,75 @@ test('Action items only are explained, within the per-run limits', async () => {
   assert.equal(client.calls.length, 3);
 });
 
-test('the prompt sees the header and a cut text; a stub links the PDF', () => {
-  const [block] = circularContent(byId.get(DLD), 1000);
-  assert.match(block.text, /RBI notification Id: 12848\nTitle: Reserve Bank of India \(Digital Lending\) Directions, 2025/);
-  assert.match(block.text, /cut at 1000 characters/);
+test('the prompt sees the header and a cut text; a stub carries the PDF link', () => {
+  const c = circularContent(byId.get(DLD), 1000);
+  assert.match(c.text, /RBI notification Id: 12848\nTitle: Reserve Bank of India \(Digital Lending\) Directions, 2025/);
+  assert.match(c.text, /cut at 1000 characters/);
+  assert.equal(c.pdf, null);
   const stub = circularContent({ rbiId: 1, title: 't', bodyText: 'short', pdf: 'https://rbidocs.rbi.org.in/rdocs/notification/PDFs/X.PDF' }, 1000);
-  assert.equal(stub[0].type, 'document');
+  assert.match(stub.pdf, /X\.PDF$/);
 });
 
-test('the request: the chosen model, structured output and a cached system prompt', async () => {
-  const client = simulatedClient(byId);
-  await runLlmStep(one(UAPA), { client, cfg, cache: {} });
-  const p = client.calls[0];
-  assert.equal(p.model, 'claude-haiku-5-5');
-  assert.equal(p.output_config.format.type, 'json_schema');
-  assert.equal(p.output_config.effort, cfg.effort);
-  assert.equal(p.system[0].cache_control.type, 'ephemeral');
-  assert.equal(p.thinking, undefined);
+// A stand-in for Google's API: records each request and answers from a queue.
+function fakeGemini(answers) {
+  const requests = [];
+  const fetchFn = async (url, init) => {
+    requests.push({ url, headers: init.headers, body: JSON.parse(init.body) });
+    const [status, body] = answers.shift();
+    return { ok: status === 200, status, json: async () => body };
+  };
+  const waits = [];
+  return { requests, waits, client: geminiClient('test-key', { fetchFn, wait: async (ms) => waits.push(ms) }) };
+}
+const ok = (obj) => [200, { candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(obj) }] } }], usageMetadata: { promptTokenCount: 900, candidatesTokenCount: 40, thoughtsTokenCount: 10 } }];
+const quota = (quotaId, retryDelay) => [429, { error: { code: 429, message: 'Quota exceeded', details: [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaId }] }, { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay }] } }];
+
+test('Gemini request: the model, the key in a header, a system instruction and a JSON schema', async () => {
+  const g = fakeGemini([ok({ applies_to_nbfc: 'no', tags: ['kyc_aml'], score: 4, why: 'UN list refresh.', confidence: 0.9 })]);
+  const r = await runLlmStep(one(UAPA), { client: g.client, cfg, cache: {} });
+  const req = g.requests[0];
+  assert.match(req.url, /\/v1beta\/models\/gemini-3\.5-flash-lite:generateContent$/);
+  assert.equal(req.headers['x-goog-api-key'], 'test-key');
+  assert.match(req.body.systemInstruction.parts[0].text, /NBFC/);
+  assert.equal(req.body.generationConfig.responseMimeType, 'application/json');
+  assert.deepEqual(req.body.generationConfig.responseJsonSchema.required, ['applies_to_nbfc', 'tags', 'score', 'why', 'confidence']);
+  assert.match(req.body.contents[0].parts[0].text, /RBI notification Id: 13748/);
+  assert.equal(r.results.get(UAPA).llm.score, 4);
+  assert.deepEqual([r.stats.inputTokens, r.stats.outputTokens], [900, 50]);
+});
+
+test('Gemini: a per-minute limit waits and retries; the daily free quota stops the run', async () => {
+  assert.deepEqual(readQuotaError(quota('GenerateRequestsPerDayPerProjectPerModel-FreeTier', '9663s')[1]), { daily: true, retrySeconds: 9663 });
+  const minute = fakeGemini([quota('GenerateRequestsPerMinutePerProjectPerModel-FreeTier', '12s'), ok({ applies_to_nbfc: 'no', tags: ['other'], score: 1, why: 'x', confidence: 0.9 })]);
+  assert.equal((await runLlmStep(one(UAPA), { client: minute.client, cfg, cache: {} })).stats.scored, 1);
+  assert.deepEqual(minute.waits, [13000]);
+
+  const daily = fakeGemini([ok({ applies_to_nbfc: 'yes', tags: ['digital_lending'], score: 95, why: 'x', confidence: 0.9 }), quota('GenerateRequestsPerDayPerProjectPerModel-FreeTier', '9663s')]);
+  const log = [];
+  const cache = {};
+  const r = await runLlmStep(items, { client: daily.client, cfg, cache, log: (l) => log.push(l) });
+  assert.equal(daily.requests.length, 2, 'no calls after the daily quota is used up');
+  assert.equal(r.stats.quotaHit, true);
+  assert.equal(r.stats.scored, 1);
+  assert.equal(r.stats.failed, 0);
+  assert.equal(Object.keys(cache).length, 1, 'the rest stay out of the cache, so a later run scores them');
+  assert.match(log.join('\n'), /free daily quota used up.*No more calls this run/);
+  assert.equal(r.results.get(DLD).scoredBy, 'rules');
+  assert.equal(r.results.get(DLD).band, 'act', 'the rules still catch Digital Lending');
+});
+
+test('Gemini: a blocked or cut-off reply is an error, not a score', async () => {
+  const g = fakeGemini([[200, { candidates: [{ finishReason: 'MAX_TOKENS', content: { parts: [{ text: '{' }] } }] }], [200, { promptFeedback: { blockReason: 'OTHER' } }]]);
+  const r = await runLlmStep(one(UAPA), { client: g.client, cfg, cache: {}, log: () => {} });
+  assert.equal(r.stats.failed, 1);
+  await assert.rejects(geminiClient('k', { fetchFn: async () => ({ ok: false, status: 400, json: async () => ({ error: { message: 'API key not valid' } }) }) }).generate({ model: 'm', system: 's', text: 't', schema: {} }), /HTTP 400: API key not valid/);
+  assert.ok(new QuotaError('x').quota);
+});
+
+test('free-tier pacing: calls are spaced out, the first is not delayed', async () => {
+  const waits = [];
+  await runLlmStep(items.slice(0, 3), { client: simulatedClient(byId), cfg: { ...cfg, secondsBetweenCalls: 5 }, cache: {}, sleep: async (ms) => waits.push(ms) });
+  assert.deepEqual(waits, [5000, 5000]);
 });
 
 test('email: grouped by final band, with the reason, explainer and disagreement line', async () => {
@@ -157,24 +217,26 @@ test('email: grouped by final band, with the reason, explainer and disagreement 
   assert.match(mail.text, /Action needed:\n- Reserve Bank of India \(Digital Lending\) Directions, 2025 \(8 May, score 96\)\n {2}Why: /);
   assert.match(mail.text, /What changed: Simulated explainer/);
   assert.match(mail.text, /Actions: Compliance - Review the circular against current processes \(para 1\)/);
-  assert.match(mail.text, /Rules and Claude disagree on 1 item/);
-  assert.match(mail.text, /Labels come from Claude and fixed rules/);
-  assert.equal(data.circulars.find((c) => c.id === UAPA).band, 'none', 'Claude says not relevant, so it drops out of the attention list');
+  assert.match(mail.text, /Rules and Gemini disagree on 1 item/);
+  assert.match(mail.text, /Labels come from Gemini and fixed rules/);
+  assert.equal(data.circulars.find((c) => c.id === UAPA).band, 'none', 'the model says not relevant, so it drops out of the attention list');
   assert.ok(mail.html.includes('Why:</span>'));
 });
 
-test('turning Claude on re-sends nothing that was already emailed', async () => {
+test('turning the model on re-sends nothing that was already emailed', async () => {
   const rulesOnly = items.map((i) => toRow(i, combine(i.rule, null)));
   const sent = buildSummary({ today: '2026-11-15', days: 30, circulars: rulesOnly, log: [] }, null);
   const { data } = await dryRun();
   assert.match(buildSummary(data, sent.state).subject, /nothing new/);
 });
 
-test('Claude unreachable on a run where it is on: the email says which items used rules only', () => {
+test('model unreachable or out of free quota: the email says which items used rules only', () => {
   const rows = items.slice(0, 2).map((i) => toRow(i, combine(i.rule, null)));
-  const mail = buildSummary({ today: '2026-11-15', days: 30, claude: { on: true }, circulars: rows, log: [] }, null);
-  assert.match(mail.text, /2 items scored by rules only, because Claude could not be reached\./);
-  assert.match(mail.text, /Labels come from fixed rules/);
+  const down = buildSummary({ today: '2026-11-15', days: 30, ai: { label: 'Gemini', on: true, stats: {} }, circulars: rows, log: [] }, null);
+  assert.match(down.text, /2 items scored by rules only, because Gemini could not be reached\./);
+  assert.match(down.text, /Labels come from fixed rules/);
+  const quotaMail = buildSummary({ today: '2026-11-15', days: 30, ai: { label: 'Gemini', on: true, stats: { quotaHit: true } }, circulars: rows, log: [] }, null);
+  assert.match(quotaMail.text, /because Gemini reached its free daily limit; they'll be scored on a later run\./);
 });
 
 test('cache keeps recent Ids only', () => {
@@ -186,7 +248,7 @@ test('data written by an older run (no band) still emails on the rule score', ()
   assert.match(buildSummary({ today: '2026-11-15', days: 30, circulars: old, log: [] }, null).text, /Indirect/);
 });
 
-test('the page template shows Claude\u2019s read beside the rule score', () => {
+test('the page template shows the model\u2019s read beside the rule score', () => {
   const t = readFileSync(new URL('./tracker.template.html', import.meta.url), 'utf8');
   assert.match(t, /function claudeRead\(c\)/);
   assert.match(t, /c\.band \|\| lvOf/);
