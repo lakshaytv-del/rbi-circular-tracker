@@ -31,6 +31,7 @@ test('config: Gemini free tier by default; Claude or another model is a config c
   assert.throws(() => loadConfig({ RADAR_PROVIDER: 'nope' }), /Unknown provider/);
   assert.equal(await createClient(g, {}), null, 'no key, no client: rules only');
   assert.equal(typeof (await createClient(g, { GEMINI_API_KEY: 'k' })).generate, 'function');
+  assert.equal(typeof (await createClient(g, { GEMINI_API_RBI: 'k' })).generate, 'function', 'the other key name works too');
 });
 
 test('the scoring prompt carries the profile and rubric, with no placeholders left', () => {
