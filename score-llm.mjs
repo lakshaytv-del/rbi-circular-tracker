@@ -1,15 +1,15 @@
-// Claude relevance scoring for the daily job.
+// AI relevance scoring for the daily job (Gemini on its free tier by default; Claude by config).
 // One structured-output call per new RBI Id, cached in data/llm-cache.json so nothing is
 // re-scored by accident. The fixed rules in radar.mjs stay as a floor and as the fallback:
-// if Claude can't be reached after one retry, the item keeps its rule score.
+// if the model can't be reached after one retry, or the free daily quota runs out, the item keeps its rule score.
 
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { TOPICS, THRESHOLD } from './radar.mjs';
 import { explainCircular } from './explain.mjs';
-import { here, read, loadConfig, promptVersion, callClaude, circularContent } from './claude.mjs';
+import { here, read, promptVersion, callModel } from './llm.mjs';
 
-export { loadConfig, createClient } from './claude.mjs';
+export { loadConfig, createClient } from './llm.mjs';
 
 export function scoreSystemPrompt(cfg) {
   return read(cfg.scorePrompt)
@@ -41,9 +41,10 @@ export function checkScore(o) {
 }
 
 export async function scoreCircular(client, cfg, item) {
-  const { output, usage } = await callClaude(client, cfg, {
+  const { output, usage } = await callModel(client, cfg, {
     system: scoreSystemPrompt(cfg),
-    content: circularContent(item, cfg.maxScoreChars),
+    item,
+    limit: cfg.maxScoreChars,
     schema: SCORE_SCHEMA,
     maxTokens: 8000,
     check: checkScore,
@@ -61,7 +62,7 @@ export async function scoreCircular(client, cfg, item) {
   };
 }
 
-// ---------- Combining Claude and the rules ----------
+// ---------- Combining the model and the rules ----------
 
 export const BANDS = [['act', THRESHOLD], ['look', 30], ['low', 10], ['none', 0]];
 export const bandOf = (score) => BANDS.find(([, floor]) => score >= floor)[0];
@@ -69,11 +70,11 @@ const floorOf = (band) => BANDS.find(([b]) => b === band)[1];
 const bandAbove = (band) => BANDS[Math.max(0, BANDS.findIndex(([b]) => b === band) - 1)][0];
 
 /**
- * final = Claude's score, with three guards from the spec:
+ * final = the model's score, with three guards from the spec:
  *  1. hard-rule floor: a title on a core lending topic that binds NBFCs is at least 60;
  *  2. low confidence moves the item up one band (recall before precision);
- *  3. no Claude score: the rule score is used, and the item says so.
- * A gap of 30 points or more between Claude and the rules is logged as a disagreement.
+ *  3. no model score: the rule score is used, and the item says so.
+ * A gap of 30 points or more between the model and the rules is logged as a disagreement.
  */
 export function combine(rule, llm, cfg = { lowConfidence: 0.6, disagreementGap: 30 }) {
   if (!llm) {
@@ -89,8 +90,8 @@ export function combine(rule, llm, cfg = { lowConfidence: 0.6, disagreementGap: 
   }
   const gap = Math.abs(llm.score - rule.score);
   return {
-    final, band: bandOf(final), scoredBy: 'claude', adjust,
-    ...(gap >= cfg.disagreementGap ? { disagreement: { rule: rule.score, claude: llm.score, gap } } : {}),
+    final, band: bandOf(final), scoredBy: 'ai', adjust,
+    ...(gap >= cfg.disagreementGap ? { disagreement: { rule: rule.score, ai: llm.score, gap } } : {}),
   };
 }
 
@@ -130,18 +131,32 @@ export function pruneCache(cache, windowIds) {
 
 // ---------- The step the daily job runs ----------
 
+const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 /**
- * Score every item with Claude (cache first), combine with the rules, and explain Action items.
+ * Score every item with the model (cache first), combine with the rules, and explain Action items.
  * `items` carry the rule result as `rule` ({ score, hardRule }) and their text as `bodyText`.
- * Returns { results: Map<id, fields for tracker-data.json>, cache, stats }. Never throws:
- * anything that fails falls back to the rules for that item.
+ * Calls are spaced by cfg.secondsBetweenCalls (free tiers limit requests a minute). When the
+ * provider's free daily quota runs out, the run stops calling: the rest use rules today and are
+ * scored on a later run, because they are still missing from the cache.
+ * Returns { results: Map<id, fields for tracker-data.json>, cache, stats }. Never throws.
  */
-export async function runLlmStep(items, { client, cfg = loadConfig(), cache = {}, now = new Date(), log = () => {} } = {}) {
-  const stats = { scored: 0, cached: 0, explained: 0, failed: 0, skipped: 0, inputTokens: 0, outputTokens: 0 };
+export async function runLlmStep(items, { client, cfg = loadConfig(), cache = {}, now = new Date(), log = () => {}, sleep = realSleep } = {}) {
+  const stats = { scored: 0, cached: 0, explained: 0, failed: 0, skipped: 0, quotaHit: false, inputTokens: 0, outputTokens: 0 };
   const results = new Map();
-  const add = (u) => { stats.inputTokens += (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0); stats.outputTokens += u.output_tokens ?? 0; };
+  const add = (u) => { stats.inputTokens += u.input ?? 0; stats.outputTokens += u.output ?? 0; };
   let explainBudget = cfg.maxExplainsPerRun;
   let scoreBudget = cfg.maxScoresPerRun;
+  let calls = 0;
+  const tag = cfg.provider ?? 'ai';
+  const canCall = () => client && !stats.quotaHit;
+  const pace = async () => { if (calls++ > 0 && cfg.secondsBetweenCalls) await sleep(cfg.secondsBetweenCalls * 1000); };
+  const failed = (e, what) => {
+    if (e.quota) {
+      stats.quotaHit = true;
+      log(`${tag}: ${e.message}. No more calls this run; the rest use rules and are scored on a later run.`);
+    } else log(`${tag}: could not ${what}: ${e.message}`);
+  };
 
   // Newest first, so a capped run spends its calls on today's circulars.
   for (const item of [...items].sort((a, b) => b.rbiId - a.rbiId)) {
@@ -151,26 +166,27 @@ export async function runLlmStep(items, { client, cfg = loadConfig(), cache = {}
     if (cachedScoreFits(entry, item, cfg)) {
       llm = entry.llm;
       stats.cached++;
-    } else if (!client) {
+    } else if (!canCall()) {
       stats.skipped++;
     } else if (scoreBudget <= 0) {
       stats.skipped++;
-      log(`claude: skipped ${item.rbiId}, run limit of ${cfg.maxScoresPerRun} scores reached`);
+      log(`${tag}: skipped ${item.rbiId}, run limit of ${cfg.maxScoresPerRun} scores reached`);
     } else {
       scoreBudget--;
       try {
+        await pace();
         const r = await scoreCircular(client, cfg, item);
         add(r.usage);
         llm = r.llm;
         // A new score starts a fresh entry, so an old explainer can't sit beside it.
         entry = cache[key] = {
-          llm, model: cfg.model, prompt_version: promptVersion(cfg.scorePrompt),
+          llm, provider: cfg.provider, model: cfg.model, prompt_version: promptVersion(cfg.scorePrompt),
           text_hash: textHash(item.bodyText), text_source: textSource(item), scored_at: now.toISOString(),
         };
         stats.scored++;
       } catch (e) {
-        stats.failed++;
-        log(`claude: could not score ${item.rbiId}: ${e.message}`);
+        if (!e.quota) stats.failed++; else stats.skipped++;
+        failed(e, `score ${item.rbiId}`);
       }
     }
 
@@ -180,20 +196,21 @@ export async function runLlmStep(items, { client, cfg = loadConfig(), cache = {}
     if (c.band === 'act' && llm) {
       if (cachedExplainerFits(entry, cfg)) {
         out.explainer = entry.explainer;
-      } else if (client && explainBudget > 0) {
+      } else if (canCall() && explainBudget > 0) {
         explainBudget--;
         try {
+          await pace();
           const r = await explainCircular(client, cfg, item);
           add(r.usage);
           entry.explainer = r.explainer; // null when a cited paragraph isn't in the text
           entry.explain_model = cfg.model;
           entry.explain_prompt_version = promptVersion(cfg.explainPrompt);
           entry.explained_at = now.toISOString();
-          if (!r.explainer) log(`claude: dropped the explainer for ${item.rbiId}: it cites paragraph ${r.missing.join(', ')}, not in the text`);
+          if (!r.explainer) log(`${tag}: dropped the explainer for ${item.rbiId}: it cites paragraph ${r.missing.join(', ')}, not in the text`);
           out.explainer = r.explainer;
           stats.explained++;
         } catch (e) {
-          log(`claude: could not explain ${item.rbiId}: ${e.message}`);
+          failed(e, `explain ${item.rbiId}`);
         }
       }
     }

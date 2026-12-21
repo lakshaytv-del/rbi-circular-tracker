@@ -1,6 +1,22 @@
 {
-  "model": "claude-haiku-5-5",
-  "effort": "medium",
+  "provider": "gemini",
+  "providers": {
+    "gemini": {
+      "label": "Gemini",
+      "model": "gemini-3.5-flash-lite",
+      "keyEnv": "GEMINI_API_KEY",
+      "secondsBetweenCalls": 5,
+      "note": "Free tier: no card needed, about 500 requests a day for this model (Dec 2026). Free-tier prompts may be used by Google to improve its products; the radar sends only public RBI circulars and the profile in config/."
+    },
+    "anthropic": {
+      "label": "Claude",
+      "model": "claude-haiku-5-5",
+      "keyEnv": "ANTHROPIC_API_KEY",
+      "effort": "medium",
+      "secondsBetweenCalls": 0,
+      "note": "Paid API, about $0.15 a month at this volume."
+    }
+  },
   "scorePrompt": "prompts/score-v1.md",
   "explainPrompt": "prompts/explain-v1.md",
   "maxScoreChars": 24000,

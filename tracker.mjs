@@ -83,18 +83,17 @@ for (const i of items) i.date = reliableDate(i.circularDate, i.published);
 const inWindow = items.filter((i) => i.date >= cutoff).sort((a, b) => b.rbiId - a.rbiId);
 for (const i of inWindow) i.rule = scoreItem(i);
 
-// Claude scores each circular once (cached by Id), the rules stay as floor and fallback.
-// Without the ANTHROPIC_API_KEY secret, or if Claude fails, the page and email use the rules alone.
+// The AI model scores each circular once (cached by Id); the rules stay as floor and fallback.
+// Without the provider's key secret, or if the model fails, the page and email use the rules alone.
 const cfg = loadConfig();
 const cache = loadCache();
-let client = null;
-if (process.env.ANTHROPIC_API_KEY?.trim()) client = await createClient();
-else console.log('::notice::Claude scoring skipped: add the ANTHROPIC_API_KEY secret to turn it on. Rules only.');
+const client = await createClient(cfg);
+if (!client) console.log(`::notice::${cfg.label} scoring skipped: add the ${cfg.keyEnv} secret to turn it on. Rules only.`);
 let llm;
 try {
   llm = await runLlmStep(inWindow, { client, cfg, cache, log: (l) => log.push(l) });
 } catch (e) {
-  log.push(`claude: step failed, rules only: ${e.message}`);
+  log.push(`${cfg.provider}: step failed, rules only: ${e.message}`);
   llm = { results: new Map(), cache, stats: null };
 }
 
@@ -104,7 +103,7 @@ const data = {
   cutoff,
   days,
   threshold: THRESHOLD,
-  claude: { model: cfg.model, on: Boolean(client), stats: llm.stats },
+  ai: { provider: cfg.provider, label: cfg.label, model: cfg.model, on: Boolean(client), stats: llm.stats },
   feedIds: feed.map((i) => i.rbiId),
   log,
   circulars: inWindow.map((i) => {
@@ -115,7 +114,7 @@ const data = {
       addressee: i.addressee, link: `${BASE}NotificationUser.aspx?Id=${i.rbiId}&Mode=0`, pdf: i.pdf, source: i.source,
       score: s.score, alert: s.alert, hardRule: s.hardRule, gate: s.gate.multiplier, gateSource: s.gate.source,
       topic: s.topic.tag, weight: s.topic.weight, severity: s.severity,
-      // Claude's read, and the score the email and page go by (see score-llm.mjs).
+      // The model's read, and the score the email and page go by (see score-llm.mjs).
       final: c.final, band: c.band,
       scoredBy: c.scoredBy, llm: c.llm ?? null, adjust: c.adjust ?? [], disagreement: c.disagreement ?? null, explainer: c.explainer ?? null,
     };
@@ -130,5 +129,5 @@ writeFileSync(new URL('./data/tracker-data.json', import.meta.url), JSON.stringi
 writeFileSync(new URL('./data/llm-cache.json', import.meta.url), JSON.stringify(pruneCache(llm.cache, data.circulars.map((c) => c.id)), null, 1));
 buildPage(data);
 console.log(`${data.circulars.length} circulars from ${cutoff} to ${istToday}; ${data.circulars.filter((c) => c.band === 'act').length} need action`);
-if (llm.stats) console.log(`claude (${cfg.model}): ${llm.stats.scored} scored, ${llm.stats.cached} from cache, ${llm.stats.explained} explained, ${llm.stats.failed} failed; ${llm.stats.inputTokens} input and ${llm.stats.outputTokens} output tokens`);
+if (llm.stats) console.log(`${cfg.provider} (${cfg.model}): ${llm.stats.scored} scored, ${llm.stats.cached} from cache, ${llm.stats.explained} explained, ${llm.stats.failed} failed${llm.stats.quotaHit ? ', free quota reached' : ''}; ${llm.stats.inputTokens} input and ${llm.stats.outputTokens} output tokens`);
 for (const l of log) console.log(l);

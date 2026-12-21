@@ -8,7 +8,7 @@ Every morning a GitHub Action reads RBI's notification feed and listing page, sc
 
 Two scores, kept side by side.
 
-**Claude (primary).** Each new circular is scored once by Claude Haiku 5.5 against an NBFC lending profile (`config/profile.md`) and a 0–100 rubric (`config/rubric.md`), using the prompts in `prompts/`. Claude returns, as schema-checked JSON, whether the circular binds NBFCs, the profile topics it touches, a score, a one-line reason and its confidence. Action items also get an explainer: what changed, who it applies to, the effective date and actions by team, each tied to a paragraph number that must appear in the circular text, or the explainer is dropped.
+**AI model (primary).** Each new circular is scored once by Google's Gemini 3.5 Flash-Lite, on its free tier, against an NBFC lending profile (`config/profile.md`) and a 0–100 rubric (`config/rubric.md`), using the prompts in `prompts/`. The model returns, as schema-checked JSON, whether the circular binds NBFCs, the profile topics it touches, a score, a one-line reason and its confidence. Action items also get an explainer: what changed, who it applies to, the effective date and actions by team, each tied to a paragraph number that must appear in the circular text, or the explainer is dropped.
 
 **Fixed rules (floor and fallback).** Score = who it applies to × topic weight × type of change, all in `radar.mjs`:
 
@@ -18,16 +18,18 @@ Two scores, kept side by side.
 | Topic | Digital lending and recovery 60, fair practices 55, KYC 50, AI governance 35, prudential 30, other 10 |
 | Type of change | New directions 1.6, amendment 1.3, repeal or list update 0.7 |
 
-**Final score** (`score-llm.mjs`) = Claude's score, except:
+**Final score** (`score-llm.mjs`) = the model's score, except:
 
 - a title on digital lending, recovery agents, fair practices, co-lending or KYC that binds NBFCs is always at least 60;
-- when Claude's confidence is under 0.6, the item moves up one band, because a missed circular costs more than an extra line;
-- when Claude can't be reached after one retry, the rule score is used and the email says so;
-- a gap of 30 points or more between Claude and the rules is logged as a disagreement and shown on the page.
+- when the model's confidence is under 0.6, the item moves up one band, because a missed circular costs more than an extra line;
+- when the model can't be reached after one retry, or the free daily quota is used up, the rule score is used and the email says so (unscored circulars are picked up on a later run);
+- a gap of 30 points or more between the model and the rules is logged as a disagreement and shown on the page.
 
 60 or more means **action needed**, 30 to 59 **for teams' attention**, 10 to 29 **indirect**.
 
-Claude is called only for Ids missing from `data/llm-cache.json`, or when the model, the prompt version or the circular's text changes, so the same circulars are never re-scored each morning. At about 45 circulars a month this costs roughly $0.15 a month on Haiku 5.5. Each run is capped at 60 scores and 10 explainers.
+The model is called only for Ids missing from `data/llm-cache.json`, or when the model, the prompt version or the circular's text changes, so the same circulars are never re-scored each morning. RBI issues about 45 circulars a month, well inside Gemini's free daily requests; calls are spaced 5 seconds apart for the per-minute limit. Each run is capped at 60 scores and 10 explainers.
+
+The provider is a config choice in `config/radar.json`: `gemini` (free, the default) or `anthropic` (Claude Haiku 5.5, paid, about $0.15 a month). Google may use free-tier prompts to improve its products; the radar sends only public RBI circulars and the profile in `config/`, so keep employer or customer data out of that file.
 
 ## Daily email
 
@@ -35,28 +37,30 @@ After each refresh, `notify.mjs` emails a short summary of circulars not covered
 
 Set two repository secrets: `RESEND_API_KEY` and `EMAIL_TO`. `EMAIL_TO` must be the address you signed up to Resend with, because its free test sender only delivers there. Without them the email is skipped. The email links the GitHub Pages address; set the repository variable `TRACKER_URL` to link a different one. `node notify.mjs --dry-run` prints the email without sending it.
 
-Action items in the email carry Claude's reason, what changed, the effective date and actions by team; attention items carry the reason.
+Action items in the email carry the model's reason, what changed, the effective date and actions by team; attention items carry the reason.
 
-## Turning on Claude scoring
+## Turning on AI scoring
 
-Add the repository secret `ANTHROPIC_API_KEY` (a Claude API key; set a monthly spend limit on the account). Without it the job runs on the rules alone, as before. To try a different model without a code edit, set the repository variable `RADAR_MODEL` (default `claude-haiku-5-5`, in `config/radar.json`). Turning Claude on re-sends nothing: circulars already emailed stay emailed.
+Create a free Gemini API key in Google AI Studio (no card needed) and add it as the repository secret `GEMINI_API_KEY`. Without it the job runs on the rules alone, as before. Turning it on re-sends nothing: circulars already emailed stay emailed.
+
+To switch provider or model without a code edit, set the repository variables `RADAR_PROVIDER` (`gemini` or `anthropic`) and `RADAR_MODEL`. Claude needs the `ANTHROPIC_API_KEY` secret.
 
 ## Run it
 
 ```
-npm ci            # install the Claude SDK
-npm test          # offline checks on saved RBI pages, with Claude simulated
-npm run dry-run   # the daily job on saved pages, Claude and email simulated; prints the email
-node dry-run.mjs --claude   # the same with real Claude (needs ANTHROPIC_API_KEY, about $0.01)
+npm ci            # install dependencies (Anthropic's SDK, used only if you switch to Claude)
+npm test          # offline checks on saved RBI pages, with the model simulated
+npm run dry-run   # the daily job on saved pages, model and email simulated; prints the email
+node dry-run.mjs --live     # the same with the configured model (needs GEMINI_API_KEY; about 14 free requests)
 npm run refresh   # fetch RBI now and rebuild the page
 npm run build     # rebuild the page from saved data
 ```
 
-Node 20 or later. The only dependency is Anthropic's official SDK.
+Node 20 or later. Gemini is called over its REST API with no extra package.
 
 ## Limits
 
-- Rules read titles, addressees and applicability paragraphs, so an unusual title can be mislabelled; Claude can over-read or miss one too. Read the original circular before acting.
+- Rules read titles, addressees and applicability paragraphs, so an unusual title can be mislabelled; the model can over-read or miss one too. Read the original circular before acting.
 - If RBI's site is down or its layout changes, the job fails and the last good page stays up.
 
 Built by [Lakhshya Khurana](https://www.linkedin.com/in/lakhshyakhurana) with AI coding tools.

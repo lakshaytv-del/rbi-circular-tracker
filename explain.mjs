@@ -4,7 +4,7 @@
 // if one doesn't, the explainer is dropped and the item keeps only its one-line reason.
 
 import { checkCites } from './radar.mjs';
-import { read, callClaude, circularContent } from './claude.mjs';
+import { read, callModel } from './llm.mjs';
 
 export const TEAMS = ['Product', 'Collections', 'Compliance', 'Credit', 'IT', 'Ops'];
 
@@ -42,9 +42,10 @@ const checkExplainer = (o) => (!o.what_changed?.trim() ? 'empty what_changed' : 
  * Text over cfg.maxExplainChars is cut, and the explainer says so in open_questions.
  */
 export async function explainCircular(client, cfg, item) {
-  const { output, usage } = await callClaude(client, cfg, {
+  const { output, usage } = await callModel(client, cfg, {
     system: read(cfg.explainPrompt),
-    content: circularContent(item, cfg.maxExplainChars),
+    item,
+    limit: cfg.maxExplainChars,
     schema: EXPLAIN_SCHEMA,
     maxTokens: 16000,
     check: checkExplainer,
