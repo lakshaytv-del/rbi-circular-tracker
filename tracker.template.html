@@ -229,6 +229,7 @@ dialog::backdrop { background: rgba(23, 14, 56, .62) }
   var TOPIC = { digital_lending: 'Digital lending', collections_recovery: 'Collections and recovery', fair_practices: 'Fair practices', kyc_aml: 'KYC and sanctions', co_lending: 'Co-lending', payments_mandates: 'Payment mandates', credit_reporting: 'Credit reporting', ai_governance: 'Use of AI', nbfc_prudential: 'Capital and prudential rules', it_outsourcing_data: 'IT and outsourcing', other: 'Something else' };
   var TEAM = { kyc_aml: 'KYC and sanctions screening', credit_reporting: 'credit bureau reporting', payments_mandates: 'payments', it_outsourcing_data: 'IT and security', nbfc_prudential: 'finance and risk' };
   function meaning(c) {
+    if (c.llm && c.llm.why) return c.llm.why.charAt(0).toUpperCase() + c.llm.why.slice(1);
     if (c.lv === 'none') return 'Meant for ' + c.aud.replace('Banks and others', 'banks or other institutions').replace(/^[PF]/, function (x) { return x.toLowerCase(); }) + ', not NBFC lenders.';
     if (c.lv === 'low') return 'Not addressed to NBFCs, but it may affect partners you work with, such as payment operators.';
     if (/UAPA|Sanctions List/i.test(c.title)) return 'Update to the UN sanctions list. The KYC team updates its screening lists; no product change.';
@@ -245,12 +246,12 @@ dialog::backdrop { background: rgba(23, 14, 56, .62) }
     var p = m[1].split(/\s+[–-]\s+/);
     return (p.length > 1 ? p.slice(1).join(', ') + ' for ' + p[0] : m[1]) + (/Repeal/.test(m[2]) ? ' (repeal)' : /Amendment/.test(m[2]) ? ' (amendment)' : '');
   }
-  C.forEach(function (c) { c.lv = lvOf(c.score, c.alert); c.aud = audience(c); c.short = short(c.title); });
+  C.forEach(function (c) { c.lv = c.band || lvOf(c.score, c.alert); c.fs = c.final == null ? c.score : c.final; c.aud = audience(c); c.short = short(c.title); });
   var byId = {}; C.forEach(function (c) { byId[c.id] = c; });
   var count = { act: 0, look: 0, low: 0, none: 0 }; C.forEach(function (c) { count[c.lv]++; });
   var period = fmt(D.cutoff) + ' to ' + fmt(D.today, true);
   var asOf = new Date(D.generatedAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-  var attn = C.filter(function (c) { return c.lv === 'act' || c.lv === 'look'; }).sort(function (a, b) { return KEYS.indexOf(a.lv) - KEYS.indexOf(b.lv) || b.score - a.score || b.id - a.id; });
+  var attn = C.filter(function (c) { return c.lv === 'act' || c.lv === 'look'; }).sort(function (a, b) { return KEYS.indexOf(a.lv) - KEYS.indexOf(b.lv) || b.fs - a.fs || b.id - a.id; });
 
   // Headline
   var many = C.length + ' RBI circular' + (C.length === 1 ? '' : 's') + '. ';
@@ -350,13 +351,30 @@ dialog::backdrop { background: rgba(23, 14, 56, .62) }
   }
   var SEV = [[1.6, 'New directions'], [1.3, 'Amendment'], [1, 'Circular or clarification'], [0.7, 'List update or repeal']];
   function sevName(v) { var m = SEV.filter(function (s) { return s[0] === v; })[0]; return m ? m[1] : 'Type of change'; }
+  // Claude's score, its reason and, for Action items, the explainer (see score-llm.mjs).
+  function claudeRead(c) {
+    if (!c.llm) return c.scoredBy === 'rules' && D.claude && D.claude.on ? '<div class="why"><h3>Claude\u2019s read</h3><p>Claude could not be reached for this circular, so it is scored by rules only.</p></div>' : '';
+    var L = c.llm, e = c.explainer, adj = { hard_rule_floor: 'raised to 60 by the hard rule', low_confidence_bump: 'moved up a band because Claude was unsure' };
+    var h = '<div class="why"><h3>Claude\u2019s read</h3><div class="sum"><div><span>Applies to NBFCs</span><span>' + esc(L.applies_to_nbfc) + '</span></div><div><span>Confidence</span><span>' + Math.round(L.confidence * 100) + '%</span></div><div class="total"><span>Claude\u2019s score</span><span>' + L.score + '</span></div></div>' +
+      '<div class="scale" aria-hidden="true">' + scale(c.fs) + '</div>' +
+      ((c.adjust || []).length ? '<p>Final score ' + c.fs + ': ' + c.adjust.map(function (a) { return adj[a] || a; }).join(', ') + '.</p>' : '') +
+      (c.disagreement ? '<p>Claude and the rules disagree by ' + c.disagreement.gap + ' points (Claude ' + c.disagreement.claude + ', rules ' + c.disagreement.rule + ').</p>' : '');
+    if (e) {
+      h += '<p><b>What changed.</b> ' + esc(e.what_changed) + '</p><p><b>Applies to.</b> ' + esc(e.applies_to) + '</p><p><b>Effective.</b> ' + esc(e.effective_date) + '</p>' +
+        (e.actions.length ? '<p><b>Actions</b></p><ul>' + e.actions.map(function (a) { return '<li>' + esc(a.team) + ': ' + esc(a.action) + ' (para ' + esc(a.para) + (/^not stated$/i.test(a.deadline) ? '' : ', by ' + esc(a.deadline)) + ')</li>'; }).join('') + '</ul>' : '') +
+        (e.supersedes.length ? '<p><b>Replaces.</b> ' + esc(e.supersedes.join('; ')) + '</p>' : '') +
+        (e.open_questions.length ? '<p><b>Open questions.</b> ' + esc(e.open_questions.join(' ')) + '</p>' : '');
+    }
+    return h + '</div>';
+  }
   function openDetail(id, ids) {
     var c = byId[id]; run = ids.slice(); var i = run.indexOf(id);
     C.forEach(function (x) { slips[x.id].classList.toggle('last', x.id === id); });
     $('detBody').innerHTML = '<div class="head"><span class="tag ' + c.lv + '">' + LV[c.lv] + '</span><button class="x" type="button" data-do="close" aria-label="Close"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>' +
       '<h2 id="dTitle">' + esc(c.title) + '</h2><p class="hint">' + fmt(c.date, true) + (c.ref ? ', ' + esc(c.ref) : '') + '</p><p class="lead">' + esc(meaning(c)) + '</p>' +
       '<div class="foot"><a class="btn" href="' + esc(c.link) + '" target="_blank" rel="noopener">Read on RBI site</a>' + (c.pdf ? '<a class="btn quiet" href="' + esc(c.pdf) + '" target="_blank" rel="noopener">Open PDF</a>' : '') + '</div>' +
-      '<div class="why"><h3>Why this label</h3><div class="sum"><div><span>Topic: ' + esc(TOPIC[c.topic] || c.topic) + '</span><span>' + c.weight + '</span></div><div><span>For: ' + esc(c.aud) + '</span><span>× ' + c.gate + '</span></div><div><span>Change: ' + sevName(c.severity) + '</span><span>× ' + c.severity + '</span></div><div class="total"><span>Score</span><span>' + c.score + '</span></div></div>' +
+      claudeRead(c) +
+      '<div class="why"><h3>' + (c.llm ? 'Rule score, kept as floor and fallback' : 'Why this label') + '</h3><div class="sum"><div><span>Topic: ' + esc(TOPIC[c.topic] || c.topic) + '</span><span>' + c.weight + '</span></div><div><span>For: ' + esc(c.aud) + '</span><span>× ' + c.gate + '</span></div><div><span>Change: ' + sevName(c.severity) + '</span><span>× ' + c.severity + '</span></div><div class="total"><span>Score</span><span>' + c.score + '</span></div></div>' +
       '<div class="scale" aria-hidden="true">' + scale(c.score) + '</div>' + (c.hardRule ? '<p>Flagged for action because the title names a core lending topic and it applies to NBFCs.</p>' : '') + '</div>' +
       '<div class="nav"><button class="btn quiet" type="button" data-do="-1"' + (i > 0 ? '' : ' disabled') + '>Previous</button><span>' + (i + 1) + ' of ' + run.length + '</span><button class="btn quiet" type="button" data-do="1"' + (i < run.length - 1 ? '' : ' disabled') + '>Next</button></div>';
     det.scrollTop = 0; det.dataset.id = id;
