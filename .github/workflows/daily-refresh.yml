@@ -32,7 +32,7 @@ jobs:
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          TRACKER_URL: ${{ vars.TRACKER_URL }}
+          TRACKER_URL: ${{ vars.TRACKER_URL || 'https://lakshaytv-del.github.io/rbi-circular-tracker/' }}
         run: |
           node notify.mjs
           git add data

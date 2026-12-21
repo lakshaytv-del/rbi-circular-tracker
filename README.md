@@ -2,7 +2,7 @@
 
 Finds the few RBI circulars that matter to an NBFC lender among the dozens issued each month.
 
-Every morning a GitHub Action reads RBI's notification feed and listing page, scores each circular, and commits a fresh page to `site/`, which Netlify publishes.
+Every morning a GitHub Action reads RBI's notification feed and listing page, scores each circular, and commits a fresh page to `site/`, which the Publish page workflow puts on GitHub Pages at https://lakshaytv-del.github.io/rbi-circular-tracker/ (turn it on once under Settings > Pages > Source: GitHub Actions). `netlify.toml` still works if you prefer Netlify.
 
 ## How scoring works
 
@@ -20,7 +20,7 @@ Score = who it applies to × topic weight × type of change. No AI model is invo
 
 After each refresh, `notify.mjs` emails a short summary of circulars not covered by an earlier email, sent through [Resend](https://resend.com). Quiet days get a one-line email, and a failed refresh gets a failure notice.
 
-Set two repository secrets: `RESEND_API_KEY` and `EMAIL_TO`. Without them the email is skipped. Optionally set the repository variable `TRACKER_URL` to link the published page. `node notify.mjs --dry-run` prints the email without sending it.
+Set two repository secrets: `RESEND_API_KEY` and `EMAIL_TO`. `EMAIL_TO` must be the address you signed up to Resend with, because its free test sender only delivers there. Without them the email is skipped. The email links the GitHub Pages address; set the repository variable `TRACKER_URL` to link a different one. `node notify.mjs --dry-run` prints the email without sending it.
 
 ## Run it
 
