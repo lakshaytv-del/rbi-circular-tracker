@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  parseFeed, extractRbiId, parsePubDateIST, selectNew, findGap, backfillMatches, backfillTitleMatches, missingIds,
+  parseFeed, extractRbiId, parsePubDateIST, selectNew, findGap, backfillMatches, backfillTitleMatches, missingIds, circularDate, reliableDate,
   parseListing, parseNotificationPage, applicability, scoreItem, reconcileScore, checkCites, THRESHOLD,
 } from './radar.mjs';
 import { LIVE_FEED_XML, LISTING_HTML, PAGE, SYNTHETIC_RBC, buildFeed } from './fixture.mjs';
@@ -164,4 +164,11 @@ test('Ids that the feed and listing both leave out are found', () => {
   assert.deepEqual(missingIds([13782, 13781, 13779, 13771, 13772, 13773, 13774, 13775, 13776, 13777, 13778, 13769]), [13780, 13770]);
   assert.deepEqual(missingIds([5, 4, 3]), []);
   assert.deepEqual(missingIds([]), []);
+});
+
+test('a date cited in the title or opening lines is not taken as the circular date', () => {
+  const t = 'Compliance with Order dated April 30, 2025 in the matter of A vs B\nRBI/2026-27/317\nNovember 30, 2026\nAll Authorised Persons';
+  assert.equal(circularDate(t), '2026-11-30');
+  assert.equal(reliableDate('2019-10-17', '2026-12-04'), '2026-12-04');
+  assert.equal(reliableDate('2026-10-26', '2026-10-27'), '2026-10-26', 'a normal one-day gap keeps the printed date');
 });

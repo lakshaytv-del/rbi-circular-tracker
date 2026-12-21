@@ -83,7 +83,10 @@ export function findAddressee(text) {
 
 /** Date printed on the circular itself (can differ from the feed pubDate). */
 export function circularDate(text) {
-  const m = text.slice(0, 1500).match(new RegExp(`${MONTH_RE} (\\d{1,2}), (\\d{4})`));
+  // Prefer a line holding only a date: titles and opening lines can cite older dates ("Order dated April 30, 2025").
+  const head = text.slice(0, 1500);
+  const line = head.split('\n').map((l) => l.trim()).find((l) => DATE_LINE_RE.test(l));
+  const m = (line ?? head).match(new RegExp(`${MONTH_RE} (\\d{1,2}), (\\d{4})`));
   if (!m) return null;
   const mon = ['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m[1]) + 1;
   return `${m[3]}-${String(mon).padStart(2, '0')}-${m[2].padStart(2, '0')}`;
@@ -167,6 +170,15 @@ export function backfillMatches(listingRow, fetched) {
 export const backfillTitleMatches = (a, b) => normTitle(a) !== '' && normTitle(a) === normTitle(b);
 
 const PDF_RE = /https?:\/\/rbidocs\.rbi\.org\.in\/rdocs\/notification\/PDFs\/[A-Za-z0-9]+\.PDF/i;
+
+/**
+ * The date to show. RBI's own listing/feed date is the check: a printed date more than 45 days
+ * away from it is a date the circular cites, not its own.
+ */
+export function reliableDate(printed, published) {
+  if (!printed || !published) return printed || published || null;
+  return Math.abs(Date.parse(printed) - Date.parse(published)) > 45 * 86400e3 ? published : printed;
+}
 
 /** Ids between the lowest and highest known Id that no source listed. RBI's listing page can leave circulars out. */
 export function missingIds(ids) {

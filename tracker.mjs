@@ -7,7 +7,7 @@
 // Usage: NODE_USE_ENV_PROXY=1 node tracker.mjs [--days 30]   (env var only needed behind a proxy)
 
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { parseFeed, parseListing, parseNotificationPage, backfillMatches, missingIds, scoreItem, THRESHOLD } from './radar.mjs';
+import { parseFeed, parseListing, parseNotificationPage, backfillMatches, missingIds, reliableDate, scoreItem, THRESHOLD } from './radar.mjs';
 import { buildPage } from './build-page.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
@@ -64,16 +64,22 @@ for (const id of missingIds([...have, ...rowById.keys()])) {
   have.add(id);
 }
 
-// Below the listing: walk down by Id until a circular is older than the window (max 40 fetches).
-let id = Math.min(...have) - 1;
-for (let n = 0; n < 40; n++, id--) {
+// Below the listing: walk down by Id until 3 circulars in a row are older than the window (max 40 fetches).
+// One old date is not enough to stop, because a page can cite an old date where its own should be.
+let id = Math.min(...have, ...rowById.keys()) - 1;
+let older = [];
+for (let n = 0; n < 40 && older.length < 3; n++, id--) {
   const page = parseNotificationPage(await get(`${BASE}NotificationUser.aspx?Id=${id}&Mode=0`));
   if (!page.title || !page.circularDate) { log.push(`skip ${id}: no circular on page`); continue; }
-  if (page.circularDate < cutoff) break;
-  items.push({ ...page, rbiId: id, source: 'by-id', published: page.circularDate });
+  const item = { ...page, rbiId: id, source: 'by-id', published: page.circularDate };
+  if (page.circularDate < cutoff) { older.push(item); continue; }
+  // An in-window circular below "older" ones means those dates were misread: keep them, dated like this one.
+  items.push(item, ...older.map((o) => ({ ...o, published: item.published })));
+  older = [];
 }
 
-const inWindow = items.filter((i) => (i.circularDate || i.published) >= cutoff).sort((a, b) => b.rbiId - a.rbiId);
+for (const i of items) i.date = reliableDate(i.circularDate, i.published);
+const inWindow = items.filter((i) => i.date >= cutoff).sort((a, b) => b.rbiId - a.rbiId);
 const data = {
   generatedAt: new Date().toISOString(),
   today: istToday,
@@ -85,7 +91,7 @@ const data = {
   circulars: inWindow.map((i) => {
     const s = scoreItem(i);
     return {
-      id: i.rbiId, title: i.title, ref: i.ref, date: i.circularDate || i.published, published: i.published,
+      id: i.rbiId, title: i.title, ref: i.ref, date: i.date, published: i.published,
       addressee: i.addressee, link: `${BASE}NotificationUser.aspx?Id=${i.rbiId}&Mode=0`, pdf: i.pdf, source: i.source,
       score: s.score, alert: s.alert, hardRule: s.hardRule, gate: s.gate.multiplier, gateSource: s.gate.source,
       topic: s.topic.tag, weight: s.topic.weight, severity: s.severity,
