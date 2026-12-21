@@ -7,8 +7,9 @@
 // Usage: NODE_USE_ENV_PROXY=1 node tracker.mjs [--days 30]   (env var only needed behind a proxy)
 
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { parseFeed, parseListing, parseNotificationPage, backfillMatches, missingIds, reliableDate, scoreItem, THRESHOLD } from './radar.mjs';
+import { parseFeed, parseListing, parseNotificationPage, backfillMatches, missingIds, reliableDate, scoreItem, extractMeta, THRESHOLD } from './radar.mjs';
 import { buildPage } from './build-page.mjs';
+import { readThinPdfs } from './pdf.mjs';
 import { runLlmStep, combine, loadConfig, loadCache, pruneCache, createClient } from './score-llm.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
@@ -81,12 +82,16 @@ for (let n = 0; n < 40 && older.length < 3; n++, id--) {
 
 for (const i of items) i.date = reliableDate(i.circularDate, i.published);
 const inWindow = items.filter((i) => i.date >= cutoff).sort((a, b) => b.rbiId - a.rbiId);
+
+// Circulars whose feed or page text is only a short note get their PDF's text (each PDF read once).
+const cache = loadCache();
+const pdfsRead = await readThinPdfs(inWindow, { cache, extractMeta, log: (l) => log.push(l) });
+if (pdfsRead) log.push(`read ${pdfsRead} PDF(s) for circulars with only a short note on the page`);
 for (const i of inWindow) i.rule = scoreItem(i);
 
 // The AI model scores each circular once (cached by Id); the rules stay as floor and fallback.
 // Without the provider's key secret, or if the model fails, the page and email use the rules alone.
 const cfg = loadConfig();
-const cache = loadCache();
 const client = await createClient(cfg);
 if (!client) console.log(`::notice::${cfg.label} scoring skipped: add the ${cfg.keyEnv} secret to turn it on. Rules only.`);
 let llm;

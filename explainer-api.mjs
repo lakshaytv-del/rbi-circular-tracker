@@ -13,6 +13,7 @@ import { extractMeta, parseNotificationPage, scoreItem } from './radar.mjs';
 import { scoreCircular, combine } from './score-llm.mjs';
 import { explainCircular } from './explain.mjs';
 import { loadConfig, createClient, here } from './llm.mjs';
+import { withPdfText } from './pdf.mjs';
 
 export const MIN_CHARS = 200;
 const RBI_PAGE = (id) => `https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=${id}&Mode=0`;
@@ -55,6 +56,12 @@ export function savedRow(id, path = here('data/tracker-data.json')) {
 
 const json = (status, body) => ({ status, body });
 
+/** Reference, addressee and date from the PDF text, where the page had none. */
+function fillMeta(item) {
+  const m = extractMeta(item.bodyText);
+  return Object.fromEntries(Object.entries(m).filter(([k, v]) => v != null && item[k] == null));
+}
+
 const NOT_TITLE = /^\(?\s*\d+\s*kb\s*\)?$|^RBI\/|^[A-Z][\w.]*\.\w+\/|^\w+ \d{1,2}, \d{4}$|^\d{1,2} \w+,? \d{4}$|^(The |All |Madam|Dear|Sir)|^Notification No/i;
 /** A title for pasted text: the subject line, or failing that the first line that reads like one. */
 export function guessTitle(text) {
@@ -70,7 +77,7 @@ export function guessTitle(text) {
  * Returns { status, body } for the HTTP layer. Never throws.
  */
 export async function handleExplain(body, {
-  env = process.env, cfg = loadConfig(env), client, counter, fetchPage = fetchRbiPage, findSaved = savedRow,
+  env = process.env, cfg = loadConfig(env), client, counter, fetchPage = fetchRbiPage, fetchFn = fetch, findSaved = savedRow,
   now = new Date(), wait = (ms) => new Promise((r) => setTimeout(r, ms)),
 } = {}) {
   if (!env.EXPLAIN_PASSCODE) return json(503, { error: 'The explainer is switched off: set EXPLAIN_PASSCODE in Vercel.' });
@@ -95,8 +102,12 @@ export async function handleExplain(body, {
     try { page = parseNotificationPage(await fetchPage(id)); } catch (e) {
       return json(502, { error: `Couldn't read circular ${id} from the RBI site (${e.message}). Paste its text instead.` });
     }
-    if (!page.title || page.bodyText.length < MIN_CHARS) return json(404, { error: `RBI shows no circular with Id ${id}. Paste its text instead.` });
-    item = { ...page, rbiId: id, link: RBI_PAGE(id) };
+    if (!page.title) return json(404, { error: `RBI shows no circular with Id ${id}. Paste its text instead.` });
+    // Many circulars live in the PDF, with only a short note on the page: read the PDF when it says more.
+    const pdf = await withPdfText({ ...page, rbiId: id, link: RBI_PAGE(id) }, { fetchFn, always: true });
+    item = pdf.used ? { ...pdf.item, ...fillMeta(pdf.item) } : pdf.item;
+    item.pdfNote = pdf.note;
+    if (item.bodyText.length < MIN_CHARS) return json(404, { error: `Couldn't read the text of circular ${id}${pdf.note ? ` (${pdf.note})` : ''}. Paste its text instead.` });
   } else {
     const text = typeof body.text === 'string' ? body.text.trim() : '';
     if (text.length < MIN_CHARS) return json(400, { error: `Paste the circular's full text (at least ${MIN_CHARS} characters).` });
@@ -118,6 +129,7 @@ export async function handleExplain(body, {
     return json(200, {
       source: 'model', id: item.rbiId === 'pasted' ? null : item.rbiId, title: item.title, link: item.link,
       rule: rule.score, llm, final: c.final, band: c.band, adjust: c.adjust, explainer,
+      readFrom: item.textFrom === 'pdf' ? 'pdf' : item.rbiId === 'pasted' ? 'pasted' : 'page', ...(item.pdfNote ? { pdfNote: item.pdfNote } : {}),
       ...(explainer ? {} : { dropped: `The explainer cited paragraph ${missing.join(', ')}, which isn't in the text, so it was left out.` }),
       model: `${cfg.label} ${cfg.model}`,
     });

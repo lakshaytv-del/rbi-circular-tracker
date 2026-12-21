@@ -143,7 +143,8 @@ footer { padding: 24px 0 40px; color: var(--soft); font-size: 15px; display: gri
   function show(r) {
     last = r;
     var e = r.explainer, L = r.llm || {};
-    var h = '<div class="row"><span class="tag ' + r.band + '">' + LV[r.band] + '</span><span class="hint">Score ' + r.final + (r.adjust && r.adjust.length ? ' (raised by the rules)' : '') + ', rules alone ' + r.rule + (r.source === 'tracker' ? ', from this morning\u2019s tracker run' : r.model ? ', ' + esc(r.model) : '') + '</span></div>' +
+    var h = '<div class="row"><span class="tag ' + r.band + '">' + LV[r.band] + '</span><span class="hint">Score ' + r.final + (r.adjust && r.adjust.length ? ' (raised by the rules)' : '') + ', rules alone ' + r.rule + (r.source === 'tracker' ? ', from this morning\u2019s tracker run' : r.model ? ', ' + esc(r.model) : '') + (r.readFrom === 'pdf' ? ', read from the PDF' : '') + '</span></div>' +
+      (r.pdfNote && r.readFrom !== 'pdf' ? '<p class="hint">' + esc(r.pdfNote) + '. Only the RBI page was read.</p>' : '') +
       '<h2>' + esc(r.title) + '</h2><p>' + esc(L.why) + '</p>';
     if (e) {
       h += '<div class="grid">' + card('What changed', '<p>' + esc(e.what_changed) + '</p>') + card('Applies to', '<p>' + esc(e.applies_to) + '</p>') + card('Effective date', '<p>' + esc(e.effective_date) + '</p>') + '</div>' +
