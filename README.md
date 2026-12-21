@@ -62,6 +62,15 @@ The page needs `api/explain.mjs`, a Vercel function that holds the model key, so
 - **PDFs:** given an Id, the function also reads the circular's PDF from RBI's document site and uses it when it says more than the page. Many directions sit only in the PDF.
 - **Not built yet:** uploading your own PDF, and streamed results. Paste the text, or give the Id.
 
+Security:
+
+- The model key and passcode live only in Vercel's environment variables; the browser never sees the key, and nothing secret is in the repo.
+- Wrong passcodes are checked in constant time, slowed by under a second each, and an address is shut out for an hour after 8 misses.
+- The API takes JSON only, so a form on another site can't post to it. Model errors stay in Vercel's logs.
+- The function fetches only `www.rbi.org.in` pages by numeric Id and PDFs from `rbidocs.rbi.org.in`, and refuses a redirect elsewhere.
+- The explain page runs under a strict Content-Security-Policy (no inline script, connects only to its own API), every value it shows is escaped, and no site may frame it.
+- Choose a long passcode: it is the only lock. The page keeps it in the browser's local storage after it works once; "Forget it" removes it.
+
 Set up once:
 
 1. Sign in at vercel.com with GitHub, then **Add New > Project** and import `rbi-circular-tracker`. Leave the settings as `vercel.json` sets them.

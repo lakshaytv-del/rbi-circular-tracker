@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { handleExplain, passcodeOk, dailyCounter, guessTitle } from './explainer-api.mjs';
+import { handleExplain, passcodeOk, dailyCounter, guessTitle, guessLimiter } from './explainer-api.mjs';
 import { loadConfig } from './llm.mjs';
 import { parseNotificationPage, scoreItem } from './radar.mjs';
 import { simulatedClient } from './simulate.mjs';
@@ -116,11 +116,40 @@ test('Vercel function: GET reports setup, POST returns JSON and refuses a wrong 
   const g = await (fn.GET()).json();
   assert.equal(g.ready, false, 'no model key yet');
   assert.equal(g.cap, 20);
-  const bad = await fn.POST(new Request('http://x/api/explain', { method: 'POST', body: 'not json' }));
+  const J = { 'content-type': 'application/json' };
+  const form = await fn.POST(new Request('http://x/api/explain', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{"passcode":"open-sesame"}' }));
+  assert.equal(form.status, 415, 'only JSON, so a form on another site cannot post');
+  const bad = await fn.POST(new Request('http://x/api/explain', { method: 'POST', headers: J, body: 'not json' }));
   assert.equal(bad.status, 400);
-  const wrong = await fn.POST(new Request('http://x/api/explain', { method: 'POST', body: JSON.stringify({ passcode: 'no', text: 'x' }) }));
+  const wrong = await fn.POST(new Request('http://x/api/explain', { method: 'POST', headers: J, body: JSON.stringify({ passcode: 'no', text: 'x' }) }));
   assert.equal(wrong.status, 401);
   delete process.env.EXPLAIN_PASSCODE;
+});
+
+test('wrong passcodes: an address is shut out after 8 misses in an hour, even with the right passcode', async () => {
+  const limiter = guessLimiter();
+  const t0 = new Date('2026-12-21T10:00:00Z');
+  for (let i = 0; i < 8; i++) assert.equal((await handleExplain({ passcode: 'guess' + i, id: DLD }, deps({ limiter, ip: '1.2.3.4', now: t0 }))).status, 401);
+  assert.equal((await handleExplain({ passcode: 'open-sesame', id: DLD }, deps({ limiter, ip: '1.2.3.4', now: t0 }))).status, 429);
+  assert.equal((await handleExplain({ passcode: 'open-sesame', id: DLD }, deps({ limiter, ip: '5.6.7.8', now: t0 }))).status, 200, 'other addresses unaffected');
+  assert.equal((await handleExplain({ passcode: 'open-sesame', id: DLD }, deps({ limiter, ip: '1.2.3.4', now: new Date(t0.getTime() + 3600e3 + 1) }))).status, 200, 'open again after an hour');
+});
+
+test('model errors are not passed to the browser', async () => {
+  const bad = simulatedClient(new Map(), { onCall: () => { throw new Error('secret internal detail'); } });
+  const r = await handleExplain({ passcode: 'open-sesame', id: DLD }, deps({ client: bad }));
+  assert.equal(JSON.stringify(r.body).includes('secret internal detail'), false);
+});
+
+test('security headers: strict CSP on the explain page and API, no framing anywhere', () => {
+  const v = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8'));
+  const h = (src) => Object.fromEntries(v.headers.find((x) => x.source === src).headers.map((x) => [x.key, x.value]));
+  assert.equal(h('/(.*)')['X-Frame-Options'], 'DENY');
+  const csp = h('/explain(.html)?')['Content-Security-Policy'];
+  assert.match(csp, /script-src 'self'(;|$)/, 'no inline scripts allowed');
+  assert.match(csp, /connect-src 'self'/);
+  const page = readFileSync(new URL('./site/explain.html', import.meta.url), 'utf8');
+  assert.equal(/<script>(?!<)/.test(page) || / on[a-z]+=/.test(page) || / style=/.test(page), false, 'page has no inline script, handler or style attribute');
 });
 
 test('vercel.json serves site/ and ships the files the function reads', () => {
@@ -129,5 +158,5 @@ test('vercel.json serves site/ and ships the files the function reads', () => {
   const f = v.functions['api/explain.mjs'];
   assert.ok(f.maxDuration <= 300, 'within the Hobby plan limit');
   for (const dir of ['config', 'prompts', 'providers', 'data']) assert.ok(f.includeFiles.includes(dir), dir);
-  assert.ok(readFileSync(new URL('./site/explain.html', import.meta.url), 'utf8').includes("fetch('api/explain'"));
+  assert.ok(readFileSync(new URL('./site/explain.html', import.meta.url), 'utf8').includes('explain.js'));
 });

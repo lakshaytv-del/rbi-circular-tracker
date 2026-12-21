@@ -26,6 +26,7 @@ export async function fetchPdfText(url, { fetchFn = fetch, timeoutMs = 30000 } =
   if (!isRbiPdf(url)) throw new Error('not an RBI PDF address');
   const res = await fetchFn(url.replace(/^http:/i, 'https:'), { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`PDF fetch HTTP ${res.status}`);
+  if (res.url && !isRbiPdf(res.url)) throw new Error('PDF redirected off RBI\'s document site');
   const size = Number(res.headers?.get?.('content-length') || 0);
   if (size > MAX_PDF_BYTES) throw new Error('PDF over 15 MB');
   const bytes = Buffer.from(await res.arrayBuffer());

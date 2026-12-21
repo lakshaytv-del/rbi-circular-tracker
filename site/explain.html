@@ -10,179 +10,64 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
-<style>
-/* Same palette as the tracker page (index.html). */
-:root {
-  --violet: #35246f; --on-violet: #ffffff; --on-violet-soft: #d5ccf4;
-  --bg: #eeebf7; --paper: #ffffff; --ink: #221a45; --soft: #5f5780; --line: #d3cde6;
-  --act: #b5176f; --act-ink: #ffffff; --look: #f7b916; --look-ink: #33230a; --low: #74cbe4; --low-ink: #0b3341; --none: #cbc7d1; --none-ink: #3b3650;
-  --bad: #b3261e; --focus: #35246f; color-scheme: light;
-}
-@media (prefers-color-scheme: dark) { :root {
-  --violet: #2a1c5c; --bg: #17112c; --paper: #221a40; --ink: #f0edfb; --soft: #b3a9d6; --line: #3d3266;
-  --act: #e0479c; --act-ink: #24041a; --none: #575070; --none-ink: #eeebf7; --bad: #ff8a80; --focus: #f7b916; color-scheme: dark } }
-* { box-sizing: border-box }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.45 "Anek Latin", "Segoe UI", system-ui, sans-serif }
-h1, h2, h3, p, ul { margin: 0; padding: 0 }
-button, input, textarea { font: inherit; color: inherit }
-button { cursor: pointer }
-a { color: inherit; text-underline-offset: 3px }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
-[hidden] { display: none !important }
-.in { max-width: 860px; margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-left)) }
-.top { background: var(--violet); color: var(--on-violet) }
-.top .in { padding-top: calc(28px + env(safe-area-inset-top)); padding-bottom: 72px; display: grid; gap: 10px }
-.top h1 { font-size: clamp(34px, 8vw, 60px); line-height: 1; font-weight: 700; font-stretch: 82% }
-.top p { color: var(--on-violet-soft); max-width: 52ch }
-.top a { color: #fff }
-.card { background: var(--paper); border-radius: 6px; padding: 18px 16px 20px; display: grid; gap: 14px }
-.tray { margin-top: -48px }
-label { display: grid; gap: 6px; font-weight: 600 }
-input, textarea { border: 1.5px solid var(--line); border-radius: 4px; padding: 10px 12px; background: transparent; font-weight: 400; width: 100% }
-textarea { min-height: 200px; resize: vertical }
-.seg { display: flex; gap: 0; border-bottom: 2px solid var(--line) }
-.seg button { background: none; border: 0; padding: 9px 14px 7px; min-height: 44px; font-weight: 500; color: var(--soft); border-bottom: 4px solid transparent; margin-bottom: -2px }
-.seg button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-color: var(--ink) }
-.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
-.btn { border: 0; border-radius: 4px; padding: 11px 16px 9px; font-weight: 600; background: var(--violet); color: var(--on-violet); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px }
-.btn.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line) }
-.btn:disabled { opacity: .4; cursor: default }
-.hint { color: var(--soft); font-size: 15px }
-.err { color: var(--bad); font-weight: 600 }
-.res { margin: 16px 0 }
-.tag { display: inline-block; padding: 3px 9px 1px; border-radius: 3px; font-weight: 700; font-size: 14px }
-.tag.act { background: var(--act); color: var(--act-ink) } .tag.look { background: var(--look); color: var(--look-ink) }
-.tag.low { background: var(--low); color: var(--low-ink) } .tag.none { background: var(--none); color: var(--none-ink) }
-.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) }
-.box { border: 1.5px solid var(--line); border-radius: 4px; padding: 12px 14px; display: grid; gap: 6px }
-.box h3 { font-size: 15px; color: var(--soft); font-weight: 600 }
-.box ul { padding-left: 18px; display: grid; gap: 6px }
-.res h2 { font-size: 24px; line-height: 1.15 }
-footer { padding: 24px 0 40px; color: var(--soft); font-size: 15px; display: grid; gap: 6px }
-</style>
+<link rel="stylesheet" href="explain.css">
 </head>
 <body>
-<header class="top"><div class="in">
-  <p><a href="./">RBI Circular Tracker</a></p>
-  <h1>Explain an RBI circular</h1>
-  <p>Paste a circular, or give its RBI Id, and get who it applies to, what changed and what each team must do. Every action names the paragraph it comes from.</p>
-</div></header>
+<header class="top">
+  <svg class="lines" id="lines" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="in">
+    <a class="crumb" href="./">&larr; RBI Circular Tracker</a>
+    <h1>Explain an RBI circular</h1>
+    <p>Who it binds, what changed, and what each team has to do, with the paragraph every action comes from.</p>
+  </div>
+</header>
 
 <main class="in">
-  <form class="card tray" id="f" novalidate>
+  <form class="tray" id="f" novalidate>
     <div class="seg" role="group" aria-label="What to explain">
-      <button type="button" data-mode="text" aria-pressed="true">Paste text</button>
-      <button type="button" data-mode="id" aria-pressed="false">RBI Id</button>
+      <button type="button" data-mode="id" aria-pressed="true">RBI Id</button>
+      <button type="button" data-mode="text" aria-pressed="false">Paste text</button>
     </div>
-    <label id="lText">Circular text<textarea id="text" placeholder="Paste the full text of the circular, from the reference number to the signature."></textarea></label>
-    <div id="lId" hidden>
-      <label>RBI notification Id<input id="rid" inputmode="numeric" pattern="[0-9]*" placeholder="12848"></label>
+
+    <div id="lId" class="pane">
+      <label for="rid">RBI notification Id</label>
+      <input id="rid" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="e.g. 12848">
       <p class="hint">The number after <code>Id=</code> in the circular's address on rbi.org.in.</p>
-      <div class="row" style="margin-top:10px"><span class="hint">Try one:</span>
-        <button class="btn quiet" type="button" data-try="12848">Digital Lending Directions, 2025</button>
-        <button class="btn quiet" type="button" data-try="13748">UAPA sanctions list update</button>
-        <button class="btn quiet" type="button" data-try="13794">G-sec market directions (banks)</button>
+      <div class="tries" aria-label="Examples">
+        <span class="hint">Try one</span>
+        <button class="try" type="button" data-try="12848"><i class="act"></i>Digital Lending Directions, 2025</button>
+        <button class="try" type="button" data-try="13748"><i class="look"></i>UAPA sanctions list update</button>
+        <button class="try" type="button" data-try="13794"><i class="none"></i>G-sec market directions</button>
       </div>
     </div>
-    <label>Passcode<input id="pass" type="password" autocomplete="current-password"></label>
-    <p class="hint">Saved in this browser after it works once.</p>
-    <div class="row"><button class="btn" id="go" type="submit">Explain</button><span class="hint" id="busy" hidden>Reading the circular. This takes 10 to 30 seconds.</span></div>
+
+    <div id="lText" class="pane" hidden>
+      <label for="text">Circular text</label>
+      <textarea id="text" placeholder="Paste the full text, from the reference number to the signature."></textarea>
+      <p class="hint" id="count">0 characters</p>
+    </div>
+
+    <div class="pass">
+      <label for="pass">Passcode</label>
+      <div class="passrow">
+        <input id="pass" type="password" autocomplete="current-password" spellcheck="false">
+        <button class="eye" type="button" id="eye" aria-label="Show passcode" aria-pressed="false">Show</button>
+      </div>
+      <p class="hint">Kept in this browser after it works once. <button class="link" type="button" id="forget" hidden>Forget it</button></p>
+    </div>
+
+    <button class="btn go" id="go" type="submit"><span class="spin" aria-hidden="true"></span><span id="goLbl">Explain</span></button>
     <p class="err" id="err" role="alert" hidden></p>
-    <p class="hint" id="state"></p>
+    <p class="state" id="state"></p>
   </form>
 
-  <section class="card res" id="out" aria-live="polite" hidden></section>
+  <section class="out" id="out" aria-live="polite" hidden></section>
 
   <footer>
     <p>Labels come from an AI model and fixed rules. Read the circular itself before acting.</p>
-    <p>Built by <a href="https://www.linkedin.com/in/lakhshyakhurana" target="_blank" rel="noopener">Lakhshya Khurana</a> with AI coding tools.</p>
+    <p>Built by <a href="https://www.linkedin.com/in/lakhshyakhurana" target="_blank" rel="noopener noreferrer">Lakhshya Khurana</a> with AI coding tools.</p>
   </footer>
 </main>
-
-<script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var LV = { act: 'Action needed', look: "For teams' attention", low: 'Indirect', none: 'Not relevant' };
-  var KEY = 'rbi-explain-passcode', mode = 'text', last = null;
-  try { $('pass').value = localStorage.getItem(KEY) || ''; } catch (e) {}
-
-  function setMode(m) {
-    mode = m;
-    document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
-    $('lText').hidden = m !== 'text'; $('lId').hidden = m !== 'id';
-  }
-  document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
-  document.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { $('rid').value = b.dataset.try; $('f').requestSubmit(); }); });
-
-  var q = new URLSearchParams(location.search).get('id');
-  if (q && /^\d+$/.test(q)) { setMode('id'); $('rid').value = q; }
-
-  // Is the explainer set up here? On GitHub Pages there is no function, so say where it runs.
-  fetch('api/explain', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (s) {
-    $('state').textContent = s.ready ? 'Runs on ' + s.model + ', up to ' + s.cap + ' explanations a day.' : 'The explainer is not switched on yet: its passcode or model key is missing on the server.';
-  }).catch(function () {
-    $('state').textContent = 'This copy of the page has no explainer behind it. It runs on the Vercel copy of the tracker.';
-    $('go').disabled = true;
-  });
-
-  function card(title, body) { return '<div class="box"><h3>' + title + '</h3>' + body + '</div>'; }
-  function list(a) { return a && a.length ? '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>None stated.</p>'; }
-  function asText(r) {
-    var e = r.explainer, t = [r.title, LV[r.band] + ' (score ' + r.final + ')', 'Why: ' + (r.llm ? r.llm.why : '')];
-    if (e) {
-      t.push('What changed: ' + e.what_changed, 'Applies to: ' + e.applies_to, 'Effective: ' + e.effective_date);
-      e.actions.forEach(function (a) { t.push('- ' + a.team + ': ' + a.action + ' (para ' + a.para + (/^not stated$/i.test(a.deadline) ? '' : ', by ' + a.deadline) + ')'); });
-      if (e.supersedes.length) t.push('Replaces: ' + e.supersedes.join('; '));
-      if (e.open_questions.length) t.push('Open questions: ' + e.open_questions.join(' '));
-    }
-    if (r.link) t.push(r.link);
-    t.push('Labels come from an AI model and fixed rules. Read the circular before acting.');
-    return t.join('\n');
-  }
-  function show(r) {
-    last = r;
-    var e = r.explainer, L = r.llm || {};
-    var h = '<div class="row"><span class="tag ' + r.band + '">' + LV[r.band] + '</span><span class="hint">Score ' + r.final + (r.adjust && r.adjust.length ? ' (raised by the rules)' : '') + ', rules alone ' + r.rule + (r.source === 'tracker' ? ', from this morning\u2019s tracker run' : r.model ? ', ' + esc(r.model) : '') + (r.readFrom === 'pdf' ? ', read from the PDF' : '') + '</span></div>' +
-      (r.pdfNote && r.readFrom !== 'pdf' ? '<p class="hint">' + esc(r.pdfNote) + '. Only the RBI page was read.</p>' : '') +
-      '<h2>' + esc(r.title) + '</h2><p>' + esc(L.why) + '</p>';
-    if (e) {
-      h += '<div class="grid">' + card('What changed', '<p>' + esc(e.what_changed) + '</p>') + card('Applies to', '<p>' + esc(e.applies_to) + '</p>') + card('Effective date', '<p>' + esc(e.effective_date) + '</p>') + '</div>' +
-        card('Actions by team', e.actions.length ? '<ul>' + e.actions.map(function (a) { return '<li><b>' + esc(a.team) + ':</b> ' + esc(a.action) + ' <span class="hint">(para ' + esc(a.para) + (/^not stated$/i.test(a.deadline) ? '' : ', by ' + esc(a.deadline)) + ')</span></li>'; }).join('') + '</ul>' : '<p>No actions stated.</p>') +
-        '<div class="grid">' + card('Replaces', list(e.supersedes)) + card('Open questions', list(e.open_questions)) + '</div>';
-    } else if (r.dropped) {
-      h += '<p class="hint">' + esc(r.dropped) + '</p>';
-    } else if (r.band !== 'act') {
-      h += '<p class="hint">The daily run explains only circulars that need action.</p>';
-    }
-    h += '<div class="row">' + (r.link ? '<a class="btn quiet" href="' + esc(r.link) + '" target="_blank" rel="noopener">Read on RBI site</a>' : '') +
-      '<button class="btn quiet" type="button" id="cp">Copy as text</button><button class="btn quiet" type="button" id="dl">Download JSON</button></div>';
-    $('out').innerHTML = h; $('out').hidden = false;
-    $('cp').addEventListener('click', function () { navigator.clipboard.writeText(asText(last)).then(function () { $('cp').textContent = 'Copied'; }); });
-    $('dl').addEventListener('click', function () {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(last, null, 2)], { type: 'application/json' }));
-      a.download = 'rbi-explainer' + (last.id ? '-' + last.id : '') + '.json'; a.click();
-    });
-    $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  $('f').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var body = { passcode: $('pass').value };
-    if (mode === 'id') body.id = $('rid').value.trim(); else body.text = $('text').value;
-    $('err').hidden = true; $('busy').hidden = false; $('go').disabled = true;
-    fetch('api/explain', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return { error: 'The server sent back something unexpected (HTTP ' + r.status + ').' }; }).then(function (j) { return [r.ok, j]; }); })
-      .then(function (x) {
-        if (!x[0]) throw new Error(x[1].error || 'Something went wrong.');
-        try { localStorage.setItem(KEY, body.passcode); } catch (e) {}
-        show(x[1]);
-      })
-      .catch(function (e) { $('err').textContent = e.message; $('err').hidden = false; })
-      .then(function () { $('busy').hidden = true; $('go').disabled = false; });
-  });
-})();
-</script>
+<script src="explain.js" defer></script>
 </body>
 </html>
