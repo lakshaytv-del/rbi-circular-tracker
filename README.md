@@ -31,6 +31,10 @@ The model is called only for Ids missing from `data/llm-cache.json`, or when the
 
 The provider is a config choice in `config/radar.json`: `gemini` (free, the default) or `anthropic` (Claude Haiku 5.5, paid, about $0.15 a month). Google may use free-tier prompts to improve its products; the radar sends only public RBI circulars and the profile in `config/`, so keep employer or customer data out of that file.
 
+## PDFs
+
+Some RBI notification pages carry only a short note and a link to the PDF. When a circular's text is under 1,500 characters and it has a PDF on `rbidocs.rbi.org.in`, the daily job reads the PDF's text (`pdf.mjs`, using the `unpdf` package) and scores it on that, up to 15 PDFs a run. Each PDF is read once: after a circular is scored on its PDF, later runs keep that score. Paragraph cites are checked against the PDF's text. Scanned PDFs have no text to read, so those keep the page text.
+
 ## Daily email
 
 After each refresh, `notify.mjs` emails a short summary of circulars not covered by an earlier email, sent through [Resend](https://resend.com). Quiet days get a one-line email, and a failed refresh gets a failure notice.
@@ -55,7 +59,8 @@ The page needs `api/explain.mjs`, a Vercel function that holds the model key, so
 - **Passcode:** set `EXPLAIN_PASSCODE` in Vercel. With none set, every request is refused. The page asks for it once and keeps it in that browser.
 - **Daily cap:** `EXPLAIN_DAILY_CAP` (default 20) explanations a day. The count lives in each running copy of the function, so it is a brake rather than a hard limit; Gemini's free daily quota is the hard one, and it is shared with the daily job.
 - **Saved answers:** an Id the morning run already scored and explained comes from `data/tracker-data.json`, with no model call.
-- **Not built yet:** PDF upload and streamed results (spec, weekend 2). Paste the text, or give the Id.
+- **PDFs:** given an Id, the function also reads the circular's PDF from RBI's document site and uses it when it says more than the page. Many directions sit only in the PDF.
+- **Not built yet:** uploading your own PDF, and streamed results. Paste the text, or give the Id.
 
 Set up once:
 

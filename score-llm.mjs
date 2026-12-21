@@ -101,7 +101,7 @@ export function combine(rule, llm, cfg = { lowConfidence: 0.6, disagreementGap: 
 export const textHash = (text) => createHash('sha256').update((text || '').replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16);
 
 /** The source kind the text came from: the feed's HTML and RBI's notification page differ in layout. */
-const textSource = (item) => (item.source === 'feed' ? 'feed' : 'page');
+const textSource = (item) => (item.textFrom === 'pdf' ? 'pdf' : item.source === 'feed' ? 'feed' : 'page');
 
 export function loadCache(path = here('data/llm-cache.json')) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
@@ -115,6 +115,8 @@ export function loadCache(path = here('data/llm-cache.json')) {
 export function cachedScoreFits(entry, item, cfg) {
   if (!entry?.llm) return false;
   if (entry.model !== cfg.model || entry.prompt_version !== promptVersion(cfg.scorePrompt)) return false;
+  // Text newly read from the PDF beats a score made on the page's short note: score it again, once.
+  if (item.textFrom === 'pdf' && entry.text_source !== 'pdf') return false;
   return entry.text_source !== textSource(item) || entry.text_hash === textHash(item.bodyText);
 }
 
