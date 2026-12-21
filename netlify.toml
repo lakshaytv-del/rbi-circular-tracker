@@ -1,0 +1,3 @@
+# Netlify serves the page the daily GitHub Action commits; there is nothing to build.
+[build]
+  publish = "site"

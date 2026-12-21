@@ -1,0 +1,13 @@
+{
+  "name": "rbi-circular-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily tracker of RBI circulars, scored for relevance to NBFC lenders.",
+  "scripts": {
+    "test": "node --test radar.test.mjs",
+    "refresh": "node tracker.mjs",
+    "build": "node build-page.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

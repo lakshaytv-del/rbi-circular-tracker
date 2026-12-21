@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Reads new RBI circulars, scores them for NBFC lenders and shows what needs action."><meta property="og:title" content="RBI Circular Tracker"><meta property="og:description" content="Reads new RBI circulars, scores them for NBFC lenders and shows what needs action."><meta property="og:type" content="website">
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
+<title>RBI Circular Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: briefing page. Headline + email action, four figures, two views (by week, by audience), what needs attention, full list. */
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --ink: #13202e; --muted: #5b6878; --line: #dde3ea; --accent: #1f4f78; --accent-ink: #ffffff;
+  --act: #b42318; --act-bg: #fdecea; --look: #94560a; --look-bg: #fcf0db; --low: #34648f; --low-bg: #e5eef7;
+  --none: #7b8695; --none-bg: #edf0f3; --ok: #1d7a4c; --ok-bg: #e3f3ea;
+  --head: "Instrument Sans", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e141b; --surface: #16202a; --ink: #e6ebf0; --muted: #9ba7b5; --line: #28333e; --accent: #8cbbe3; --accent-ink: #0e141b;
+  --act: #ff8a7a; --act-bg: #3d1c19; --look: #f0bb62; --look-bg: #3a2b12; --low: #8cb6e0; --low-bg: #1b2b3c;
+  --none: #8d97a4; --none-bg: #212a34; --ok: #6fd29d; --ok-bg: #163326; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e141b; --surface: #16202a; --ink: #e6ebf0; --muted: #9ba7b5; --line: #28333e; --accent: #8cbbe3; --accent-ink: #0e141b;
+  --act: #ff8a7a; --act-bg: #3d1c19; --look: #f0bb62; --look-bg: #3a2b12; --low: #8cb6e0; --low-bg: #1b2b3c;
+  --none: #8d97a4; --none-bg: #212a34; --ok: #6fd29d; --ok-bg: #163326; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body) }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 36px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px }
+h1, h2, h3 { font-family: var(--head); margin: 0; text-wrap: balance }
+h1 { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -.015em }
+h2 { font-size: 19px; font-weight: 600 }
+p { margin: 0 }
+a { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.muted { color: var(--muted) }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+section { display: grid; gap: 12px; min-width: 0 }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; min-width: 0 }
+
+/* Header */
+header { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between }
+header .t { display: grid; gap: 8px; min-width: 0; flex: 1 1 520px }
+.btn { font: 600 14px/1 var(--body); padding: 11px 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 8px }
+.btn.primary { background: var(--accent); color: var(--accent-ink) }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line) }
+.btn:disabled { opacity: .6; cursor: default }
+.btn svg { width: 16px; height: 16px }
+
+.verdict { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 10px; background: var(--ok-bg) }
+.verdict.alert { background: var(--act-bg) }
+.verdict .mark { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ok); color: var(--surface); display: grid; place-items: center; font-weight: 700 }
+.verdict.alert .mark { background: var(--act) }
+.verdict p { font-size: 17px; line-height: 1.45; max-width: 70ch }
+.verdict b { font-weight: 600 }
+
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.fig { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 6px }
+.fig .n { font: 700 34px/1 var(--head); font-variant-numeric: tabular-nums }
+.fig .l { font-size: 13.5px; color: var(--muted) }
+.fig.act .n { color: var(--act) } .fig.look .n { color: var(--look) } .fig.none .n { color: var(--none) }
+
+.views { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px }
+.views .panel { display: grid; gap: 14px; align-content: start }
+.views h3 { font: 600 15px/1.3 var(--head) }
+
+/* By week: stacked bars */
+.weeks { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 14px; align-items: end; height: 170px; padding-top: 8px }
+.wk { display: grid; grid-template-rows: auto 1fr; gap: 6px; height: 100%; align-items: end; justify-items: center }
+.wk .tot { font: 600 13px/1 var(--body); font-variant-numeric: tabular-nums }
+.wk .stack { width: 100%; max-width: 56px; display: flex; flex-direction: column-reverse; gap: 2px; align-self: end }
+.wk .stack i { display: block; border-radius: 3px }
+.wlabels { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 14px; font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 8px }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted) }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+
+/* By audience: horizontal bars */
+.aud { display: grid; gap: 12px }
+.aud .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 14px }
+.aud .row b { font-weight: 600; font-variant-numeric: tabular-nums }
+.aud .bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--none-bg); overflow: hidden }
+.aud .bar i { display: block; height: 100%; border-radius: 4px }
+
+/* Attention */
+.attn { display: grid; gap: 10px }
+.attn-item { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface) }
+.attn-item .date { font-size: 13px; color: var(--muted); grid-column: 2 }
+.attn-item h3 { grid-column: 2; font: 600 15.5px/1.35 var(--head) }
+.attn-item p { grid-column: 2; font-size: 14px; color: var(--muted) }
+.attn-item .badge { grid-row: 1 / span 3; align-self: start }
+
+/* List */
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.chip { font: 500 13px/1 var(--body); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink) }
+.chip .c { font-variant-numeric: tabular-nums; opacity: .65; margin-left: 4px }
+.search { flex: 1 1 220px; min-width: 0; font: 14px var(--body); padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink) }
+.tablebox { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto }
+table { width: 100%; border-collapse: collapse; min-width: 720px }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px }
+tr:last-child td { border-bottom: 0 }
+th { font: 600 12px/1.2 var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--bg) }
+td.date { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums }
+td.title a { color: var(--ink); font-weight: 500; text-decoration: none } td.title a:hover { text-decoration: underline; color: var(--accent) }
+td.title .pdf { font-size: 12.5px; margin-left: 6px; color: var(--accent) }
+.badge { font: 600 12px/1 var(--body); padding: 6px 9px; border-radius: 5px; white-space: nowrap; display: inline-block }
+.badge.act { background: var(--act-bg); color: var(--act) } .badge.look { background: var(--look-bg); color: var(--look) }
+.badge.low { background: var(--low-bg); color: var(--low) } .badge.none { background: var(--none-bg); color: var(--none) }
+.empty { padding: 28px; text-align: center; color: var(--muted) }
+.key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-size: 13.5px; color: var(--muted) }
+.key div { display: grid; gap: 6px; align-content: start }
+.key .badge { justify-self: start }
+footer { font-size: 12.5px; color: var(--muted) }
+
+/* Email dialog */
+dialog { border: 1px solid var(--line); border-radius: 12px; padding: 0; width: min(520px, calc(100vw - 32px)); background: var(--surface); color: var(--ink) }
+dialog::backdrop { background: rgba(10, 16, 24, .45) }
+.dlg { display: grid; gap: 14px; padding: 22px }
+.dlg h2 { font-size: 18px }
+.dlg label { display: grid; gap: 6px; font-size: 13px; font-weight: 500 }
+.dlg input, .dlg textarea { font: 14px var(--body); padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100% }
+.dlg textarea { resize: vertical; min-height: 70px }
+.dlg .acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end }
+.dlg .status { font-size: 13.5px; padding: 10px 12px; border-radius: 8px; background: var(--bg) }
+.dlg .status.ok { background: var(--ok-bg); color: var(--ok) }
+.dlg .status.err { background: var(--act-bg); color: var(--act) }
+.dlg .hint { font-size: 12.5px; color: var(--muted) }
+
+@media (max-width: 760px) {
+  .figures, .key { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .views { grid-template-columns: 1fr }
+  h1 { font-size: 27px }
+}
+</style>
+
+</head><body>
+<div class="wrap">
+  <header>
+    <div class="t">
+      <div class="eyebrow">Built for NBFC lending teams</div>
+      <h1>RBI circulars, last 30 days</h1>
+      <p class="muted" id="sub"></p>
+    </div>
+    <button class="btn primary" id="emailBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+      Email this update
+    </button>
+  </header>
+
+  <div class="verdict" id="verdict"><span class="mark" id="mark">✓</span><p id="answer"></p></div>
+
+  <div class="figures" id="figures"></div>
+
+  <div class="views">
+    <div class="panel">
+      <h3>Circulars by week</h3>
+      <div class="weeks" id="weeks"></div>
+      <div class="wlabels" id="wlabels"></div>
+      <div class="legend"><span><i style="background:var(--act)"></i>Action needed</span><span><i style="background:var(--look)"></i>For teams' attention</span><span><i style="background:var(--low)"></i>Indirect</span><span><i style="background:var(--none)"></i>Not applicable</span></div>
+    </div>
+    <div class="panel">
+      <h3>Who RBI addressed</h3>
+      <div class="aud" id="aud"></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="t-attn">
+    <h2 id="t-attn">Worth attention</h2>
+    <div class="attn" id="attn"></div>
+  </section>
+
+  <section aria-labelledby="t-all">
+    <h2 id="t-all">All circulars</h2>
+    <div class="controls" id="chips" role="group" aria-label="Filter by relevance"></div>
+    <input class="search" id="q" type="search" placeholder="Search circulars" aria-label="Search circulars">
+    <div class="tablebox"><table><thead><tr><th>Date</th><th>Circular</th><th>Relevance</th><th>Applies to</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="key">
+      <div><span class="badge act">Action needed</span>Changes how an NBFC lends, collects, onboards or discloses.</div>
+      <div><span class="badge look">For teams' attention</span>Applies to NBFCs; usually work for one team, no product change.</div>
+      <div><span class="badge low">Indirect</span>Addressed to partners NBFCs work with, such as payment operators.</div>
+      <div><span class="badge none">Not applicable</span>Addressed to banks or forex dealers only.</div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-how">
+    <h2 id="t-how">How it works</h2>
+    <p>NBFC product teams read dozens of RBI circulars to find the few that affect them. This tracker reads RBI's notification feed and listing page, removes duplicates, then scores each circular on who it applies to, its topic and the type of change. Rules do the sorting, so each label can be traced to a reason.</p>
+    <p class="muted">Built by Lakhshya Khurana, Senior Product Manager, with AI coding tools. <a href="https://www.linkedin.com/in/lakhshyakhurana" target="_blank" rel="noopener">LinkedIn</a></p>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form class="dlg" id="dlgForm" method="dialog">
+    <h2 id="dlgTitle">Email this update</h2>
+    <p class="hint" id="dlgHint"></p>
+    <label for="emTo">To<input id="emTo" type="text" inputmode="email" autocomplete="email" placeholder="manager@company.com" required></label>
+    <label for="emSubj">Subject<input id="emSubj" type="text"></label>
+    <label for="emNote">Note (optional)<textarea id="emNote" placeholder="Sharing this month's RBI update."></textarea></label>
+    <div class="status" id="dlgStatus" hidden></div>
+    <div class="acts">
+      <button class="btn ghost" type="button" id="copyBtn">Copy summary</button>
+      <button class="btn ghost" type="button" id="closeBtn">Close</button>
+      <button class="btn primary" type="submit" id="sendBtn">Open in email app</button>
+    </div>
+  </form>
+</dialog>
+
+<script id="data" type="application/json">{"generatedAt":"2026-12-21T02:22:23.816Z","today":"2026-12-21","cutoff":"2026-11-22","days":30,"threshold":60,"feedIds":[13793,13792,13791,13790,13789,13788,13787,13786,13785,13784],"log":[],"circulars":[{"id":13793,"title":"Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026","ref":"RBI/2026-27/338","date":"2026-12-15","published":"2026-12-15","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13793&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT338F7BC73C2361541FDB87391436C79FEDA.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1.3},{"id":13792,"title":"Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Amendment Directions, 2026","ref":"RBI/2026-27/337","date":"2026-12-15","published":"2026-12-15","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13792&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT337CB3F91778C024521A132CBED8E7A321D.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1.3},{"id":13791,"title":"Reserve Bank of India (Regional Rural Banks - Branch Authorisation) Amendment Directions, 2026","ref":"RBI/2026-27/336","date":"2026-12-15","published":"2026-12-15","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13791&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT336CAB98C5273A24B73B4F00F006B48D178.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1.3},{"id":13790,"title":"Reserve Bank of India (Local Area Banks - Branch Authorisation) Amendment Directions, 2026","ref":"RBI/2026-27/335","date":"2026-12-15","published":"2026-12-15","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13790&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT335792B32A0EABB44EEB2586D3A84F1C3D2.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1.3},{"id":13789,"title":"Reserve Bank of India (Payments Banks - Branch Authorisation) Amendment Directions, 2026","ref":"RBI/2026-27/334","date":"2026-12-15","published":"2026-12-15","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13789&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT334F9D3BC511F3240C0B71D0F6414487C88.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1.3},{"id":13788,"title":"Reserve Bank of India (Small Finance Banks - Branch Authorisation) Amendment Directions, 2026","ref":"RBI/2026-27/333","date":"2026-12-15","published":"2026-12-15","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13788&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT333C34BBF359D6D48B1B01A0522F67109A2.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1.3},{"id":13787,"title":"Reserve Bank of India (Commercial Banks - Branch Authorisation) Amendment Directions, 2026","ref":"RBI/2026-27/332","date":"2026-12-15","published":"2026-12-15","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13787&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT332F003D4B21F114CF0BC27BB7662F7B173.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1.3},{"id":13786,"title":"Swap Facility for FCNR (B) Deposits","ref":"RBI/2026-27/331","date":"2026-12-15","published":"2026-12-15","addressee":"All Authorised Dealer Category-I Banks","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13786&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT3313723A4DBBEFB4284991E7973FA57269F.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"addressee","topic":"other","weight":10,"severity":1},{"id":13785,"title":"Reserve Bank of India (Rural Co-operative Banks – Concentration Risk Management) Repeal Directions, 2026","ref":"RBI/2026-27/330","date":"2026-12-10","published":"2026-12-10","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13785&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT33054781AB2DA364A8198E16206650AB4B6.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":0.7},{"id":13784,"title":"Reserve Bank of India (Rural Co-operative Banks – Credit Facilities) – Amendment Directions, 2026","ref":"RBI/2026-27/329","date":"2026-12-10","published":"2026-12-10","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13784&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT329E1015F4D342F43D09C7E4F795F90AFDC.PDF","source":"feed","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1.3},{"id":13783,"title":"Reserve Bank of India (Rural Co-operative Banks - Concentration Risk Management) Directions, 2026","ref":"RBI/2026-27/328","date":"2026-12-10","published":"2026-12-10","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13783&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT328BCA4858C4147498DB4EB9DDBEADC61EE.PDF","source":"listing","score":5,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"nbfc_prudential","weight":30,"severity":1.6},{"id":13782,"title":"Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026","ref":"RBI/2026-27/327","date":"2026-12-10","published":"2026-12-10","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT3279A4EF3511E8347C38CEDAB3E2650DB1A.PDF","source":"listing","score":35,"alert":false,"hardRule":false,"gate":1,"gateSource":"sector_title","topic":"ai_governance","weight":35,"severity":1},{"id":13781,"title":"Re-organisation of districts in the NCT of Delhi - Lead Bank responsibility - North East district","ref":"RBI/2026-27/326","date":"2026-12-09","published":"2026-12-10","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13781&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTI326F7421856E9ED4B54BE64EC3EF035F535.PDF","source":"listing","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"default","topic":"other","weight":10,"severity":1},{"id":13779,"title":"Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026","ref":"RBI/FMRD/2026-27/481","date":"2026-12-04","published":"2026-12-04","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13779&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/481MD0412202608B5237576CB42A1B20F7B2EAD66F3F0.PDF","source":"listing","score":2,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"default","topic":"other","weight":10,"severity":1.6},{"id":13778,"title":"Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026","ref":"RBI/2026-27/325","date":"2026-12-04","published":"2026-12-04","addressee":"To, All Authorised Persons","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13778&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT325D84D5ADBC17A44FFB0615FF4731BD2DF.PDF","source":"listing","score":2,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"addressee","topic":"other","weight":10,"severity":1.6},{"id":13777,"title":"Penal Interest on shortfall in CRR and SLR requirements - Change in Bank Rate","ref":"RBI/2026-27/324","date":"2026-12-04","published":"2026-12-04","addressee":"All banks,","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13777&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT324A4E0A99BE8F2472B8C90FF984DAF6B59.PDF","source":"listing","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"addressee","topic":"other","weight":10,"severity":1},{"id":13776,"title":"Standing Liquidity Facility for Primary Dealers","ref":"RBI/2026-27/323","date":"2026-12-04","published":"2026-12-04","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13776&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT32366A794858143490B99E794EA3D85A239.PDF","source":"listing","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"default","topic":"other","weight":10,"severity":1},{"id":13775,"title":"Liquidity Adjustment Facility- Change in rates","ref":"RBI/2026-27/322","date":"2026-12-04","published":"2026-12-04","addressee":"All Liquidity Adjustment Facility (LAF) participants","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13775&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT322F91B07DBE0674CE7966FC8FB121BC8ED.PDF","source":"listing","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"default","topic":"other","weight":10,"severity":1},{"id":13774,"title":"Reserve Bank of India (Universal Banks – Licensing) Amendment Guidelines, 2026","ref":"RBI/DOR/2026-27/321","date":"2026-12-03","published":"2026-12-03","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13774&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT3219F5D939FF39D44DB8D424DEC4224904D.PDF","source":"listing","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1.3},{"id":13773,"title":"Risk Management and Inter-Bank Dealings - Foreign Exchange Risk Reserve (FERR) – Amendment","ref":"RBI/2026-27/320","date":"2026-12-03","published":"2026-12-03","addressee":"To, All Authorised Dealers","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13773&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTI320F5687EE410C14F3192976DA802643D45.PDF","source":"listing","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"default","topic":"other","weight":10,"severity":1.3},{"id":13772,"title":"Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Guidelines, 2026","ref":"RBI/DOR/2026-27/319","date":"2026-11-30","published":"2026-11-30","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13772&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT319FD2C87C4147E488DA7D8B56B8A007A9E.PDF","source":"listing","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":1},{"id":13771,"title":"Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Repeal Guidelines, 2026","ref":"RBI/DOR/2026-27/318","date":"2026-11-30","published":"2026-11-30","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13771&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT318467DF6D94835493AAE771B18E92295FB.PDF","source":"listing","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"other","weight":10,"severity":0.7},{"id":13769,"title":"Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026","ref":"RBI/FMRD/2026-27/480","date":"2026-11-30","published":"2026-11-30","addressee":"To All Eligible Market Participants","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13769&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/480MD2CA163844BCE48D289AAA0874E148BB3.PDF","source":"listing","score":2,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"applicability_para","topic":"other","weight":10,"severity":1.6},{"id":13768,"title":"Reserve Bank of India (Payment Banks - Know Your Customer) Amendment Directions, 2026","ref":"RBI/2026-27/316","date":"2026-11-27","published":"2026-11-27","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13768&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTI3160034F4085AC24678A877596FB6913F30.PDF","source":"listing","score":7,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"kyc_aml","weight":50,"severity":1.3},{"id":13767,"title":"Reserve Bank of India (Urban Co-operative Banks - Know Your Customer) Second Amendment Directions, 2026","ref":"RBI/2026-27/315","date":"2026-11-27","published":"2026-11-27","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13767&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT31549F0D9FEE2FD4B3F82B48E08FEE4C6FD.PDF","source":"listing","score":7,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"kyc_aml","weight":50,"severity":1.3},{"id":13766,"title":"Reserve Bank of India (Regional Rural Banks - Know Your Customer) Second Amendment Directions, 2026","ref":"RBI/2026-27/314","date":"2026-11-27","published":"2026-11-27","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13766&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTI3145E619244785C4FBD902150185BB9994F.PDF","source":"listing","score":7,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"kyc_aml","weight":50,"severity":1.3},{"id":13765,"title":"Reserve Bank of India (Local Area Banks - Know Your Customer) Second Amendment Directions, 2026","ref":"RBI/2026-27/313","date":"2026-11-27","published":"2026-11-27","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13765&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT3131A6E10F0F2D948FA91ED1E6CB60D6772.PDF","source":"listing","score":7,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"kyc_aml","weight":50,"severity":1.3},{"id":13764,"title":"Reserve Bank of India (Small Finance Banks - Know Your Customer) Second Amendment Directions, 2026","ref":"RBI/2026-27/312","date":"2026-11-27","published":"2026-11-27","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13764&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTI3124A40B3EDFBCF4DAA920AC3E218C451BB.PDF","source":"listing","score":7,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"kyc_aml","weight":50,"severity":1.3},{"id":13763,"title":"Reserve Bank of India (Commercial Banks - Know Your Customer) Second Amendment Directions, 2026","ref":"RBI/2026-27/311","date":"2026-11-27","published":"2026-11-27","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13763&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT311F735490DD0924A92AEB17144557F391A.PDF","source":"listing","score":7,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"kyc_aml","weight":50,"severity":1.3},{"id":13762,"title":"Reserve Bank of India (White Label ATM Operators) Directions, 2026","ref":"RBI/DPSS/2026-27/479","date":"2026-11-27","published":"2026-11-27","addressee":"The White Label ATMs Operators / All Scheduled Commercial Banks, including Regional Rural Banks / Urban Co-operative Banks / State Co-operative Banks / District Central Co-operative Banks / Authorised ATM Network Operators / Card Payment Network Operators","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13762&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/MD4797B5FE2A6E13040789D13068AEBF7A964.PDF","source":"listing","score":2,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"addressee","topic":"other","weight":10,"severity":1.6},{"id":13761,"title":"Reserve Bank of India (Cash Withdrawal Transactions through Automated Teller Machines and Point of Sale Terminals) Directions, 2026","ref":"RBI/DPSS/2026-27/478","date":"2026-11-27","published":"2026-11-27","addressee":"All Scheduled Commercial Banks, including Regional Rural Banks / Urban Co-operative Banks / State Co-operative Banks / District Central Co-operative Banks / Authorised Payment System Providers and System Participants","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13761&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/MD478B97A8B21B85D417E96D2FA9EDC2A2A8E.PDF","source":"listing","score":12,"alert":false,"hardRule":false,"gate":0.3,"gateSource":"addressee","topic":"fair_practices","weight":55,"severity":0.7},{"id":13760,"title":"Reserve Bank of India (Digital Payments – Card-based transaction) Directions, 2026","ref":"RBI/DPSS/2026-27/477","date":"2026-11-27","published":"2026-11-27","addressee":"Authorised Payment System Providers and System Participants (Banks and Non-Banks)","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13760&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/477MD27112026EF6EF971FB54489288F4B731B409D9CE.PDF","source":"listing","score":5,"alert":false,"hardRule":false,"gate":0.3,"gateSource":"addressee","topic":"other","weight":10,"severity":1.6},{"id":13759,"title":"Section 42(1) of the Reserve Bank of India Act, 1934 - Change in Daily Minimum Cash Reserve Maintenance Requirement","ref":"RBI/2026-27/310","date":"2026-11-27","published":"2026-11-27","addressee":"All Scheduled Banks,","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13759&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/310NTFF0FFDF6AF554020849CBE9D36E4E36E.PDF","source":"listing","score":1,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"addressee","topic":"other","weight":10,"severity":1},{"id":13758,"title":"Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 01 Entry","ref":"RBI/2026-27/309","date":"2026-11-26","published":"2026-11-26","addressee":"The Chairpersons/ CEOs of the Commercial Banks, Small Finance Banks, Payment Banks, Urban Co-operative Banks, Rural Co-operative Banks, Regional Rural Banks, Local Area Banks, Non-Banking Financial Companies, Asset Reconstruction Companies, All India Financial Institutions","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13758&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOT309904E5207ECC44B5E833622063BA14EB2.PDF","source":"by-id","score":35,"alert":false,"hardRule":false,"gate":1,"gateSource":"addressee","topic":"kyc_aml","weight":50,"severity":0.7},{"id":13757,"title":"Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 81 entries","ref":"RBI/2026-27/308","date":"2026-11-26","published":"2026-11-26","addressee":"The Chairpersons/ CEOs of the Commercial Banks, Small Finance Banks, Payment Banks, Urban Co-operative Banks, Rural Co-operative Banks, Regional Rural Banks, Local Area Banks, Non-Banking Financial Companies, Asset Reconstruction Companies, All India Financial Institutions","link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13757&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOT308C7580D31685C4B3689358B1095DA928F.PDF","source":"by-id","score":35,"alert":false,"hardRule":false,"gate":1,"gateSource":"addressee","topic":"kyc_aml","weight":50,"severity":0.7},{"id":13756,"title":"Reserve Bank of India (All India Financial Institutions - Securitisation Transactions) Amendment Directions, 2026","ref":"RBI/2026-27/307","date":"2026-11-23","published":"2026-11-23","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13756&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF","source":"by-id","score":4,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"default","topic":"nbfc_prudential","weight":30,"severity":1.3},{"id":13755,"title":"Reserve Bank of India (Non-Banking Financial Companies - Securitisation Transactions) Amendment Directions, 2026","ref":"RBI/2026-27/306","date":"2026-11-23","published":"2026-11-23","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13755&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT3067514ABFAA5774374811512162FA39EB4.PDF","source":"by-id","score":39,"alert":false,"hardRule":false,"gate":1,"gateSource":"title","topic":"nbfc_prudential","weight":30,"severity":1.3},{"id":13754,"title":"Reserve Bank of India (Small Finance Banks - Securitisation Transactions) Amendment Directions, 2026","ref":"RBI/2026-27/305","date":"2026-11-23","published":"2026-11-23","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13754&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT30511C215AE336743B58993F87C02ECC002.PDF","source":"by-id","score":4,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"nbfc_prudential","weight":30,"severity":1.3},{"id":13753,"title":"Reserve Bank of India (Commercial Banks - Securitisation Transactions) Amendment Directions, 2026","ref":"RBI/2026-27/304","date":"2026-11-23","published":"2026-11-23","addressee":null,"link":"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13753&Mode=0","pdf":"https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT3043637FDEB03CF4D13A0F337D17BF78F0B.PDF","source":"by-id","score":4,"alert":false,"hardRule":false,"gate":0.1,"gateSource":"title","topic":"nbfc_prudential","weight":30,"severity":1.3}]}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var C = D.circulars;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmt(d, yr) { var p = d.split('-'); return +p[2] + ' ' + MON[+p[1] - 1] + (yr ? ' ' + p[0] : ''); }
+
+  var LV = { act: 'Action needed', look: "For teams' attention", low: 'Indirect', none: 'Not applicable' };
+  var COLOR = { act: 'var(--act)', look: 'var(--look)', low: 'var(--low)', none: 'var(--none)' };
+  function level(c) { return c.alert ? 'act' : c.score >= 30 ? 'look' : c.score >= 10 ? 'low' : 'none'; }
+  function audience(c) {
+    var a = (c.addressee || '') + ' ' + c.title;
+    if (c.gate === 1) return 'NBFCs and other lenders';
+    if (c.gate === 0.3 || /Payment System Operator/i.test(a)) return 'Payment operators';
+    if (/FEMA|Foreign Exchange|Authorised Dealer|Authorised Persons/i.test(a)) return 'Forex dealers';
+    return 'Banks';
+  }
+  var TEAM = { kyc_aml: 'KYC and sanctions screening', credit_reporting: 'Credit bureau reporting', payments_mandates: 'Payments', it_outsourcing_data: 'IT and security', nbfc_prudential: 'Finance and risk' };
+  function meaning(c) {
+    if (/UAPA|Sanctions List/i.test(c.title)) return 'Update to the UN sanctions list. The KYC team updates its screening lists; no product change.';
+    if (c.topic === 'ai_governance') return 'Covers how financial firms govern, test and disclose their use of AI. Relevant to any AI bot or model in use.';
+    if (/Securitisation/i.test(c.title)) return 'Changes securitisation rules. For finance and treasury teams at NBFCs that securitise loans.';
+    if (c.lv === 'act') return 'Changes rules for NBFC lenders. Review with compliance and the product owner.';
+    return 'For the ' + (TEAM[c.topic] || 'compliance').toLowerCase() + ' team to review; no product change.';
+  }
+  C.forEach(function (c) { c.lv = level(c); c.aud = audience(c); });
+  var count = { act: 0, look: 0, low: 0, none: 0 };
+  C.forEach(function (c) { count[c.lv]++; });
+  var period = fmt(D.cutoff) + ' – ' + fmt(D.today, true);
+  var asOf = new Date(D.generatedAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+
+  // Header + verdict
+  $('sub').textContent = period + ' · as of ' + asOf;
+  var attn = C.filter(function (c) { return c.lv === 'act' || c.lv === 'look'; });
+  var sanctions = attn.filter(function (c) { return /UAPA|Sanctions List/i.test(c.title); }).length;
+  var answer;
+  if (count.act) {
+    $('verdict').classList.add('alert'); $('mark').textContent = '!';
+    answer = '<b>' + count.act + ' circular' + (count.act > 1 ? 's need' : ' needs') + ' action.</b> RBI issued ' + C.length + ' circulars in this period; see “Worth attention” below.';
+  } else {
+    answer = '<b>No new action needed for NBFC lending products.</b> RBI issued ' + C.length + ' circulars in the last ' + D.days + ' days. ' +
+      (count.look ? count.look + ' are worth a team’s attention' + (sanctions ? ', including ' + sanctions + ' sanctions-list updates for KYC teams' : '') + '. The rest are mainly for banks, payment operators and forex dealers.' : 'None applies to NBFC lenders.');
+  }
+  $('answer').innerHTML = answer;
+  var summaryText = answer.replace(/<[^>]+>/g, '');
+
+  $('figures').innerHTML = [
+    ['', C.length, 'Circulars issued'],
+    ['act', count.act, 'Need action'],
+    ['look', count.look, "For teams' attention"],
+    ['none', count.low + count.none, 'Indirect or not applicable'],
+  ].map(function (f) { return '<div class="fig ' + f[0] + '"><span class="n">' + f[1] + '</span><span class="l">' + f[2] + '</span></div>'; }).join('');
+
+  // By week (weeks ending today, oldest first)
+  var end = Date.parse(D.today), nW = Math.ceil(D.days / 7), weeks = [];
+  for (var w = nW - 1; w >= 0; w--) {
+    var to = end - w * 7 * 86400e3, from = Math.max(to - 6 * 86400e3, Date.parse(D.cutoff));
+    weeks.push({ from: new Date(from).toISOString().slice(0, 10), to: new Date(to).toISOString().slice(0, 10), items: [] });
+  }
+  C.forEach(function (c) { weeks.forEach(function (wk) { if (c.date >= wk.from && c.date <= wk.to) wk.items.push(c); }); });
+  var maxW = Math.max.apply(null, weeks.map(function (wk) { return wk.items.length; }).concat([1]));
+  $('weeks').style.setProperty('--n', weeks.length); $('wlabels').style.setProperty('--n', weeks.length);
+  $('weeks').innerHTML = weeks.map(function (wk) {
+    var segs = ['act', 'look', 'low', 'none'].map(function (k) {
+      var n = wk.items.filter(function (c) { return c.lv === k; }).length;
+      return n ? '<i style="height:' + (n / maxW * 130) + 'px;background:' + COLOR[k] + '" title="' + n + ' ' + LV[k].toLowerCase() + '"></i>' : '';
+    }).join('');
+    return '<div class="wk"><span class="tot">' + (wk.items.length || '') + '</span><div class="stack" role="img" aria-label="' + wk.items.length + ' circulars, ' + fmt(wk.from) + ' to ' + fmt(wk.to) + '">' + segs + '</div></div>';
+  }).join('');
+  $('wlabels').innerHTML = weeks.map(function (wk) { return '<span>' + fmt(wk.from) + '–' + fmt(wk.to) + '</span>'; }).join('');
+
+  // Who RBI addressed
+  var AUD = ['NBFCs and other lenders', 'Banks', 'Payment operators', 'Forex dealers'];
+  var AUDC = { 'NBFCs and other lenders': 'var(--look)', 'Banks': 'var(--none)', 'Payment operators': 'var(--low)', 'Forex dealers': 'var(--none)' };
+  $('aud').innerHTML = AUD.map(function (a) {
+    var n = C.filter(function (c) { return c.aud === a; }).length;
+    return '<div class="row"><span>' + a + '</span><b>' + n + '</b><div class="bar"><i style="width:' + (n / C.length * 100) + '%;background:' + AUDC[a] + '"></i></div></div>';
+  }).join('');
+
+  // Worth attention
+  $('attn').innerHTML = attn.length ? attn.map(function (c) {
+    return '<article class="attn-item"><span class="badge ' + c.lv + '">' + LV[c.lv] + '</span><span class="date">' + fmt(c.date, true) + '</span>' +
+      '<h3><a href="' + esc(c.link) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + esc(c.title) + '</a></h3><p>' + esc(meaning(c)) + '</p></article>';
+  }).join('') : '<div class="panel muted">Nothing in this period applies to NBFC lenders.</div>';
+
+  // All circulars
+  var state = { lv: 'all', q: '' };
+  var chipsDef = [['all', 'All', C.length], ['act', LV.act, count.act], ['look', LV.look, count.look], ['low', LV.low, count.low], ['none', LV.none, count.none]];
+  function drawChips() { $('chips').innerHTML = chipsDef.map(function (c) { return '<button class="chip" type="button" data-lv="' + c[0] + '" aria-pressed="' + (state.lv === c[0]) + '">' + esc(c[1]) + '<span class="c">' + c[2] + '</span></button>'; }).join(''); }
+  function drawRows() {
+    var q = state.q.toLowerCase();
+    var rows = C.filter(function (c) { return (state.lv === 'all' || c.lv === state.lv) && (!q || (c.title + ' ' + c.aud).toLowerCase().indexOf(q) >= 0); });
+    $('rows').innerHTML = rows.length ? rows.map(function (c) {
+      return '<tr><td class="date">' + fmt(c.date, true) + '</td><td class="title"><a href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.title) + '</a>' +
+        (c.pdf ? '<a class="pdf" href="' + esc(c.pdf) + '" target="_blank" rel="noopener">PDF</a>' : '') + '</td><td><span class="badge ' + c.lv + '">' + LV[c.lv] + '</span></td><td>' + esc(c.aud) + '</td></tr>';
+    }).join('') : '<tr><td colspan="4" class="empty">No circulars match. Clear the search or pick another filter.</td></tr>';
+  }
+  $('chips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; state.lv = b.dataset.lv; drawChips(); drawRows(); });
+  $('q').addEventListener('input', function (e) { state.q = e.target.value; drawRows(); });
+  drawChips(); drawRows();
+  $('foot').textContent = 'Source: Reserve Bank of India notifications (rbi.org.in), ' + period + '. Not legal advice; read the original circular before acting.';
+
+  // ---------- Email ----------
+  var subject = 'RBI circulars: ' + period;
+  function emailText(note) {
+    return (note ? note + '\n\n' : '') + 'RBI circulars, ' + period + '\n\n' + summaryText + '\n\n' +
+      C.length + ' issued, ' + count.act + ' need action, ' + count.look + " for teams' attention, " + (count.low + count.none) + ' not applicable.\n' +
+      (attn.length ? '\nWorth attention:\n' + attn.map(function (c) { return '- ' + c.title + ' (' + fmt(c.date) + ')\n  ' + meaning(c) + '\n  ' + c.link; }).join('\n') + '\n' : '') +
+      '\nAll circulars:\n' + C.map(function (c) { return '- ' + fmt(c.date) + ' | ' + LV[c.lv] + ' | ' + c.title; }).join('\n') +
+      '\n\nSource: Reserve Bank of India notifications (rbi.org.in), as of ' + asOf + '.';
+  }
+
+  var dlg = $('dlg'), status = $('dlgStatus');
+  $('emSubj').value = subject;
+  function setStatus(kind, html) { status.hidden = !html; status.className = 'status' + (kind ? ' ' + kind : ''); status.innerHTML = html || ''; }
+  $('dlgHint').textContent = 'Opens the message in your email app, or copy the summary and paste it into an email.';
+
+  $('emailBtn').addEventListener('click', function () { setStatus('', ''); $('sendBtn').disabled = false; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); $('emTo').focus(); });
+  $('closeBtn').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+
+  function recipients() {
+    var list = $('emTo').value.split(/[,;\s]+/).filter(Boolean);
+    var bad = list.filter(function (a) { return !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a); });
+    return { list: list, bad: bad };
+  }
+
+  $('dlgForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = recipients();
+    if (!r.list.length) { setStatus('err', 'Enter at least one email address.'); return; }
+    if (r.bad.length) { setStatus('err', 'Check this address: ' + esc(r.bad[0])); return; }
+    var note = $('emNote').value.trim(), subj = $('emSubj').value.trim() || subject;
+      var href = 'mailto:' + r.list.map(encodeURIComponent).join(',') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(emailText(note));
+      var a = document.createElement('a'); a.href = href; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+      setStatus('', 'Your email app should open with the message. If nothing happened, use Copy summary and paste it into an email.');
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var text = emailText($('emNote').value.trim());
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (x) {}
+      ta.remove(); setStatus(ok ? 'ok' : 'err', ok ? 'Summary copied. Paste it into an email.' : 'Copy was blocked by the browser. Select the text on the page instead.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { setStatus('ok', 'Summary copied. Paste it into an email.'); }, fallback);
+    else fallback();
+  });
+})();
+</script>
+
+</body></html>
