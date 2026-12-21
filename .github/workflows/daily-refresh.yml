@@ -19,8 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
       - run: npm test
-      - run: node tracker.mjs
+      - name: Fetch, score and build the page
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+        run: node tracker.mjs
       - name: Commit the new page
         run: |
           git config user.name "github-actions[bot]"

@@ -1,0 +1,12 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "scorePrompt": "prompts/score-v1.md",
+  "explainPrompt": "prompts/explain-v1.md",
+  "maxScoreChars": 24000,
+  "maxExplainChars": 400000,
+  "maxScoresPerRun": 60,
+  "maxExplainsPerRun": 10,
+  "lowConfidence": 0.6,
+  "disagreementGap": 30
+}
