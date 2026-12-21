@@ -16,6 +16,12 @@ Score = who it applies to × topic weight × type of change. No AI model is invo
 
 60 or more means **action needed**, 30 to 59 **for teams' attention**, 10 to 29 **indirect**. Titles on digital lending, recovery agents, fair practices, co-lending or KYC that bind NBFCs are always flagged for action.
 
+## Daily email
+
+After each refresh, `notify.mjs` emails a short summary of circulars not covered by an earlier email, sent through [Resend](https://resend.com). Quiet days get a one-line email, and a failed refresh gets a failure notice.
+
+Set two repository secrets: `RESEND_API_KEY` and `EMAIL_TO`. Without them the email is skipped. Optionally set the repository variable `TRACKER_URL` to link the published page. `node notify.mjs --dry-run` prints the email without sending it.
+
 ## Run it
 
 ```

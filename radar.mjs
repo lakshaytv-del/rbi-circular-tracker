@@ -168,6 +168,15 @@ export const backfillTitleMatches = (a, b) => normTitle(a) !== '' && normTitle(a
 
 const PDF_RE = /https?:\/\/rbidocs\.rbi\.org\.in\/rdocs\/notification\/PDFs\/[A-Za-z0-9]+\.PDF/i;
 
+/** Ids between the lowest and highest known Id that no source listed. RBI's listing page can leave circulars out. */
+export function missingIds(ids) {
+  const known = new Set(ids);
+  if (!known.size) return [];
+  const out = [];
+  for (let id = Math.max(...known) - 1; id > Math.min(...known); id--) if (!known.has(id)) out.push(id);
+  return out;
+}
+
 /** Rows of the Notifications listing page: { rbiId, title, date, pdf }. */
 export function parseListing(html) {
   const rows = [];

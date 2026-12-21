@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  parseFeed, extractRbiId, parsePubDateIST, selectNew, findGap, backfillMatches, backfillTitleMatches,
+  parseFeed, extractRbiId, parsePubDateIST, selectNew, findGap, backfillMatches, backfillTitleMatches, missingIds,
   parseListing, parseNotificationPage, applicability, scoreItem, reconcileScore, checkCites, THRESHOLD,
 } from './radar.mjs';
 import { LIVE_FEED_XML, LISTING_HTML, PAGE, SYNTHETIC_RBC, buildFeed } from './fixture.mjs';
@@ -158,4 +158,10 @@ test('securitisation change matters for NBFCs but not for banks', () => {
   const t = (e) => scoreItem({ title: `Reserve Bank of India (${e} - Securitisation Transactions) Amendment Directions, 2026`, bodyText: '' });
   assert.equal(t('Non-Banking Financial Companies').score, 39);
   assert.ok(t('Commercial Banks').score < 10);
+});
+
+test('Ids that the feed and listing both leave out are found', () => {
+  assert.deepEqual(missingIds([13782, 13781, 13779, 13771, 13772, 13773, 13774, 13775, 13776, 13777, 13778, 13769]), [13780, 13770]);
+  assert.deepEqual(missingIds([5, 4, 3]), []);
+  assert.deepEqual(missingIds([]), []);
 });

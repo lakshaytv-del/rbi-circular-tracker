@@ -7,7 +7,7 @@
 // Usage: NODE_USE_ENV_PROXY=1 node tracker.mjs [--days 30]   (env var only needed behind a proxy)
 
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { parseFeed, parseListing, parseNotificationPage, backfillMatches, scoreItem, THRESHOLD } from './radar.mjs';
+import { parseFeed, parseListing, parseNotificationPage, backfillMatches, missingIds, scoreItem, THRESHOLD } from './radar.mjs';
 import { buildPage } from './build-page.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
@@ -48,6 +48,20 @@ for (const row of rows) {
   if (!backfillMatches(row, page)) { log.push(`skip ${row.rbiId}: page does not match listing row`); continue; }
   items.push({ ...page, rbiId: row.rbiId, source: 'listing', published: listingDate(row.date) });
   have.add(row.rbiId);
+}
+
+// Ids that neither the feed nor the listing shows: fetch each one directly, and log any that can't be read.
+for (const id of missingIds([...have, ...rowById.keys()])) {
+  let page;
+  try {
+    page = parseNotificationPage(await get(`${BASE}NotificationUser.aspx?Id=${id}&Mode=0`));
+  } catch (e) { log.push(`skip ${id}: ${e.message}`); continue; }
+  if (!page.title) { log.push(`skip ${id}: no circular on page`); continue; }
+  if (page.pdf && items.some((i) => i.pdf?.toLowerCase() === page.pdf.toLowerCase())) { log.push(`skip ${id}: page shows a different circular`); continue; }
+  // Some FEMA notifications print no date in the usual place: use the next circular's date.
+  const next = items.filter((i) => i.rbiId > id).sort((a, b) => a.rbiId - b.rbiId)[0];
+  items.push({ ...page, rbiId: id, source: 'gap', published: page.circularDate ?? next?.published ?? istToday });
+  have.add(id);
 }
 
 // Below the listing: walk down by Id until a circular is older than the window (max 40 fetches).

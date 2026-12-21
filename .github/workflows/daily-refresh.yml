@@ -28,3 +28,19 @@ jobs:
           git add site data
           git diff --cached --quiet || git commit -m "Daily refresh $(TZ=Asia/Kolkata date +%F)"
           git push
+      - name: Email the summary
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          TRACKER_URL: ${{ vars.TRACKER_URL }}
+        run: |
+          node notify.mjs
+          git add data
+          git diff --cached --quiet || git commit -m "Record emailed circulars"
+          git push
+      - name: Email if the refresh failed
+        if: failure()
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: node notify.mjs --failed
