@@ -45,6 +45,26 @@ Create a free Gemini API key in Google AI Studio (no card needed) and add it as 
 
 To switch provider or model without a code edit, set the repository variables `RADAR_PROVIDER` (`gemini` or `anthropic`) and `RADAR_MODEL`. Claude needs the `ANTHROPIC_API_KEY` secret.
 
+## Explainer page on Vercel
+
+`site/explain.html` takes a pasted circular, or an RBI Id, and shows the same score and explainer the daily job makes: what changed, who it applies to, the effective date, actions by team with their paragraph, what it replaces and open questions. Results can be copied as text or downloaded as JSON. Each item on the tracker has an **Explain** button that opens it.
+
+The page needs `api/explain.mjs`, a Vercel function that holds the model key, so it works on the Vercel copy of the site only; the GitHub Pages copy says so. Vercel serves the whole `site/` folder, tracker included, and redeploys after each daily refresh commit.
+
+- **Plan:** Vercel's free Hobby plan. If a free limit is ever reached, Vercel pauses the feature rather than charging, and the function uses the free Gemini key, so there is no bill.
+- **Passcode:** set `EXPLAIN_PASSCODE` in Vercel. With none set, every request is refused. The page asks for it once and keeps it in that browser.
+- **Daily cap:** `EXPLAIN_DAILY_CAP` (default 20) explanations a day. The count lives in each running copy of the function, so it is a brake rather than a hard limit; Gemini's free daily quota is the hard one, and it is shared with the daily job.
+- **Saved answers:** an Id the morning run already scored and explained comes from `data/tracker-data.json`, with no model call.
+- **Not built yet:** PDF upload and streamed results (spec, weekend 2). Paste the text, or give the Id.
+
+Set up once:
+
+1. Sign in at vercel.com with GitHub, then **Add New > Project** and import `rbi-circular-tracker`. Leave the settings as `vercel.json` sets them.
+2. Before deploying, add environment variables: `EXPLAIN_PASSCODE` (any passcode you choose) and `GEMINI_API_KEY` (the same free key as the GitHub secret).
+3. Deploy, open `https://<project>.vercel.app/explain.html` and try one of the example Ids.
+
+If you change a variable later, redeploy for it to take effect.
+
 ## Run it
 
 ```
@@ -56,7 +76,7 @@ npm run refresh   # fetch RBI now and rebuild the page
 npm run build     # rebuild the page from saved data
 ```
 
-Node 20 or later. Gemini is called over its REST API with no extra package.
+Node 22 (pinned in `package.json`, which Vercel and the workflow both use). Gemini is called over its REST API with no extra package.
 
 ## Limits
 

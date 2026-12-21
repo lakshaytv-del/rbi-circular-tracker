@@ -5,13 +5,13 @@
   "type": "module",
   "description": "Daily tracker of RBI circulars, scored for relevance to NBFC lenders.",
   "scripts": {
-    "test": "node --test radar.test.mjs notify.test.mjs llm.test.mjs",
+    "test": "node --test radar.test.mjs notify.test.mjs llm.test.mjs explainer.test.mjs",
     "dry-run": "node dry-run.mjs",
     "refresh": "node tracker.mjs",
     "build": "node build-page.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0"
