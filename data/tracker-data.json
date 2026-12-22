@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-12-21T16:19:11.078Z",
-  "today": "2026-12-21",
-  "cutoff": "2026-11-22",
+  "generatedAt": "2026-12-22T09:00:04.219Z",
+  "today": "2026-12-22",
+  "cutoff": "2026-11-23",
   "days": 30,
   "threshold": 60,
-  "claude": {
-    "model": "claude-haiku-5-5",
+  "ai": {
+    "provider": "gemini",
+    "label": "Gemini",
+    "model": "gemini-3.5-flash-lite",
     "on": false,
     "stats": {
       "scored": 0,
@@ -13,6 +15,7 @@
       "explained": 0,
       "failed": 0,
       "skipped": 42,
+      "quotaHit": false,
       "inputTokens": 0,
       "outputTokens": 0
     }
@@ -29,17 +32,19 @@
     13786,
     13785
   ],
-  "log": [],
+  "log": [
+    "read 1 PDF(s) for circulars with only a short note on the page"
+  ],
   "circulars": [
     {
       "id": 13794,
       "title": "Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
-      "ref": null,
+      "ref": "RBI/FMRD/2026-27/482",
       "date": "2026-12-21",
       "published": "2026-12-21",
       "addressee": null,
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13794&Mode=0",
-      "pdf": null,
+      "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/482MD899818B40F4949EB888F22F5E9D21197.PDF",
       "source": "feed",
       "score": 2,
       "alert": false,
@@ -612,7 +617,7 @@
       "addressee": null,
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13772&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT319FD2C87C4147E488DA7D8B56B8A007A9E.PDF",
-      "source": "listing",
+      "source": "by-id",
       "score": 1,
       "alert": false,
       "hardRule": false,
@@ -638,7 +643,7 @@
       "addressee": null,
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13771&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT318467DF6D94835493AAE771B18E92295FB.PDF",
-      "source": "listing",
+      "source": "by-id",
       "score": 1,
       "alert": false,
       "hardRule": false,
@@ -664,7 +669,7 @@
       "addressee": "To All Authorised Persons",
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13770&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/317NT618B4E4FC2484F6EAC2C55C8885BA5C8.PDF",
-      "source": "listing",
+      "source": "by-id",
       "score": 1,
       "alert": false,
       "hardRule": false,
@@ -690,7 +695,7 @@
       "addressee": "To All Eligible Market Participants",
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13769&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/480MD2CA163844BCE48D289AAA0874E148BB3.PDF",
-      "source": "listing",
+      "source": "by-id",
       "score": 2,
       "alert": false,
       "hardRule": false,
