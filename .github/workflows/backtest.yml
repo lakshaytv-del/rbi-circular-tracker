@@ -57,6 +57,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/backtest-circulars.json data/backtest-results.json site/backtest.html
           git diff --cached --quiet && exit 0
-          git commit -m "Backtest results $(TZ=Asia/Kolkata date +%F)"
+          git commit -m "Backtest results $(TZ=Asia/Kolkata date +%F) [skip ci]"
           git pull --rebase origin "${{ github.head_ref || github.ref_name }}"
           git push origin HEAD:"${{ github.head_ref || github.ref_name }}"

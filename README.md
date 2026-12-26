@@ -1,6 +1,6 @@
 # RBI Circular Tracker
 
-Finds the few RBI circulars that matter to an NBFC lender among the dozens issued each month.
+Finds the few RBI circulars that matter to an NBFC lender among the dozens issued each month, and says why. A [backtest on 30 past circulars](#backtest-does-the-scoring-work) measures how well it sorts them.
 
 Every morning a GitHub Action reads RBI's notification feed and listing page, scores each circular, and commits a fresh page to `site/`, which the Publish page workflow puts on GitHub Pages at https://lakshaytv-del.github.io/rbi-circular-tracker/ (turn it on once under Settings > Pages > Source: GitHub Actions). `netlify.toml` still works if you prefer Netlify.
 
@@ -30,6 +30,72 @@ Two scores, kept side by side.
 The model is called only for Ids missing from `data/llm-cache.json`, or when the model, the prompt version or the circular's text changes, so the same circulars are never re-scored each morning. RBI issues about 45 circulars a month, well inside Gemini's free daily requests; calls are spaced 5 seconds apart for the per-minute limit. Each run is capped at 60 scores and 10 explainers.
 
 The provider is a config choice in `config/radar.json`: `gemini` (free, the default) or `anthropic` (Claude Haiku 5.5, paid, about $0.15 a month). Google may use free-tier prompts to improve its products; the radar sends only public RBI circulars and the profile in `config/`, so keep employer or customer data out of that file.
+
+## Backtest: does the scoring work?
+
+A quiet month shows no Action items, so the proof is a backtest on 30 past circulars with a known answer: 10 that this NBFC profile must act on (digital lending, default loss guarantee, recovery agents, penal charges, floating-rate resets, Key Facts Statement, co-lending, pre-payment charges, NBFC conduct rules, a KYC amendment) and 20 it need not (bank-only, payment operators, FEMA, money markets, sanctions-list refreshes, and a bank-only KYC amendment). The answer key is `config/backtest-set.json`. **The labels were proposed by Claude from the profile and rubric, and still need a human check.**
+
+Targets from the build spec: **recall 100%** (every must-act circular reaches Action) and **precision 80% or more** (Action items that are right).
+
+**Results, 26 Dec 2026, fixed rules only** (no AI key was set, so the model was not run):
+
+| Scorer | Recall | Precision | Verdict |
+| --- | --- | --- | --- |
+| Fixed rules with the hard-rule floor | 30% (3 of 10) | 100% (3 of 3) | Below target: misses 7 must-act circulars |
+| Gemini 3.5 Flash-Lite with the rules as floor | not run yet | not run yet | Add `GEMINI_API_KEY`, then run the Backtest workflow |
+
+What the rules get wrong, and why:
+
+- **Who it applies to.** Recovery agents, co-lending and pre-payment charges say they bind "regulated entities", which the rules don't read as NBFCs. The Key Facts Statement lists NBFCs as addressees, but it has no "Madam / Sir" line, which the rules need to find the addressee block. The KYC amendment never says whom it binds: that sits in the parent Master Direction. With no addressee found, the rules fall back to "banks only" (× 0.1) and score each of the five under 10.
+- **Topic weight.** Penal charges and floating-rate resets bind NBFCs but score 55 (fair practices 55 × 1.0 × 1.0), just under Action, because the fair-practices hard rule fires only on "Fair Practices Code" or "Responsible Business Conduct" in the title.
+- **No false alarms.** None of the 20 must-not circulars reached Action; the sanctions-list refreshes and the AI guidance land in "for teams' attention".
+
+This is why the model is the primary scorer and the rules are only a floor: the rules are precise but blind to applicability written in prose. The backtest is the gate for the model too: if it misses any must-act circular, scoring moves to a larger model (a config change, `RADAR_MODEL`).
+
+Every circular, with the band each scorer gave it (✗ = wrong side of Action):
+
+| Id | Circular | Answer key | Rules |
+| --- | --- | --- | --- |
+| [12848](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848&Mode=0) | Reserve Bank of India (Digital Lending) Directions, 2025 | Action | 96 Action (hard rule) |
+| [12514](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12514&Mode=0) | Guidelines on Default Loss Guarantee (DLG) in Digital Lending | Action | 60 Action (hard rule) |
+| [12378](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12378&Mode=0) | Outsourcing of Financial Services - Responsibilities of regulated entities employing Recovery Agents | Action | 6 None ✗ |
+| [12527](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12527&Mode=0) | Fair Lending Practice - Penal Charges in Loan Accounts | Action | 55 Attention ✗ |
+| [12529](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529&Mode=0) | Reset of Floating Interest Rate on Equated Monthly Instalments (EMI) based Personal Loans ( | Action | 55 Attention ✗ |
+| [12663](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663&Mode=0) | Key Facts Statement (KFS) for Loans & Advances | Action | 6 None ✗ |
+| [12888](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12888&Mode=0) | Reserve Bank of India (Co-Lending Arrangements) Directions, 2025 | Action | 8 None ✗ |
+| [12878](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0) | Reserve Bank of India (Pre-payment Charges on Loans) Directions, 2025 | Action | 9 None ✗ |
+| [12942](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12942&Mode=0) | Reserve Bank of India (Non-Banking Financial Companies – Responsible Business Conduct) Directions, 2025 (Updated as on July 1, 2026) | Action | 88 Action (hard rule) |
+| [12866](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12866&Mode=0) | Reserve Bank of India (Know Your Customer (KYC)) (Amendment) Directions, 2025 | Action | 7 None ✗ |
+| [13808](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13808&Mode=0) | Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026 | Not Action | 2 None |
+| [13806](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13806&Mode=0) | Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026 | Not Action | 2 None |
+| [13805](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13805&Mode=0) | Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026 | Not Action | 4 None |
+| [13802](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13802&Mode=0) | Reserve Bank of India (Rural Co-operative Banks - Governance) Second Amendment Directions, 2026 | Not Action | 1 None |
+| [13795](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13795&Mode=0) | Reserve Bank of India (Commercial Banks - Governance) Second Amendment Directions, 2026 | Not Action | 1 None |
+| [13794](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13794&Mode=0) | Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026 | Not Action | 2 None |
+| [13787](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13787&Mode=0) | Reserve Bank of India (Commercial Banks - Branch Authorisation) Amendment Directions, 2026 | Not Action | 1 None |
+| [13786](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13786&Mode=0) | Swap Facility for FCNR (B) Deposits | Not Action | 1 None |
+| [13782](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0) | Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026 | Not Action | 35 Attention |
+| [13781](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13781&Mode=0) | Re-organisation of districts in the NCT of Delhi - Lead Bank responsibility - North East district | Not Action | 1 None |
+| [13780](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13780&Mode=0) | Foreign Exchange Management (Debt Instruments) (Fifth Amendment) Regulations, 2026 | Not Action | 1 None |
+| [13777](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13777&Mode=0) | Penal Interest on shortfall in CRR and SLR requirements - Change in Bank Rate | Not Action | 1 None |
+| [13775](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13775&Mode=0) | Liquidity Adjustment Facility- Change in rates | Not Action | 1 None |
+| [13774](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13774&Mode=0) | Reserve Bank of India (Universal Banks – Licensing) Amendment Guidelines, 2026 | Not Action | 1 None |
+| [13769](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13769&Mode=0) | Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026 | Not Action | 2 None |
+| [13763](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13763&Mode=0) | Reserve Bank of India (Commercial Banks - Know Your Customer) Second Amendment Directions, 2026 | Not Action | 7 None |
+| [13762](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13762&Mode=0) | Reserve Bank of India (White Label ATM Operators) Directions, 2026 | Not Action | 2 None |
+| [13761](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13761&Mode=0) | Reserve Bank of India (Cash Withdrawal Transactions through Automated Teller Machines and Point of Sale Terminals) Directions, 2026 | Not Action | 12 Indirect |
+| [13758](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13758&Mode=0) | Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 01 Entry | Not Action | 35 Attention |
+| [13757](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13757&Mode=0) | Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 81 entries | Not Action | 35 Attention |
+
+The same results are on the [backtest page](https://lakshaytv-del.github.io/rbi-circular-tracker/backtest.html), linked from the tracker.
+
+**Run it again**
+
+1. `node backtest-fetch.mjs` saves each labelled circular's text from RBI's site to `data/backtest-circulars.json`, once, and checks its title against the answer key so a mistyped Id is caught. (`--refresh` fetches them all again.)
+2. `node backtest.mjs --runs 3` scores them offline: the rules always, and the configured model when its key is set, combined exactly as the daily job does it (hard-rule floor, low-confidence bump). Three runs check that the model gives the same band each time; that is 90 free requests. It writes `data/backtest-results.json` and `site/backtest.html`.
+3. In GitHub: **Actions > Backtest > Run workflow** does both with the repository's secrets and commits the results. It also runs on any pull request that changes the backtest.
+
+To change a label, edit `config/backtest-set.json` and run it again.
 
 ## PDFs
 
@@ -85,12 +151,24 @@ If you change a variable later, redeploy for it to take effect.
 npm ci            # install dependencies (Anthropic's SDK, used only if you switch to Claude)
 npm test          # offline checks on saved RBI pages, with the model simulated
 npm run dry-run   # the daily job on saved pages, model and email simulated; prints the email
+node backtest-fetch.mjs     # save the 30 labelled circulars' text from RBI (needs RBI's site)
+npm run backtest  # score them and measure recall and precision (model too, if its key is set)
 node dry-run.mjs --live     # the same with the configured model (needs GEMINI_API_KEY; about 14 free requests)
 npm run refresh   # fetch RBI now and rebuild the page
 npm run build     # rebuild the page from saved data
 ```
 
 Node 22 (pinned in `package.json`, which Vercel and the workflow both use). Gemini is called over its REST API with no extra package.
+
+## What I'd do in v2
+
+- **Fix the rules' applicability gate** so "regulated entities" in the body and an addressee block with no salutation count as binding NBFCs, then re-run the backtest on a fresh set of circulars, not the same 30, so the fix isn't tuned to the test.
+- **Grow the answer key** to 100 circulars labelled by two people, and report where they disagree.
+- **Check explainer accuracy** on 10 Action items by hand: effective date and actions against the PDF (the spec's last metric).
+- **Press releases feed**, to catch draft directions before they are final.
+- **Master Directions page**, so consolidated rules are searchable, and questions across all past circulars.
+- **More profiles** (bank, payments company, housing finance company): `config/profile.md` is already the only thing to swap.
+- **PDF upload** and streamed results on the explainer page.
 
 ## Limits
 
