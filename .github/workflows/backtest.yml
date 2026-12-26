@@ -1,0 +1,62 @@
+name: Backtest
+
+# Scores the 30 labelled circulars in config/backtest-set.json and commits the results:
+# data/backtest-results.json and site/backtest.html. Runs on pull requests that change the
+# backtest, and by hand (Actions > Backtest > Run workflow), e.g. after adding the Gemini key.
+# RBI's site is read only for circulars not saved yet in data/backtest-circulars.json.
+on:
+  pull_request:
+    paths:
+      - 'config/backtest-set.json'
+      - 'backtest.mjs'
+      - 'backtest-fetch.mjs'
+      - '.github/workflows/backtest.yml'
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: 'Times to score each circular with the AI model (checks it gives the same band)'
+        default: '3'
+      refresh:
+        description: 'Fetch every circular from RBI again'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: backtest-${{ github.head_ref || github.ref_name }}
+
+jobs:
+  backtest:
+    # A pull request from a fork gets no write access, so it can't commit results.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30 # free-tier calls are spaced a few seconds apart; 3 runs is 90 calls
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Save the labelled circulars' text
+        run: node backtest-fetch.mjs ${{ inputs.refresh && '--refresh' || '' }}
+      - name: Score and measure
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API_RBI }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RADAR_PROVIDER: ${{ vars.RADAR_PROVIDER }}
+          RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+        run: node backtest.mjs --runs ${{ inputs.runs || '1' }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/backtest-circulars.json data/backtest-results.json site/backtest.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Backtest results $(TZ=Asia/Kolkata date +%F) [skip ci]"
+          git pull --rebase origin "${{ github.head_ref || github.ref_name }}"
+          git push origin HEAD:"${{ github.head_ref || github.ref_name }}"
