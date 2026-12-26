@@ -209,13 +209,22 @@ export function parseListing(html) {
   return rows;
 }
 
+/**
+ * RBI's page carries its year-and-month archive menu and footer (about 5,000 characters) after the
+ * circular. Cut them, or a page holding only a PDF link looks like a full circular.
+ */
+export function stripSiteMenu(text) {
+  const at = (text || '').search(/\b\d{4}\s*\n\s*All Months\s*\n\s*January\s*\n\s*February\b/);
+  return at < 0 ? text || '' : text.slice(0, at).trimEnd();
+}
+
 /** A single notification page (NotificationUser.aspx?Id=…): title, PDF, body text and its meta. */
 export function parseNotificationPage(html) {
   const t = html.match(/<td[^>]*class="tableheader"[^>]*>(?:<[^>]+>)*([^<]{10,400})/g) || [];
   const titles = t.map((x) => decodeEntities(x.replace(/<[^>]+>/g, '')).trim()).filter((x) => !/^Date\s*:/.test(x) && !/^[A-Z][a-z]{2} \d{2}, \d{4}$/.test(x));
   const title = titles[0] ?? null;
   const start = title ? html.indexOf('class="tableheader"') : 0;
-  const bodyText = htmlToText(html.slice(start)).split('\n').slice(1).join('\n');
+  const bodyText = stripSiteMenu(htmlToText(html.slice(start))).split('\n').slice(1).join('\n');
   return { title, pdf: html.match(PDF_RE)?.[0] ?? null, bodyText, ...extractMeta(bodyText) };
 }
 
@@ -342,17 +351,4 @@ export function reconcileScore(modelScore, codeScore, log = () => {}) {
   const mismatch = Math.abs(modelScore - codeScore) > 5;
   if (mismatch) log({ event: 'score_mismatch', modelScore, codeScore });
   return { score: codeScore, mismatch };
-}
-
-/** Cite checker: every para value in a brief must appear in the body text. */
-export function checkCites(brief, bodyText) {
-  const paras = [];
-  const walk = (o) => {
-    if (Array.isArray(o)) o.forEach(walk);
-    else if (o && typeof o === 'object')
-      for (const [k, v] of Object.entries(o)) (k === 'para' && typeof v === 'string' ? paras.push(v) : walk(v));
-  };
-  walk(brief);
-  const missing = paras.filter((p) => !bodyText.includes(p));
-  return { ok: missing.length === 0, missing };
 }

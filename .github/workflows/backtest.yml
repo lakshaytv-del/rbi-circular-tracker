@@ -100,5 +100,6 @@ jobs:
           fi
           git diff --cached --quiet && exit 0
           git commit -m "Backtest results $(TZ=Asia/Kolkata date +%F) [skip ci]"
+          git checkout -- . # drop what a pull request run does not keep, or the rebase refuses to start
           git pull --rebase origin "${{ github.head_ref || github.ref_name }}"
           git push origin HEAD:"${{ github.head_ref || github.ref_name }}"

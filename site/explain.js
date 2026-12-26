@@ -70,12 +70,18 @@
   function plainList(a) { return a && a.length ? '<ul class="plain">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="quiet-note">None stated.</p>'; }
   function notStated(s) { return !s || /^not stated$/i.test(s); }
 
+  // Older saved explainers have one effective_date; newer ones have a list.
+  function effective(e) {
+    if (Array.isArray(e.effective_dates)) return e.effective_dates.map(function (d) { return d.date + (d.covers ? ' (' + d.covers + ')' : ''); }).join('; ');
+    return !e.effective_date || /^not stated$/i.test(e.effective_date) ? '' : e.effective_date;
+  }
+
   function asText(r) {
     var e = r.explainer, t = [r.title, LV[r.band] + ' (score ' + r.final + ')'];
     if (r.llm && r.llm.why) t.push('Why: ' + r.llm.why);
     if (e) {
-      t.push('', 'What changed: ' + e.what_changed, 'Applies to: ' + e.applies_to, 'Effective: ' + e.effective_date);
-      if (e.actions.length) { t.push('', 'Actions:'); e.actions.forEach(function (a) { t.push('- ' + a.team + ': ' + a.action + ' (para ' + a.para + (notStated(a.deadline) ? '' : ', by ' + a.deadline) + ')'); }); }
+      t.push('', 'What changed: ' + e.what_changed, 'Applies to: ' + e.applies_to, 'Effective: ' + (effective(e) || 'not stated'));
+      if (e.actions.length) { t.push('', 'Actions:'); e.actions.forEach(function (a) { t.push('- ' + a.team + ': ' + a.action + ' (para ' + a.para + (notStated(a.deadline) ? '' : ', deadline: ' + a.deadline) + ')' + (a.quote ? ' "' + a.quote + '"' : '')); }); }
       if (e.supersedes.length) t.push('', 'Replaces: ' + e.supersedes.join('; '));
       if (e.open_questions.length) t.push('', 'Open questions: ' + e.open_questions.join(' '));
     }
@@ -95,13 +101,13 @@
       '<div class="scale" aria-hidden="true"><div class="bar"><i class="none"></i><i class="low"></i><i class="look"></i><i class="act"></i></div><div class="pin" id="pin"></div><span class="s10">10</span><span class="s30">30</span><span class="s60">60</span></div>';
     if (r.pdfNote && r.readFrom !== 'pdf') h += '<p class="hint">' + esc(r.pdfNote) + '. Only the RBI page was read.</p>';
     if (e) {
-      h += '<div class="facts"><div class="fact"><h3>What changed</h3><p>' + esc(e.what_changed) + '</p></div><div class="fact"><h3>Applies to</h3><p>' + esc(e.applies_to) + '</p></div><div class="fact"><h3>Effective</h3><p>' + esc(notStated(e.effective_date) ? 'Not stated' : e.effective_date) + '</p></div></div>';
+      h += '<div class="facts"><div class="fact"><h3>What changed</h3><p>' + esc(e.what_changed) + '</p></div><div class="fact"><h3>Applies to</h3><p>' + esc(e.applies_to) + '</p></div><div class="fact"><h3>Effective</h3><p>' + esc(effective(e) || 'Not stated') + '</p></div></div>';
       var by = {};
       e.actions.forEach(function (a) { (by[a.team] = by[a.team] || []).push(a); });
       var teams = TEAMS.filter(function (t) { return by[t]; }).concat(Object.keys(by).filter(function (t) { return TEAMS.indexOf(t) < 0; }));
       h += '<div class="sect"><h3>Actions by team</h3>' + (teams.length ? '<div class="teams">' + teams.map(function (t) {
         return '<div class="team"><span>' + esc(t) + '</span><ul class="acts">' + by[t].map(function (a) {
-          return '<li>' + esc(a.action) + '<small><span class="pill">Para ' + esc(a.para) + '</span>' + (notStated(a.deadline) ? '' : '<span class="pill">By ' + esc(a.deadline) + '</span>') + '</small></li>';
+          return '<li>' + esc(a.action) + (a.quote ? '<q>' + esc(a.quote) + '</q>' : '') + '<small><span class="pill">Para ' + esc(a.para) + '</span>' + (notStated(a.deadline) ? '' : '<span class="pill">Deadline: ' + esc(a.deadline) + '</span>') + '</small></li>';
         }).join('') + '</ul></div>';
       }).join('') + '</div>' : '<p class="quiet-note">No actions for NBFC teams.</p>') + '</div>';
       h += '<div class="sect"><h3>Replaces</h3>' + plainList(e.supersedes) + '</div><div class="sect"><h3>Open questions</h3>' + plainList(e.open_questions) + '</div>';

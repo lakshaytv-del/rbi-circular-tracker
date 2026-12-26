@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { scoreItem, parseFeed } from './radar.mjs';
-import { combine, runLlmStep, loadConfig, scoreSystemPrompt, cachedScoreFits, textHash, pruneCache, bandOf } from './score-llm.mjs';
+import { combine, runLlmStep, loadConfig, scoreSystemPrompt, cachedScoreFits, textHash, pruneCache, bandOf, pdfDone } from './score-llm.mjs';
+import { paraInText, quoteInText } from './explain.mjs';
 import { circularContent, createClient, QuotaError } from './llm.mjs';
 import { createClient as geminiClient, readQuotaError } from './providers/gemini.mjs';
 import { buildSummary } from './notify.mjs';
@@ -120,16 +121,50 @@ test('no API key: rules only, nothing called, nothing cached', async () => {
   assert.equal(results.get(DLD).explainer, undefined);
 });
 
-test('an explainer that cites a paragraph not in the text is dropped; "Para 4" means 4', async () => {
-  const bad = simulatedClient(byId, { scores: { [DLD]: { explainer: { actions: [{ team: 'Product', action: 'x', para: '99.9', deadline: 'not stated' }] } } } });
+test('actions must quote the circular: a made-up quote is left out, and an explainer with none left is dropped', async () => {
+  const real = byId.get(DLD).bodyText.split('\n').map((l) => l.trim()).find((l) => l.split(/\s+/).length > 14);
+  const quote = real.split(/\s+/).slice(0, 12).join(' ');
+  const act = (over) => ({ team: 'Product', action: 'x', para: 'Para 10', quote, deadline: 'not stated', ...over });
+  const run = async (actions, log = []) => (await runLlmStep(one(DLD), {
+    client: simulatedClient(byId, { scores: { [DLD]: { explainer: { actions } } } }), cfg, cache: {}, log: (l) => log.push(l),
+  })).results.get(DLD).explainer;
+  const fake = 'every lender shall refund all charges within three working days';
   const log = [];
-  const r = await runLlmStep(one(DLD), { client: bad, cfg, cache: {}, log: (l) => log.push(l) });
-  assert.equal(r.results.get(DLD).explainer, null);
-  assert.match(log.join(), /cites paragraph 99\.9/);
-  const ok = simulatedClient(byId, { scores: { [DLD]: { explainer: { actions: [{ team: 'Collections', action: 'x', para: 'Para 10', deadline: 'not stated' }] } } } });
-  const e = (await runLlmStep(one(DLD), { client: ok, cfg, cache: {} })).results.get(DLD).explainer;
-  assert.equal(e.actions[0].para, '10');
+  assert.equal(await run([act({ quote: fake, para: '99.9' })], log), null);
+  assert.match(log.join(), /cited 99\.9/);
+  const e = await run([act(), act({ quote: fake, para: '12' }), act({ para: '99.9' })]);
   assert.equal(e.id, DLD);
+  assert.deepEqual(e.actions.map((a) => a.para), ['10', 'not confirmed'], '"Para 10" means 10; a number the circular does not print is not shown');
+  assert.match(e.open_questions.join(), /1 action was left out/);
+});
+
+test('paragraph numbers: 6.1(a) is found as RBI prints it, and 10 is not found inside 2010', () => {
+  const text = 'Issued in 2010, 10 years ago.\n6.1. To ensure transparency, all entities shall comply:\na) The information shall carry the name.\nE. Card networks\n(a) Issuers shall offer a choice.';
+  for (const p of ['6.1', '6.1(a)', 'E(a)', 'E']) assert.equal(paraInText(p, text), true, p);
+  for (const p of ['10', '1', '6', '6.1(b)', '7(a)', '']) assert.equal(paraInText(p, text), false, p);
+});
+
+test('quotes match on words, whatever the spacing, dashes and quote marks', () => {
+  const text = 'REs shall report all frauds – including “attempted” incidents –\nwithin 7 calendar days, through DAKSH.';
+  assert.equal(quoteInText('report all frauds - including "attempted" incidents - within 7 calendar days', text), true);
+  assert.equal(quoteInText('report all frauds including attempted incidents within 17 calendar days', text), false);
+  assert.equal(quoteInText('7 calendar days', text), false, 'too short to prove anything');
+});
+
+test('a circular scored on a near-empty page is scored again once RBI fills the page in', () => {
+  const item = { ...byId.get(DLD), source: 'feed' };
+  const entry = { llm: { score: 0 }, model: cfg.model, prompt_version: 'score-v1', text_source: 'page', text_hash: 'x', thin: true };
+  assert.equal(cachedScoreFits(entry, item, cfg), false);
+  assert.equal(cachedScoreFits({ ...entry, thin: false }, item, cfg), true);
+});
+
+test('a PDF is read again only when an explainer is still owed', () => {
+  const item = { rbiId: 1, title: 'Payment Systems Directions', bodyText: 'short note' };
+  const entry = { llm: { score: 5 }, model: cfg.model, prompt_version: 'score-v1', text_source: 'pdf' };
+  assert.equal(pdfDone(entry, item, cfg), true);
+  assert.equal(pdfDone({ ...entry, llm: { score: 70 } }, item, cfg), false);
+  assert.equal(pdfDone({ ...entry, llm: { score: 70 }, explainer: {}, explain_model: cfg.model, explain_prompt_version: 'explain-v1' }, item, cfg), false, 'an explainer from an older prompt is redone');
+  assert.equal(pdfDone({ ...entry, llm: { score: 70 }, explainer: {}, explain_model: cfg.model, explain_prompt_version: 'explain-v2' }, item, cfg), true);
 });
 
 test('Action items only are explained, within the per-run limits', async () => {

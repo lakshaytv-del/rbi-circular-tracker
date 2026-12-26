@@ -48,13 +48,16 @@ export function simulatedClient(items, { scores = {}, onCall = () => {} } = {}) 
       }
       // Explainer: cite the first numbered paragraph the text really has.
       const para = req.text.match(/\n(\d{1,2}(?:\.\d{1,2})?)\.? [A-Z]/)?.[1] ?? '1';
+      const body = req.text.split(/<circular_text[^>]*>/)[1] ?? req.text;
+      const from = Math.max(0, body.search(new RegExp(`(^|\\n)${para.replace('.', '\\.')}\\.? [A-Z]`)));
+      const quote = body.slice(from).trim().replace(/^\S+\s+/, '').split(/\s+/).slice(0, 10).join(' ');
       return {
         usage,
         output: {
           what_changed: 'Simulated explainer: no model was called.',
           applies_to: 'As quoted in the circular.',
-          effective_date: 'not stated',
-          actions: [{ team: 'Compliance', action: 'Review the circular against current processes', para, deadline: 'not stated' }],
+          effective_dates: [],
+          actions: [{ team: 'Compliance', action: 'Review the circular against current processes', para, quote, deadline: 'not stated' }],
           supersedes: [],
           open_questions: [],
           ...(explainer ?? {}),

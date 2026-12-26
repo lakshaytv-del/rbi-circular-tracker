@@ -16,7 +16,7 @@
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { scoreItem, extractMeta, THRESHOLD } from './radar.mjs';
+import { scoreItem, extractMeta, stripSiteMenu, THRESHOLD } from './radar.mjs';
 import { combine, scoreCircular, scoreBatch, loadConfig, createClient } from './score-llm.mjs';
 import { setName } from './backtest-fetch.mjs';
 
@@ -33,10 +33,11 @@ export function backtestItems(set, saved) {
     if (!row) { missing.push({ id: k.id, reason: 'not fetched yet' }); continue; }
     if (!row.titleMatches) { missing.push({ id: k.id, reason: `title is "${row.title}", expected "${k.expect}"` }); continue; }
     // Addressee and reference are read again from the saved text, so a change to the rules is tested too.
-    const meta = extractMeta(row.bodyText || '');
+    const bodyText = stripSiteMenu(row.bodyText); // texts saved before the menu was cut
+    const meta = extractMeta(bodyText);
     const item = {
       rbiId: k.id, title: row.title, ref: meta.ref ?? row.ref, addressee: meta.addressee, date: row.date,
-      pdf: row.pdf, textFrom: row.textFrom, bodyText: row.bodyText, source: 'by-id',
+      pdf: row.pdf, textFrom: row.textFrom, bodyText, source: 'by-id',
     };
     item.rule = scoreItem(item);
     items.push({ key: k, item });

@@ -16,6 +16,12 @@ const day = (iso) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7
 export function level(c) { return c.band ?? (c.alert ? 'act' : c.score >= 30 ? 'look' : c.score >= 10 ? 'low' : 'none'); }
 const scoreOf = (c) => c.final ?? c.score;
 
+/** Every effective date on one line, or '' when none is stated. Reads the single date of older saved explainers too. */
+export function effective(e) {
+  if (Array.isArray(e.effective_dates)) return e.effective_dates.map((d) => `${d.date}${d.covers ? ` (${d.covers})` : ''}`).join('; ');
+  return !e.effective_date || /^not stated$/i.test(e.effective_date) ? '' : e.effective_date.replace(/\.$/, '');
+}
+
 /** Lines under an item: the model's reason for Action and attention items, and the explainer for Action items. */
 function details(c, key) {
   const out = [];
@@ -24,8 +30,8 @@ function details(c, key) {
   else if (c.scoredBy === 'rules' && key === 'act' && c.hardRule) out.push(['Why', 'the title names a core lending topic and it binds NBFCs (fixed rule).']);
   const e = key === 'act' ? c.explainer : null;
   if (e) {
-    out.push(['What changed', `${e.what_changed}${/^not stated$/i.test(e.effective_date) ? ' Effective date not stated.' : ` Effective: ${e.effective_date}.`}`]);
-    if (e.actions.length) out.push(['Actions', e.actions.map((a) => `${a.team} - ${a.action.replace(/\.$/, '')} (para ${a.para})`).join('; ')]);
+    out.push(['What changed', `${e.what_changed}${effective(e) ? ` Effective: ${effective(e)}.` : ' Effective date not stated.'}`]);
+    if (e.actions.length) out.push(['Actions', e.actions.map((a) => `${a.team} - ${a.action.replace(/\.$/, '')} (para ${a.para}${/^not stated$/i.test(a.deadline ?? 'not stated') ? '' : `; deadline: ${a.deadline}`})`).join('; ')]);
     if (e.supersedes.length) out.push(['Replaces', e.supersedes.join('; ')]);
   }
   return out;

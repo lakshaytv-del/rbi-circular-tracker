@@ -5,8 +5,9 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { TOPICS, THRESHOLD } from './radar.mjs';
+import { TOPICS, THRESHOLD, scoreItem } from './radar.mjs';
 import { explainCircular } from './explain.mjs';
+import { isThin } from './pdf.mjs';
 import { here, read, promptVersion, callModel, circularContent } from './llm.mjs';
 
 export { loadConfig, createClient } from './llm.mjs';
@@ -188,11 +189,23 @@ export function cachedScoreFits(entry, item, cfg) {
   if (entry.model !== cfg.model || entry.prompt_version !== promptVersion(cfg.scorePrompt)) return false;
   // Text newly read from the PDF beats a score made on the page's short note: score it again, once.
   if (item.textFrom === 'pdf' && entry.text_source !== 'pdf') return false;
+  // Scored on a near-empty page that RBI has since filled in: score it again, once.
+  if (entry.thin && !isThin(item.bodyText)) return false;
   return entry.text_source !== textSource(item) || entry.text_hash === textHash(item.bodyText);
 }
 
 export function cachedExplainerFits(entry, cfg) {
   return entry?.explainer !== undefined && entry.explain_model === cfg.model && entry.explain_prompt_version === promptVersion(cfg.explainPrompt);
+}
+
+/**
+ * Nothing left to do with this circular's PDF: its score still fits, and it either has an up-to-date
+ * explainer or scored too low to need one. Otherwise the PDF is read again, so an explainer is never
+ * written from the short note on the page.
+ */
+export function pdfDone(entry, item, cfg) {
+  if (entry?.text_source !== 'pdf' || !cachedScoreFits(entry, item, cfg)) return false;
+  return cachedExplainerFits(entry, cfg) || (entry.llm.score < 30 && !scoreItem(item).hardRule);
 }
 
 /** Drop entries far below the current window: those circulars can't come back. Keeps the file small. */
@@ -266,7 +279,7 @@ export async function runLlmStep(items, { client, cfg = loadConfig(), cache = {}
       llm = batched.get(item.rbiId);
       entry = cache[key] = {
         llm, provider: cfg.provider, model: cfg.model, prompt_version: promptVersion(cfg.scorePrompt),
-        text_hash: textHash(item.bodyText), text_source: textSource(item), scored_at: now.toISOString(), batched: true,
+        text_hash: textHash(item.bodyText), text_source: textSource(item), thin: isThin(item.bodyText), scored_at: now.toISOString(), batched: true,
       };
       stats.scored++;
     } else if ((cfg.scoreBatchSize ?? 1) > 1) {
@@ -287,7 +300,7 @@ export async function runLlmStep(items, { client, cfg = loadConfig(), cache = {}
         // A new score starts a fresh entry, so an old explainer can't sit beside it.
         entry = cache[key] = {
           llm, provider: cfg.provider, model: cfg.model, prompt_version: promptVersion(cfg.scorePrompt),
-          text_hash: textHash(item.bodyText), text_source: textSource(item), scored_at: now.toISOString(),
+          text_hash: textHash(item.bodyText), text_source: textSource(item), thin: isThin(item.bodyText), scored_at: now.toISOString(),
         };
         stats.scored++;
       } catch (e) {
@@ -308,11 +321,12 @@ export async function runLlmStep(items, { client, cfg = loadConfig(), cache = {}
           await pace();
           const r = await explainCircular(client, cfg, item);
           add(r.usage);
-          entry.explainer = r.explainer; // null when a cited paragraph isn't in the text
+          entry.explainer = r.explainer; // null when no action's quote is in the text
           entry.explain_model = cfg.model;
           entry.explain_prompt_version = promptVersion(cfg.explainPrompt);
           entry.explained_at = now.toISOString();
-          if (!r.explainer) log(`${tag}: dropped the explainer for ${item.rbiId}: it cites paragraph ${r.missing.join(', ')}, not in the text`);
+          if (r.explainer && r.missing.length) log(`${tag}: left out ${r.missing.length} action(s) for ${item.rbiId}: quote not in the text`);
+          if (!r.explainer) log(`${tag}: dropped the explainer for ${item.rbiId}: no action's quote is in the text (cited ${r.missing.join(', ')})`);
           out.explainer = r.explainer;
           stats.explained++;
         } catch (e) {

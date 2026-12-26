@@ -21,7 +21,7 @@
     }
   },
   "scorePrompt": "prompts/score-v1.md",
-  "explainPrompt": "prompts/explain-v1.md",
+  "explainPrompt": "prompts/explain-v2.md",
   "maxScoreChars": 24000,
   "scoreBatchSize": 1,
   "maxExplainChars": 400000,

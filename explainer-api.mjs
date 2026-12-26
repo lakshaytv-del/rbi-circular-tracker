@@ -150,7 +150,7 @@ export async function handleExplain(body, {
       source: 'model', id: item.rbiId === 'pasted' ? null : item.rbiId, title: item.title, link: item.link,
       rule: rule.score, llm, final: c.final, band: c.band, adjust: c.adjust, explainer,
       readFrom: item.textFrom === 'pdf' ? 'pdf' : item.rbiId === 'pasted' ? 'pasted' : 'page', ...(item.pdfNote ? { pdfNote: item.pdfNote } : {}),
-      ...(explainer ? {} : { dropped: `The explainer cited paragraph ${missing.join(', ')}, which isn't in the text, so it was left out.` }),
+      ...(explainer ? {} : { dropped: `None of the explainer's quotes (para ${missing.join(', ')}) are in the text, so it was left out.` }),
       model: `${cfg.label} ${cfg.model}`,
     });
   } catch (e) {

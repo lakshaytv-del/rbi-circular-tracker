@@ -111,3 +111,6 @@ textarea { min-height: 220px; resize: vertical; line-height: 1.4 }
 
 footer { padding: 28px 0 44px; color: var(--soft); font-size: 15px; display: grid; gap: 6px }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .spin, .skel i { animation: none } .scale .pin { transition: none } }
+
+/* The circular's own words behind each action. */
+.acts q { display: block; margin: 6px 0 2px; padding-left: 10px; border-left: 2px solid currentColor; font-size: .9em; opacity: .85; overflow-wrap: anywhere; }
