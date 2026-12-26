@@ -159,7 +159,7 @@ export function summary(res) {
     if (a.consistency) lines.push(`  Same band in all ${a.runs} runs: ${a.consistency.sameBand} of ${a.consistency.of}.`);
     const d = res.items.filter((o) => o.disagreement);
     if (d.length) lines.push(`  Rules and model disagree on ${d.length}: ${d.map((o) => `${o.id} (${o.disagreement.right} right)`).join(', ')}.`);
-  } else lines.push('AI model: not run (no API key set). Add GEMINI_API_KEY and run the Backtest workflow to score with the model.');
+  } else lines.push('AI model: not run (no API key set, or --rules-only). With a key, run the Backtest workflow by hand to score with the model.');
   if (res.missing.length) lines.push(`Left out: ${res.missing.map((x) => `${x.id} (${x.reason})`).join('; ')}.`);
   return lines.join('\n');
 }
