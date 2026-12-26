@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   parseFeed, extractRbiId, parsePubDateIST, selectNew, findGap, backfillMatches, backfillTitleMatches, missingIds, circularDate, reliableDate,
-  parseListing, parseNotificationPage, applicability, scoreItem, reconcileScore, checkCites, THRESHOLD,
+  parseListing, parseNotificationPage, applicability, scoreItem, reconcileScore, stripSiteMenu, THRESHOLD,
 } from './radar.mjs';
 import { LIVE_FEED_XML, LISTING_HTML, PAGE, SYNTHETIC_RBC, buildFeed } from './fixture.mjs';
 
@@ -143,10 +143,12 @@ test('model score mismatch over 5 points is logged and the code score wins', () 
   assert.equal(logs.length, 1);
 });
 
-test('cite checker on the real Digital Lending text', () => {
-  const good = { effective_dates: [{ para: 'para 6' }, { para: 'para 17' }], checklist: [{ para: 'Due diligence requirements with respect to LSPs' }] };
-  assert.deepEqual(checkCites(good, dld.bodyText), { ok: true, missing: [] });
-  assert.deepEqual(checkCites({ checklist: [{ para: 'para 42(b)' }] }, dld.bodyText), { ok: false, missing: ['para 42(b)'] });
+test("RBI's archive menu and footer are cut from a page, and the circular's own text is kept", () => {
+  assert.doesNotMatch(dld.bodyText, /All Months|Back to previous page/);
+  const menu = '2026 \nAll Months \nJanuary \nFebruary \nMarch \n2025 \nAll Months \nJanuary \nFebruary \nTop';
+  assert.equal(stripSiteMenu(`1. Every RE shall comply.\n${menu}`), '1. Every RE shall comply.');
+  assert.equal(stripSiteMenu(menu), '');
+  assert.equal(stripSiteMenu('Effective from January 1, 2026.'), 'Effective from January 1, 2026.');
 });
 
 test('sector-wide AI guidance reaches NBFCs and is flagged for attention, not action', () => {

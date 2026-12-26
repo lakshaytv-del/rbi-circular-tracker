@@ -353,6 +353,10 @@ dialog::backdrop { background: rgba(23, 14, 56, .62) }
   function sevName(v) { var m = SEV.filter(function (s) { return s[0] === v; })[0]; return m ? m[1] : 'Type of change'; }
   // The model's score, its reason and, for Action items, the explainer (see score-llm.mjs).
   var AI = D.ai || D.claude || {}, AIL = AI.label || 'Claude';
+  function effective(e) {
+    if (Array.isArray(e.effective_dates)) return e.effective_dates.map(function (d) { return d.date + (d.covers ? ' (' + d.covers + ')' : ''); }).join('; ');
+    return !e.effective_date || /^not stated$/i.test(e.effective_date) ? '' : e.effective_date;
+  }
   function claudeRead(c) {
     if (!c.llm) return c.scoredBy === 'rules' && AI.on ? '<div class="why"><h3>' + AIL + '\u2019s read</h3><p>Not scored by ' + AIL + ' yet, so the rules decide this label for now.</p></div>' : '';
     var L = c.llm, e = c.explainer, adj = { hard_rule_floor: 'raised to 60 by the hard rule', low_confidence_bump: 'moved up a band because ' + AIL + ' was unsure' };
@@ -361,8 +365,8 @@ dialog::backdrop { background: rgba(23, 14, 56, .62) }
       ((c.adjust || []).length ? '<p>Final score ' + c.fs + ': ' + c.adjust.map(function (a) { return adj[a] || a; }).join(', ') + '.</p>' : '') +
       (c.disagreement ? '<p>' + AIL + ' and the rules disagree by ' + c.disagreement.gap + ' points (' + AIL + ' ' + (c.disagreement.ai != null ? c.disagreement.ai : c.disagreement.claude) + ', rules ' + c.disagreement.rule + ').</p>' : '');
     if (e) {
-      h += '<p><b>What changed.</b> ' + esc(e.what_changed) + '</p><p><b>Applies to.</b> ' + esc(e.applies_to) + '</p><p><b>Effective.</b> ' + esc(e.effective_date) + '</p>' +
-        (e.actions.length ? '<p><b>Actions</b></p><ul>' + e.actions.map(function (a) { return '<li>' + esc(a.team) + ': ' + esc(a.action) + ' (para ' + esc(a.para) + (/^not stated$/i.test(a.deadline) ? '' : ', by ' + esc(a.deadline)) + ')</li>'; }).join('') + '</ul>' : '') +
+      h += '<p><b>What changed.</b> ' + esc(e.what_changed) + '</p><p><b>Applies to.</b> ' + esc(e.applies_to) + '</p><p><b>Effective.</b> ' + esc(effective(e) || 'Not stated') + '</p>' +
+        (e.actions.length ? '<p><b>Actions</b></p><ul>' + e.actions.map(function (a) { return '<li>' + esc(a.team) + ': ' + esc(a.action) + ' (para ' + esc(a.para) + (/^not stated$/i.test(a.deadline) ? '' : ', deadline: ' + esc(a.deadline)) + ')' + (a.quote ? '<br><q>' + esc(a.quote) + '</q>' : '') + '</li>'; }).join('') + '</ul>' : '') +
         (e.supersedes.length ? '<p><b>Replaces.</b> ' + esc(e.supersedes.join('; ')) + '</p>' : '') +
         (e.open_questions.length ? '<p><b>Open questions.</b> ' + esc(e.open_questions.join(' ')) + '</p>' : '');
     }

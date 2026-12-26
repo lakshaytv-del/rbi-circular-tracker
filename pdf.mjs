@@ -53,14 +53,14 @@ export async function withPdfText(item, { fetchFn = fetch, always = false } = {}
 
 /**
  * Daily job: give circulars whose page or feed text is only a short note their PDF's text.
- * Skips Ids already scored on their PDF (cache text_source "pdf"), so each PDF is read once.
+ * `skip(item)` says which are already done on their PDF, so a PDF is not read again for nothing.
  * At most `max` PDFs a run. Changes the items in place; returns how many were read.
  */
-export async function readThinPdfs(items, { cache = {}, fetchFn = fetch, max = 15, log = () => {}, extractMeta } = {}) {
+export async function readThinPdfs(items, { cache = {}, skip = (i) => cache[String(i.rbiId)]?.text_source === 'pdf', fetchFn = fetch, max = 15, log = () => {}, extractMeta } = {}) {
   let read = 0;
   for (const item of items) {
     if (read >= max) break;
-    if (!item.pdf || !isThin(item.bodyText) || cache[String(item.rbiId)]?.text_source === 'pdf') continue;
+    if (!item.pdf || !isThin(item.bodyText) || skip(item)) continue;
     read++;
     const r = await withPdfText(item, { fetchFn });
     if (r.used) {

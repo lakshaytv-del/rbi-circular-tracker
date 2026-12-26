@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSummary, redact } from './notify.mjs';
+import { buildSummary, redact, effective } from './notify.mjs';
 
 const c = (id, score, alert = false, title = `Circular ${id}`) => ({ id, score, alert, title, date: '2026-12-21', link: `https://www.rbi.org.in/?Id=${id}` });
 const data = (circulars, log = []) => ({ today: '2026-12-21', days: 30, circulars, log });
@@ -28,4 +28,11 @@ test('unreadable Ids are reported once', () => {
 test('titles are escaped, and addresses never reach the public log', () => {
   assert.ok(buildSummary(data([c(1, 40, false, '<img src=x> & co')]), null).html.includes('&lt;img src=x&gt; &amp; co'));
   assert.equal(redact('only to your own address (me.x@example.com)'), 'only to your own address ([email])');
+});
+
+test('effective dates: a list, a single date from an older explainer, or none', () => {
+  assert.equal(effective({ effective_dates: [{ date: 'July 1, 2026', covers: 'reporting' }, { date: 'at once', covers: '' }] }), 'July 1, 2026 (reporting); at once');
+  assert.equal(effective({ effective_date: 'July 1, 2026.' }), 'July 1, 2026');
+  assert.equal(effective({ effective_date: 'not stated' }), '');
+  assert.equal(effective({ effective_dates: [] }), '');
 });

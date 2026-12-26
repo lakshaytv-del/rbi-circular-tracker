@@ -8,7 +8,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { parseNotificationPage, extractMeta } from './radar.mjs';
+import { parseNotificationPage, stripSiteMenu, extractMeta } from './radar.mjs';
 import { withPdfText, isThin } from './pdf.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
@@ -62,7 +62,9 @@ async function main() {
   let fetched = 0;
   let failed = 0;
   for (const { id, expect } of set.items) {
-    if (!refresh && saved[id]?.titleMatches && saved[id].expect === expect) continue;
+    // A saved page that was only a note and a PDF link is fetched again, to read the PDF.
+    const stub = saved[id]?.pdf && saved[id].textFrom !== 'pdf' && isThin(stripSiteMenu(saved[id].bodyText));
+    if (!refresh && !stub && saved[id]?.titleMatches && saved[id].expect === expect) continue;
     try {
       let page = parseNotificationPage(await get(`${BASE}?Id=${id}&Mode=0`));
       if (!page.title) throw new Error('no circular on the page');

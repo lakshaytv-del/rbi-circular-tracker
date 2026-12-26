@@ -8,7 +8,7 @@ Every morning a GitHub Action reads RBI's notification feed and listing page, sc
 
 Two scores, kept side by side.
 
-**AI model (primary).** Each new circular is scored once by Google's Gemini 3.5 Flash-Lite, on its free tier, against an NBFC lending profile (`config/profile.md`) and a 0–100 rubric (`config/rubric.md`), using the prompts in `prompts/`. The model returns, as schema-checked JSON, whether the circular binds NBFCs, the profile topics it touches, a score, a one-line reason and its confidence. Action items also get an explainer: what changed, who it applies to, the effective date and actions by team, each tied to a paragraph number that must appear in the circular text, or the explainer is dropped.
+**AI model (primary).** Each new circular is scored once by Google's Gemini 3.5 Flash-Lite, on its free tier, against an NBFC lending profile (`config/profile.md`) and a 0–100 rubric (`config/rubric.md`), using the prompts in `prompts/`. The model returns, as schema-checked JSON, whether the circular binds NBFCs, the profile topics it touches, a score, a one-line reason and its confidence. Action items also get an explainer: what changed, who it applies to, the effective dates and actions by team with any deadline, each quoting the circular word for word. An action whose quote isn't in the text is left out, and a paragraph number the circular doesn't print is shown as "not confirmed".
 
 **Fixed rules (floor and fallback).** Score = who it applies to × topic weight × type of change, all in `radar.mjs`:
 
@@ -108,7 +108,7 @@ To change a label, edit `config/backtest-set.json` (or `config/holdout-set.json`
 
 ## PDFs
 
-Some RBI notification pages carry only a short note and a link to the PDF. When a circular's text is under 1,500 characters and it has a PDF on `rbidocs.rbi.org.in`, the daily job reads the PDF's text (`pdf.mjs`, using the `unpdf` package) and scores it on that, up to 15 PDFs a run. Each PDF is read once: after a circular is scored on its PDF, later runs keep that score. Paragraph cites are checked against the PDF's text. Scanned PDFs have no text to read, so those keep the page text.
+Some RBI notification pages carry only a short note and a link to the PDF. When a circular's text is under 1,500 characters and it has a PDF on `rbidocs.rbi.org.in`, the daily job reads the PDF's text (`pdf.mjs`, using the `unpdf` package) and scores it on that, up to 15 PDFs a run. RBI's archive menu and footer (about 5,000 characters on every page) are cut first, so a page with only a PDF link counts as short. After a circular is scored on its PDF, later runs keep that score; the PDF is read again only when an explainer is still owed. Quotes are checked against the PDF's text. Scanned PDFs have no text to read, so those keep the page text.
 
 ## Daily email
 
