@@ -34,7 +34,7 @@ jobs:
     # A pull request from a fork gets no write access, so it can't commit results.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 30 # free-tier calls are spaced a few seconds apart; 3 runs is 90 calls
+    timeout-minutes: 45 # free-tier calls are spaced 5 s apart; 3 runs of 30 plus the 67 holdout is 157 calls
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,10 +55,13 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           RADAR_PROVIDER: ${{ vars.RADAR_PROVIDER }}
           RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+        # Pull requests check the rules only, to save the free daily model quota for hand runs.
+        # A hand run scores the 30 with the model "runs" times and the holdout once.
         run: |
-          node backtest.mjs --runs ${{ inputs.runs || '1' }} | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "Holdout set (rules only):" | tee -a "$GITHUB_STEP_SUMMARY"
-          node backtest.mjs --set holdout --rules-only | tee -a "$GITHUB_STEP_SUMMARY"
+          MODEL=${{ github.event_name == 'pull_request' && '--rules-only' || '' }}
+          node backtest.mjs $MODEL --runs ${{ inputs.runs || '1' }} | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Holdout set:" | tee -a "$GITHUB_STEP_SUMMARY"
+          node backtest.mjs --set holdout $MODEL --runs 1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
