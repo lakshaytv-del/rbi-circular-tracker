@@ -7,6 +7,7 @@
       "keyEnv": "GEMINI_API_KEY",
       "keyEnvAlso": ["GEMINI_API_RBI"],
       "secondsBetweenCalls": 5,
+      "batchSecondsBetweenCalls": 20,
       "note": "Free tier: no card needed, about 500 requests a day for this model (Dec 2026). Free-tier prompts may be used by Google to improve its products; the radar sends only public RBI circulars and the profile in config/."
     },
     "anthropic": {
@@ -15,12 +16,14 @@
       "keyEnv": "ANTHROPIC_API_KEY",
       "effort": "medium",
       "secondsBetweenCalls": 0,
+      "batchSecondsBetweenCalls": 0,
       "note": "Paid API, about $0.15 a month at this volume."
     }
   },
   "scorePrompt": "prompts/score-v1.md",
   "explainPrompt": "prompts/explain-v1.md",
   "maxScoreChars": 24000,
+  "scoreBatchSize": 1,
   "maxExplainChars": 400000,
   "maxScoresPerRun": 60,
   "maxExplainsPerRun": 10,

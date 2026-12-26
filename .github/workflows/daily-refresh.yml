@@ -28,6 +28,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           RADAR_PROVIDER: ${{ vars.RADAR_PROVIDER }}
           RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+          RADAR_BATCH: ${{ vars.RADAR_BATCH }}
         run: node tracker.mjs
       - name: Commit the new page
         run: |

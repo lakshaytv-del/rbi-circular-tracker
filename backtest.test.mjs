@@ -121,3 +121,13 @@ test('page and README table: titles escaped, wrong cells marked, links to RBI by
   assert.match(md, /&lt;script&gt;x&lt;\/script&gt; \/ y/);
   assert.equal(md.split('\n').length, 4);
 });
+
+test('backtest with batching: both circulars in one call, results per circular', async () => {
+  const client = simulatedClient(new Map(), { scores: { [UAPA]: { score: 20, confidence: 0.9 }, [DLD]: { score: 90, confidence: 0.9 } } });
+  const res = await runBacktest(set, saved, { client, cfg: { ...cfg, scoreBatchSize: 10, batchSecondsBetweenCalls: 0 }, runs: 2 });
+  assert.equal(client.calls.length, 2);
+  assert.equal(res.scorer.batch, 10);
+  assert.equal(res.items.find((o) => o.id === DLD).ai.runs[0].final, 90);
+  assert.equal(res.ai.recall, 100);
+  assert.equal(res.ai.consistency.sameBand, 2);
+});

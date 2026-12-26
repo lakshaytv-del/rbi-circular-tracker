@@ -7,7 +7,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { TOPICS, THRESHOLD } from './radar.mjs';
 import { explainCircular } from './explain.mjs';
-import { here, read, promptVersion, callModel } from './llm.mjs';
+import { here, read, promptVersion, callModel, circularContent } from './llm.mjs';
 
 export { loadConfig, createClient } from './llm.mjs';
 
@@ -60,6 +60,77 @@ export async function scoreCircular(client, cfg, item) {
     },
     usage,
   };
+}
+
+// ---------- Several circulars in one call ----------
+
+/** One call scores several circulars. The schema asks for one result per circular, keyed by its RBI Id. */
+export const BATCH_SCHEMA = {
+  type: 'object',
+  properties: {
+    results: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { id: { type: 'integer' }, ...SCORE_SCHEMA.properties },
+        required: ['id', ...SCORE_SCHEMA.required],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ['results'],
+  additionalProperties: false,
+};
+
+const BATCH_NOTE = `
+
+This message holds several circulars, each inside <circular id="…"> tags. Score each one on its own, as if it were the only one: never let one circular's text change another's score. Return {"results": [...]} with exactly one entry per circular, each with its id and the fields above.`;
+
+export const batchSystemPrompt = (cfg) => scoreSystemPrompt(cfg) + BATCH_NOTE;
+
+/** The circulars as one message: each with its header and text, cut to cfg.maxScoreChars like a single call. */
+export function batchContent(items, limit) {
+  return items.map((item) => `<circular id="${item.rbiId}">\n${circularContent(item, limit).text}\n</circular>`).join('\n\n');
+}
+
+const tidy = (o) => {
+  const words = o.why.trim().split(/\s+/);
+  return {
+    score: o.score,
+    tags: o.tags.length ? o.tags : ['other'],
+    applies_to_nbfc: o.applies_to_nbfc,
+    why: words.length > 30 ? `${words.slice(0, 30).join(' ')}…` : o.why.trim(),
+    confidence: Math.round(o.confidence * 100) / 100,
+  };
+};
+
+/**
+ * Score several circulars in one call. Returns { scores: Map<id, llm>, usage }.
+ * A reply that is cut off, isn't JSON or misses an Id is retried once; Ids still missing after
+ * that are left out of the map (the caller scores them by rules, and a later run tries again).
+ * A QuotaError is not retried.
+ */
+export async function scoreBatch(client, cfg, items) {
+  const want = new Set(items.map((i) => i.rbiId));
+  const system = batchSystemPrompt(cfg);
+  const text = batchContent(items, cfg.maxScoreChars);
+  let best = new Map();
+  let usage = { input: 0, output: 0 };
+  let lastError;
+  for (let attempt = 1; attempt <= 2 && best.size < want.size; attempt++) {
+    try {
+      const r = await client.generate({ model: cfg.model, effort: cfg.effort, system, text, schema: BATCH_SCHEMA, maxTokens: 1500 * items.length + 4000 });
+      usage = { input: usage.input + (r.usage?.input ?? 0), output: usage.output + (r.usage?.output ?? 0) };
+      const got = new Map();
+      for (const o of r.output?.results ?? []) if (want.has(o.id) && !checkScore(o) && !got.has(o.id)) got.set(o.id, tidy(o));
+      if (got.size > best.size) best = got;
+    } catch (e) {
+      if (e.quota) throw e;
+      lastError = e;
+    }
+  }
+  if (!best.size && lastError) throw lastError;
+  return { scores: best, usage };
 }
 
 // ---------- Combining the model and the rules ----------
@@ -161,13 +232,46 @@ export async function runLlmStep(items, { client, cfg = loadConfig(), cache = {}
   };
 
   // Newest first, so a capped run spends its calls on today's circulars.
-  for (const item of [...items].sort((a, b) => b.rbiId - a.rbiId)) {
+  const ordered = [...items].sort((a, b) => b.rbiId - a.rbiId);
+
+  // With cfg.scoreBatchSize > 1, circulars that need a score are scored several to a call first.
+  const batched = new Map();
+  if ((cfg.scoreBatchSize ?? 1) > 1 && client) {
+    const todo = ordered.filter((i) => !cachedScoreFits(cache[String(i.rbiId)], i, cfg)).slice(0, scoreBudget);
+    for (let n = 0; n < todo.length && canCall(); n += cfg.scoreBatchSize) {
+      const group = todo.slice(n, n + cfg.scoreBatchSize);
+      try {
+        if (calls++ > 0) await sleep((cfg.batchSecondsBetweenCalls ?? cfg.secondsBetweenCalls ?? 0) * 1000);
+        const r = await scoreBatch(client, cfg, group);
+        add(r.usage);
+        for (const [id, llm] of r.scores) batched.set(id, llm);
+        const lost = group.filter((i) => !r.scores.has(i.rbiId)).map((i) => i.rbiId);
+        if (lost.length) log(`${tag}: the batch left out ${lost.join(', ')}; they use rules today`);
+      } catch (e) {
+        if (!e.quota) stats.failed += group.length;
+        failed(e, `score ${group.map((i) => i.rbiId).join(', ')}`);
+      }
+    }
+  }
+
+  for (const item of ordered) {
     const key = String(item.rbiId);
     let entry = cache[key];
     let llm = null;
     if (cachedScoreFits(entry, item, cfg)) {
       llm = entry.llm;
       stats.cached++;
+    } else if (batched.has(item.rbiId)) {
+      scoreBudget--;
+      llm = batched.get(item.rbiId);
+      entry = cache[key] = {
+        llm, provider: cfg.provider, model: cfg.model, prompt_version: promptVersion(cfg.scorePrompt),
+        text_hash: textHash(item.bodyText), text_source: textSource(item), scored_at: now.toISOString(), batched: true,
+      };
+      stats.scored++;
+    } else if ((cfg.scoreBatchSize ?? 1) > 1) {
+      // Batching was on and this one got no score: rules today, a later run tries again.
+      stats.skipped++;
     } else if (!canCall()) {
       stats.skipped++;
     } else if (scoreBudget <= 0) {
