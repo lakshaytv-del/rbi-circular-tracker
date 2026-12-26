@@ -1,11 +1,13 @@
 {
- "generatedAt": "2026-12-26T08:29:58.539Z",
+ "generatedAt": "2026-12-26T09:11:42.642Z",
  "labelledBy": "Proposed by Claude on 26 Dec 2026 from each circular's title and text, before scoring it. Lakhshya to confirm.",
  "threshold": 60,
  "scorer": {
   "provider": "gemini",
   "label": "Gemini",
-  "model": "gemini-3.5-flash-lite"
+  "model": "gemini-3.5-flash-lite",
+  "batch": 10,
+  "calls": 7
  },
  "rules": {
   "tp": 8,
@@ -26,20 +28,19 @@
  "ai": {
   "tp": 8,
   "fn": 3,
-  "fp": 3,
-  "tn": 53,
+  "fp": 2,
+  "tn": 54,
   "total": 67,
   "recall": 72.7,
-  "precision": 72.7,
-  "accuracy": 91,
+  "precision": 80,
+  "accuracy": 92.5,
   "missed": [
    13294,
-   12893,
+   12902,
    12865
   ],
   "falseAlarms": [
-   13807,
-   13760,
+   13673,
    13255
   ],
   "runs": 1,
@@ -67,12 +68,12 @@
    "ai": {
     "runs": [
      {
-      "score": 100,
+      "score": 95,
       "confidence": 1,
-      "final": 100,
+      "final": 95,
       "band": "act",
       "adjust": [],
-      "why": "The RBI issued comprehensive mandatory instructions on recovery conduct and agency engagement for NBFCs, directly binding collections operations."
+      "why": "The RBI has issued comprehensive new directions on loan recovery conduct and engagement of recovery agencies for NBFCs, taking effect January 1, 2027."
      }
     ]
    }
@@ -95,12 +96,12 @@
    "ai": {
     "runs": [
      {
-      "score": 45,
-      "confidence": 0.95,
-      "final": 45,
+      "score": 50,
+      "confidence": 1,
+      "final": 50,
       "band": "look",
       "adjust": [],
-      "why": "RBI issued directions on how NBFCs must factor Default Loss Guarantee arrangements into their Expected Credit Loss provisioning framework."
+      "why": "This amendment permits NBFCs to factor in Default Loss Guarantee (DLG) arrangements when determining Expected Credit Loss provisions."
      }
     ]
    }
@@ -123,14 +124,12 @@
    "ai": {
     "runs": [
      {
-      "score": 45,
+      "score": 65,
       "confidence": 1,
-      "final": 60,
+      "final": 65,
       "band": "act",
-      "adjust": [
-       "hard_rule_floor"
-      ],
-      "why": "This circular clarifies CKYCR customer identity verification responsibilities for NBFCs downloading and relying on CKYCR records."
+      "adjust": [],
+      "why": "This amendment clarifies CKYCR record-keeping responsibilities and confirms that NBFCs downloading current KYC records need not re-verify customer identity."
      }
     ]
    }
@@ -158,7 +157,7 @@
       "final": 95,
       "band": "act",
       "adjust": [],
-      "why": "This master direction consolidates core binding regulations for NBFCs across digital lending, collections, recovery, gold loans, and project finance."
+      "why": "This master direction consolidates credit facility regulations, heavily impacting digital lending and fair practices compliance for NBFCs."
      }
     ]
    }
@@ -181,12 +180,14 @@
    "ai": {
     "runs": [
      {
-      "score": 60,
+      "score": 55,
       "confidence": 1,
       "final": 60,
       "band": "act",
-      "adjust": [],
-      "why": "This notification updates the consolidated Master Directions on KYC for non-banking financial companies."
+      "adjust": [
+       "hard_rule_floor"
+      ],
+      "why": "This master direction outlines comprehensive KYC and AML compliance rules and customer due diligence procedures for applicable NBFCs."
      }
     ]
    }
@@ -209,14 +210,17 @@
    "ai": {
     "runs": [
      {
-      "score": 75,
-      "confidence": 0.95,
-      "final": 75,
-      "band": "act",
+      "score": 25,
+      "confidence": 0.9,
+      "final": 25,
+      "band": "low",
       "adjust": [],
-      "why": "Amends rules on floating interest rate resets for personal loans, making fixed-rate switch options optional for regulated entities based on board policy."
+      "why": "This circular primarily targets banks regarding interest rate advances and floating rate personal loans, not directly binding NBFCs."
      }
     ]
+   },
+   "disagreement": {
+    "right": "rules"
    }
   },
   {
@@ -237,14 +241,17 @@
    "ai": {
     "runs": [
      {
-      "score": 45,
-      "confidence": 0.95,
-      "final": 45,
-      "band": "look",
+      "score": 60,
+      "confidence": 1,
+      "final": 60,
+      "band": "act",
       "adjust": [],
-      "why": "This circular amends KYC Master Directions for NBFCs regarding persons with disabilities, occasional transactions, and Aadhaar authentication."
+      "why": "This amendment refines KYC guidelines to protect disabled individuals and regulate occasional transactions, applying directly to NBFCs."
      }
     ]
+   },
+   "disagreement": {
+    "right": "ai"
    }
   },
   {
@@ -265,12 +272,12 @@
    "ai": {
     "runs": [
      {
-      "score": 45,
-      "confidence": 0.95,
-      "final": 45,
+      "score": 50,
+      "confidence": 1,
+      "final": 50,
       "band": "look",
       "adjust": [],
-      "why": "This circular details revised instructions on KYC periodic updation and onboarding for all regulated entities including NBFCs."
+      "why": "This circular details revised instructions and camps for periodic KYC updation, impacting customer relationship workflows across regulated entities."
      }
     ]
    }
@@ -293,12 +300,12 @@
    "ai": {
     "runs": [
      {
-      "score": 85,
+      "score": 90,
       "confidence": 1,
-      "final": 85,
+      "final": 90,
       "band": "act",
       "adjust": [],
-      "why": "RBI extended the timeline for implementing new penal charges instructions to April 1, 2024 for fresh loans and June 30, 2024 for existing loans."
+      "why": "This circular extends the timeline for implementing new penal charges frameworks in loan accounts across all NBFCs."
      }
     ]
    }
@@ -321,14 +328,14 @@
    "ai": {
     "runs": [
      {
-      "score": 0,
+      "score": 10,
       "confidence": 1,
       "final": 60,
       "band": "act",
       "adjust": [
        "hard_rule_floor"
       ],
-      "why": "This historical circular has been explicitly repealed by the Reserve Bank of India Digital Lending Directions, 2025."
+      "why": "This older circular regarding digital lending platforms has been formally repealed and replaced by newer master directions."
      }
     ]
    }
@@ -351,12 +358,12 @@
    "ai": {
     "runs": [
      {
-      "score": 85,
+      "score": 75,
       "confidence": 0.95,
-      "final": 85,
+      "final": 75,
       "band": "act",
       "adjust": [],
-      "why": "This master circular consolidates existing guidelines on Fair Practices Code, loan transparency, and recovery practices for NBFCs."
+      "why": "This master circular consolidates fair practices code, loan terms, and non-coercive recovery guidelines binding NBFCs."
      }
     ]
    }
@@ -379,17 +386,14 @@
    "ai": {
     "runs": [
      {
-      "score": 65,
-      "confidence": 0.95,
-      "final": 65,
-      "band": "act",
+      "score": 35,
+      "confidence": 0.9,
+      "final": 35,
+      "band": "look",
       "adjust": [],
-      "why": "RBI consolidated digital payments customer protection rules, binding NBFCs to specific turnaround times, dispute resolution mandates, and compensation norms."
+      "why": "These directions establish turnaround times and compensation for digital payments, binding payment system participants including non-banks."
      }
     ]
-   },
-   "disagreement": {
-    "right": "rules"
    }
   },
   {
@@ -410,12 +414,12 @@
    "ai": {
     "runs": [
      {
-      "score": 30,
+      "score": 0,
       "confidence": 1,
-      "final": 30,
-      "band": "look",
+      "final": 0,
+      "band": "none",
       "adjust": [],
-      "why": "This circular amends governance directions specifically for Credit Information Companies, indirectly affecting NBFCs as credit bureau users."
+      "why": "This circular amends governance and compliance directions specifically for Credit Information Companies, not NBFCs."
      }
     ]
    }
@@ -438,12 +442,12 @@
    "ai": {
     "runs": [
      {
-      "score": 40,
+      "score": 45,
       "confidence": 0.95,
-      "final": 40,
+      "final": 45,
       "band": "look",
       "adjust": [],
-      "why": "This circular updates governance, risk management, compliance, and internal audit directions for NBFCs."
+      "why": "These amendment directions update governance, risk management, and internal audit functions for NBFCs."
      }
     ]
    }
@@ -471,7 +475,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular amends governance directions exclusively for Urban Co-operative Banks and does not apply to NBFCs."
+      "why": "This circular targets governance rules for Urban Co-operative Banks and does not bind NBFCs."
      }
     ]
    }
@@ -499,7 +503,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to All India Financial Institutions (AIFIs) and does not bind retail NBFCs."
+      "why": "This circular modifies governance and control function directions for All India Financial Institutions only."
      }
     ]
    }
@@ -527,7 +531,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular specifically amends governance directions for Regional Rural Banks and does not apply to NBFCs."
+      "why": "This circular governs Regional Rural Banks and does not apply to NBFCs."
      }
     ]
    }
@@ -555,7 +559,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to Local Area Banks and does not bind NBFCs."
+      "why": "This circular addresses governance rules for Local Area Banks and has no direct application to NBFCs."
      }
     ]
    }
@@ -583,7 +587,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to payments banks regarding their governance framework and control functions, not NBFCs."
+      "why": "This circular updates governance and control functions exclusively for Payments Banks."
      }
     ]
    }
@@ -611,7 +615,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular amends governance directions exclusively for small finance banks and does not apply to NBFCs."
+      "why": "This circular amends governance frameworks specifically for Small Finance Banks."
      }
     ]
    }
@@ -639,7 +643,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to Rural Co-operative Banks regarding branch authorisation and business correspondents, thus not affecting NBFCs."
+      "why": "This circular exclusively amends branch authorization and business correspondent guidelines for Rural Co-operative Banks and does not apply to NBFCs."
      }
     ]
    }
@@ -667,7 +671,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular specifically amends branch authorisation and business correspondent guidelines for urban co-operative banks and does not apply to NBFCs."
+      "why": "This circular exclusively amends branch authorization and business correspondent guidelines for Urban Co-operative Banks and does not bind NBFCs."
      }
     ]
    }
@@ -695,7 +699,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to Regional Rural Banks regarding branch authorization and business correspondent models, and does not bind NBFCs."
+      "why": "This circular sets branch authorization and business correspondent rules specifically for Regional Rural Banks, excluding NBFCs."
      }
     ]
    }
@@ -723,7 +727,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to local area banks regarding branch authorization and business correspondents, thus not binding NBFCs."
+      "why": "This circular outlines branch authorization and business correspondent frameworks solely for Local Area Banks."
      }
     ]
    }
@@ -751,7 +755,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular specifically applies to payments banks regarding branch authorisation and business correspondent guidelines, with no direct binding obligations on NBFCs."
+      "why": "This circular is addressed to Payments Banks regarding branch authorization and business correspondents, thus not binding NBFCs."
      }
     ]
    }
@@ -779,7 +783,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular specifically amends branch authorisation and business correspondent directions for small finance banks, so it does not apply to NBFCs."
+      "why": "This circular governs branch authorizations and business correspondent rules strictly for Small Finance Banks."
      }
     ]
    }
@@ -807,7 +811,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular repeals and replaces concentration risk management directions specifically for rural co-operative banks, so it does not apply to NBFCs."
+      "why": "This circular repeals concentration risk management directions specifically for Rural Co-operative Banks."
      }
     ]
    }
@@ -835,7 +839,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to rural co-operative banks regarding housing loan directions and contains no obligations for NBFCs."
+      "why": "This circular amends credit and housing loan regulations exclusively for Rural Co-operative Banks."
      }
     ]
    }
@@ -863,7 +867,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to rural co-operative banks and does not bind NBFCs."
+      "why": "This circular introduces concentration risk management directions exclusively for Rural Co-operative Banks."
      }
     ]
    }
@@ -891,7 +895,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular details RBI directions on non-resident investment in debt instruments under FEMA, which are not relevant to retail NBFC lending operations."
+      "why": "This circular regulates non-resident investments in debt instruments under FEMA and does not apply to retail NBFC lending operations."
      }
     ]
    }
@@ -919,7 +923,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular outlines foreign investment directions for Authorised Persons under FEMA and does not apply to retail NBFCs."
+      "why": "This circular relates to non-resident investment in debt instruments via Authorised Persons and does not apply to retail NBFCs."
      }
     ]
    }
@@ -947,7 +951,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular is addressed exclusively to primary dealers regarding liquidity facilities and does not apply to NBFCs."
+      "why": "This circular addresses the standing liquidity facility exclusively for Primary Dealers following repo rate changes."
      }
     ]
    }
@@ -975,7 +979,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies strictly to Authorised Dealers regarding foreign exchange risk reserves and does not bind retail NBFCs."
+      "why": "This circular sets risk management rules and foreign exchange risk reserves for Authorised Dealers in derivatives."
      }
     ]
    }
@@ -1003,7 +1007,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular establishes licensing and regulatory guidelines exclusively for urban co-operative banks and does not apply to NBFCs."
+      "why": "This guideline governs licensing, scheduling and classification specifically for Urban Co-operative Banks."
      }
     ]
    }
@@ -1031,7 +1035,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular repeals licensing and regulatory classification guidelines specifically for urban co-operative banks and does not apply to NBFCs."
+      "why": "This repeal guideline applies only to Urban Co-operative Banks and does not affect retail NBFCs."
      }
     ]
    }
@@ -1059,7 +1063,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies only to Authorised Persons under FEMA and deals with foreign exchange and money changing activities."
+      "why": "This circular directs Authorised Persons on compliance with Supreme Court orders concerning money changing activities."
      }
     ]
    }
@@ -1087,7 +1091,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular amends KYC and fraud monitoring directions specifically for payment banks and does not apply to NBFCs."
+      "why": "This amendment applies exclusively to Payment Banks regarding KYC and money mule account standard operating procedures."
      }
     ]
    }
@@ -1115,7 +1119,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to Urban Co-operative Banks regarding KYC and money mule account procedures, making it irrelevant for NBFCs."
+      "why": "This amendment applies exclusively to Urban Co-operative Banks regarding KYC and money mule account standard operating procedures."
      }
     ]
    }
@@ -1143,7 +1147,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to Regional Rural Banks regarding KYC and money mule accounts, so it does not bind NBFCs."
+      "why": "This amendment applies exclusively to Regional Rural Banks regarding KYC and money mule account standard operating procedures."
      }
     ]
    }
@@ -1171,7 +1175,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular amends KYC and money mule guidelines specifically for local area banks, not NBFCs."
+      "why": "This amendment applies exclusively to Local Area Banks regarding KYC and money mule account standard operating procedures."
      }
     ]
    }
@@ -1199,7 +1203,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular specifically amends KYC directions for small finance banks and does not apply to NBFCs."
+      "why": "This circular is addressed to Small Finance Banks regarding KYC amendments and money mule operations, so it does not bind NBFCs."
      }
     ]
    }
@@ -1222,17 +1226,14 @@
    "ai": {
     "runs": [
      {
-      "score": 65,
-      "confidence": 0.95,
-      "final": 65,
-      "band": "act",
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
       "adjust": [],
-      "why": "This consolidated master direction binds NBFCs issuing cards or offering digital payment acceptance on card standards, tokenisation, and security controls."
+      "why": "These consolidated directions on card-based transactions apply to authorised payment system operators and participating banks and non-bank PSOs, not NBFC retail lenders."
      }
     ]
-   },
-   "disagreement": {
-    "right": "rules"
    }
   },
   {
@@ -1258,7 +1259,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies only to scheduled banks regarding cash reserve maintenance requirements and is not relevant to NBFCs."
+      "why": "This notification changes the daily minimum cash reserve maintenance requirement for scheduled banks, thus not applying to NBFCs."
      }
     ]
    }
@@ -1286,7 +1287,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "The Domestic Money Transfer directions apply to scheduled banks and payment system operators, not NBFCs."
+      "why": "This master direction governs Domestic Money Transfer services offered by scheduled commercial banks and payment operators, excluding NBFCs."
      }
     ]
    }
@@ -1314,7 +1315,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This master direction applies exclusively to authorised non-bank payment system operators, not NBFCs."
+      "why": "These master directions apply exclusively to authorised non-bank Payment System Operators, not retail lending NBFCs."
      }
     ]
    }
@@ -1342,7 +1343,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This foreign exchange regulation notification applies to export and import procedures and has no relevance to retail NBFC operations."
+      "why": "This FEMA regulation amendment governs export and import of goods and services through Authorized Dealer banks and is out of scope."
      }
     ]
    }
@@ -1370,7 +1371,7 @@
       "final": 30,
       "band": "look",
       "adjust": [],
-      "why": "This circular updates the UNSC Taliban sanctions list under AML rules, which is explicitly excluded from high priority for this retail NBFC profile."
+      "why": "This circular updates the UNSC Taliban sanctions list under UAPA, binding NBFCs on medium-priority KYC and AML rules."
      }
     ]
    }
@@ -1393,12 +1394,12 @@
    "ai": {
     "runs": [
      {
-      "score": 25,
-      "confidence": 0.95,
-      "final": 25,
-      "band": "low",
+      "score": 30,
+      "confidence": 1,
+      "final": 30,
+      "band": "look",
       "adjust": [],
-      "why": "This circular updates the UNSC sanctions list by removing entries, which falls under low-priority KYC and AML rules for NBFCs."
+      "why": "This circular notifies removals from the UNSC ISIL and Al-Qaida sanctions list, binding NBFCs under medium-priority AML guidelines."
      }
     ]
    }
@@ -1426,7 +1427,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular assigns lead bank responsibilities in Delhi to specific commercial banks and does not apply to NBFCs."
+      "why": "This notification assigns and reviews Lead Bank responsibilities following district re-organisation in Delhi, which does not apply to NBFCs."
      }
     ]
    }
@@ -1454,7 +1455,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular deals with FEMA compounding powers delegated to AD Category-I banks and is out of scope for retail NBFCs."
+      "why": "This circular delegates compounding of FEMA contraventions to Regional Offices and is addressed to AD Category-I banks."
      }
     ]
    }
@@ -1482,7 +1483,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular specifically amends operational risk capital instructions for commercial banks and does not apply to NBFCs."
+      "why": "This circular applies exclusively to commercial banks regarding operational risk capital requirements and does not bind NBFCs."
      }
     ]
    }
@@ -1510,7 +1511,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular specifically amends the prudential norms on capital adequacy and leverage ratio framework for commercial banks, not NBFCs."
+      "why": "This notification modifies commercial bank capital adequacy norms on the leverage ratio and is not applicable to NBFCs."
      }
     ]
    }
@@ -1534,11 +1535,11 @@
     "runs": [
      {
       "score": 30,
-      "confidence": 0.95,
+      "confidence": 1,
       "final": 30,
       "band": "look",
       "adjust": [],
-      "why": "This circular updates the UNSC sanctions and terrorist lists for AML and KYC compliance, which is excluded from top NBFC priorities."
+      "why": "This updates UNSC sanctions lists under UAPA rules for regulated entities including NBFCs."
      }
     ]
    }
@@ -1566,7 +1567,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular specifically amends directions for Small Finance Banks regarding derivative contracts and does not apply to NBFCs."
+      "why": "This circular amends directions specific to small finance banks regarding non-option derivatives and does not bind NBFCs."
      }
     ]
    }
@@ -1594,7 +1595,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular specifically amends commercial bank directions regarding derivative contracts and does not apply to NBFCs."
+      "why": "This circular applies only to commercial banks regarding non-option derivatives and does not bind NBFCs."
      }
     ]
    }
@@ -1617,14 +1618,17 @@
    "ai": {
     "runs": [
      {
-      "score": 10,
-      "confidence": 0.95,
-      "final": 10,
-      "band": "low",
+      "score": 90,
+      "confidence": 1,
+      "final": 90,
+      "band": "act",
       "adjust": [],
-      "why": "This circular amends housing finance company directions regarding recovery agents and does not apply to standard NBFCs."
+      "why": "This updates recovery agent conduct and rules for housing finance companies, aligning them with overall NBFC responsible business conduct."
      }
     ]
+   },
+   "disagreement": {
+    "right": "rules"
    }
   },
   {
@@ -1645,12 +1649,12 @@
    "ai": {
     "runs": [
      {
-      "score": 10,
+      "score": 30,
       "confidence": 1,
-      "final": 10,
-      "band": "low",
+      "final": 30,
+      "band": "look",
       "adjust": [],
-      "why": "This circular amends responsible conduct and recovery agent directions specifically for All India Financial Institutions (AIFIs), not NBFCs."
+      "why": "This issues recovery conduct rules for All India Financial Institutions, which are partners/peers rather than retail NBFCs."
      }
     ]
    }
@@ -1673,12 +1677,12 @@
    "ai": {
     "runs": [
      {
-      "score": 0,
+      "score": 30,
       "confidence": 1,
-      "final": 0,
-      "band": "none",
+      "final": 30,
+      "band": "look",
       "adjust": [],
-      "why": "This circular applies exclusively to commercial banks and does not bind NBFCs."
+      "why": "This updates comprehensive recovery conduct and agency rules specifically for commercial banks."
      }
     ]
    }
@@ -1701,12 +1705,12 @@
    "ai": {
     "runs": [
      {
-      "score": 0,
+      "score": 30,
       "confidence": 1,
-      "final": 0,
-      "band": "none",
+      "final": 30,
+      "band": "look",
       "adjust": [],
-      "why": "This circular specifically amends credit facility directions for small finance banks and does not apply to NBFCs."
+      "why": "This introduces prudential requirements for credit facilities linked to payment instruments like UPI for small finance banks."
      }
     ]
    }
@@ -1734,7 +1738,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to commercial banks regarding credit facilities and does not bind NBFCs."
+      "why": "This major amendment targets credit facilities, acquisition finance, and margin lending for commercial banks only."
      }
     ]
    }
@@ -1757,12 +1761,12 @@
    "ai": {
     "runs": [
      {
-      "score": 45,
+      "score": 40,
       "confidence": 0.95,
-      "final": 45,
+      "final": 40,
       "band": "look",
       "adjust": [],
-      "why": "This circular updates asset classification rules for NBFC credit facilities, which falls under medium-priority prudential regulations."
+      "why": "This circular updates asset classification and provisioning requirements for individual loan assets of NBFCs."
      }
     ]
    }
@@ -1790,7 +1794,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies strictly to commercial banks regarding MSME sector lending rules under the Banking Regulation Act, 1949."
+      "why": "This circular applies specifically to scheduled commercial banks regarding MSME collateral norms."
      }
     ]
    }
@@ -1813,12 +1817,12 @@
    "ai": {
     "runs": [
      {
-      "score": 85,
+      "score": 90,
       "confidence": 1,
-      "final": 85,
+      "final": 90,
       "band": "act",
       "adjust": [],
-      "why": "RBI issued amendment directions on credit risk management for NBFCs, specifically tightening norms and governance for lending to related parties."
+      "why": "This circular introduces new binding regulations on NBFCs regarding credit risk management and lending to related parties."
      }
     ]
    },
@@ -1849,7 +1853,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular amends the KYC directions specifically for commercial banks, so it does not apply to NBFCs."
+      "why": "This circular is addressed exclusively to commercial banks concerning KYC and CKYCR responsibilities."
      }
     ]
    }
@@ -1872,12 +1876,12 @@
    "ai": {
     "runs": [
      {
-      "score": 10,
-      "confidence": 0.95,
-      "final": 10,
-      "band": "low",
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
       "adjust": [],
-      "why": "This circular amends KYC directions specifically for All India Financial Institutions, not NBFCs."
+      "why": "This circular applies solely to All India Financial Institutions regarding KYC and CKYCR responsibilities."
      }
     ]
    }
@@ -1905,7 +1909,7 @@
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This circular applies exclusively to All India Financial Institutions such as EXIM Bank and NABARD, not NBFCs."
+      "why": "This circular outlines responsible business conduct directions specifically for All India Financial Institutions."
      }
     ]
    }
@@ -1928,12 +1932,12 @@
    "ai": {
     "runs": [
      {
-      "score": 30,
-      "confidence": 1,
-      "final": 30,
-      "band": "look",
+      "score": 25,
+      "confidence": 0.95,
+      "final": 25,
+      "band": "low",
       "adjust": [],
-      "why": "This circular updates the Master Directions on the Scale Based Regulation framework for NBFCs, setting out general classification and registration rules."
+      "why": "This master direction establishes general registration and scale-based regulatory frameworks for NBFCs."
      }
     ]
    }
