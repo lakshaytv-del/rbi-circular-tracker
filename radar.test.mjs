@@ -172,3 +172,41 @@ test('a date cited in the title or opening lines is not taken as the circular da
   assert.equal(reliableDate('2019-10-17', '2026-12-04'), '2026-12-04');
   assert.equal(reliableDate('2026-10-26', '2026-10-27'), '2026-10-26', 'a normal one-day gap keeps the printed date');
 });
+
+// Fixes found by the backtest (26 Dec 2026): who a circular binds, read from its text.
+const page = (title, lines) => ({ rbiId: 1, title, bodyText: lines.join('\n'), addressee: null });
+
+test('addressees listed under the date with no "Madam / Sir" line are found', () => {
+  const text = ['RBI/2024-25/18', 'April 15, 2024', 'All Commercial Banks (including Small Finance Banks)', 'All Non-Banking Financial Companies (including Housing Finance Companies)', 'Key Facts Statement (KFS) for Loans & Advances', 'Please refer to our instructions.'].join('\n');
+  const meta = parseNotificationPage(`<td class="tableheader"><b>Key Facts Statement (KFS) for Loans &amp; Advances</b></td><p>${text.replace(/\n/g, '<br>')}</p>`);
+  assert.match(meta.addressee, /^All Commercial Banks .* All Non-Banking Financial Companies/);
+  assert.doesNotMatch(meta.addressee, /Key Facts/);
+  // An amendment whose title follows the date directly still has no addressee.
+  const amend = parseNotificationPage(`<td class="tableheader"><b>Reserve Bank of India (Commercial Banks – Governance) Amendment Directions, 2026</b></td><p>RBI/2026-27/1<br>December 1, 2026<br>Reserve Bank of India (Commercial Banks – Governance) Amendment Directions, 2026<br>The Reserve Bank had issued …</p>`);
+  assert.equal(amend.addressee, null);
+});
+
+test('a duty on "the RE" or "NBFCs" in the text binds NBFCs when nothing else says who', () => {
+  const g = applicability(page('Outsourcing of Financial Services - Recovery Agents', ['August 12, 2022', 'Madam/ Sir,', 'REs shall ensure that agents do not call before 8:00 am.']));
+  assert.equal(g.multiplier, 1.0);
+  assert.equal(g.source, 'body_duty');
+  // Wording that puts no duty on lenders falls back to banks only.
+  assert.equal(applicability(page('Liquidity Adjustment Facility - Change in rates', ['All LAF participants', 'The rate stands revised.'])).source, 'default');
+  // A title naming banks is read first, so a bank-only KYC amendment saying "the RE shall" stays out.
+  const bank = applicability(page('Reserve Bank of India (Commercial Banks - Know Your Customer) Amendment Directions, 2026', ['The RE shall update KYC.']));
+  assert.equal(bank.multiplier, 0.1);
+  assert.equal(bank.source, 'title');
+});
+
+test('binding NBFCs on a highest or high topic named in the title is Action', () => {
+  const penal = scoreItem({ ...page('Fair Lending Practice - Penal Charges in Loan Accounts', []), addressee: 'All Non-Banking Financial Companies' });
+  assert.equal(penal.score, 55);
+  assert.equal(penal.hardRule, true);
+  assert.equal(penal.alert, true);
+  // The same topic found only in the body does not lift it.
+  const body = scoreItem({ ...page('Reserve Bank of India (Non-Banking Financial Companies - Governance) Amendment Directions, 2026', ['Grievance redress is covered in the parent Directions.']), addressee: 'All Non-Banking Financial Companies' });
+  assert.equal(body.hardRule, false);
+  // Binding payment operators (gate 0.3) never lifts it.
+  const pso = scoreItem({ ...page('Fair Practices for Payment System Operators', []), addressee: 'All Payment System Operators' });
+  assert.equal(pso.hardRule, false);
+});

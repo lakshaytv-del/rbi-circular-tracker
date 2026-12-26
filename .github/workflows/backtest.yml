@@ -8,6 +8,9 @@ on:
   pull_request:
     paths:
       - 'config/backtest-set.json'
+      - 'config/holdout-set.json'
+      - 'radar.mjs'
+      - 'score-llm.mjs'
       - 'backtest.mjs'
       - 'backtest-fetch.mjs'
       - '.github/workflows/backtest.yml'
@@ -43,19 +46,24 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - name: Save the labelled circulars' text
-        run: node backtest-fetch.mjs ${{ inputs.refresh && '--refresh' || '' }}
+        run: |
+          node backtest-fetch.mjs ${{ inputs.refresh && '--refresh' || '' }}
+          node backtest-fetch.mjs --set holdout ${{ inputs.refresh && '--refresh' || '' }}
       - name: Score and measure
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API_RBI }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           RADAR_PROVIDER: ${{ vars.RADAR_PROVIDER }}
           RADAR_MODEL: ${{ vars.RADAR_MODEL }}
-        run: node backtest.mjs --runs ${{ inputs.runs || '1' }} | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          node backtest.mjs --runs ${{ inputs.runs || '1' }} | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Holdout set (rules only):" | tee -a "$GITHUB_STEP_SUMMARY"
+          node backtest.mjs --set holdout --rules-only | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/backtest-circulars.json data/backtest-results.json site/backtest.html
+          git add data/backtest-circulars.json data/backtest-results.json data/holdout-circulars.json data/holdout-results.json site/backtest.html
           git diff --cached --quiet && exit 0
           git commit -m "Backtest results $(TZ=Asia/Kolkata date +%F) [skip ci]"
           git pull --rebase origin "${{ github.head_ref || github.ref_name }}"

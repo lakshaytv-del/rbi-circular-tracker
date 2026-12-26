@@ -14,13 +14,13 @@ Two scores, kept side by side.
 
 | Step | Example |
 | --- | --- |
-| Who it applies to | NBFCs and all regulated entities 1.0, payment operators 0.3, banks only 0.1 |
+| Who it applies to | NBFCs and all regulated entities 1.0, payment operators 0.3, banks only 0.1. Read from the addressee, then the title, then the Applicability paragraph, then any duty the text puts on "the RE" or NBFCs |
 | Topic | Digital lending and recovery 60, fair practices 55, KYC 50, AI governance 35, prudential 30, other 10 |
 | Type of change | New directions 1.6, amendment 1.3, repeal or list update 0.7 |
 
 **Final score** (`score-llm.mjs`) = the model's score, except:
 
-- a title on digital lending, recovery agents, fair practices, co-lending or KYC that binds NBFCs is always at least 60;
+- a title on digital lending, recovery agents, fair practices, co-lending or KYC that binds NBFCs is always at least 60, and so is any circular that binds NBFCs on a highest or high profile topic named in its title;
 - when the model's confidence is under 0.6, the item moves up one band, because a missed circular costs more than an extra line;
 - when the model can't be reached after one retry, or the free daily quota is used up, the rule score is used and the email says so (unscored circulars are picked up on a later run);
 - a gap of 30 points or more between the model and the rules is logged as a disagreement and shown on the page.
@@ -37,35 +37,40 @@ A quiet month shows no Action items, so the proof is a backtest on 30 past circu
 
 Targets from the build spec: **recall 100%** (every must-act circular reaches Action) and **precision 80% or more** (Action items that are right).
 
-**Results, 26 Dec 2026, fixed rules only** (no AI key was set, so the model was not run):
+**Results, fixed rules only** (no AI key was set, so the model was not run). The first run, on 26 Dec 2026, showed the rules missing 7 of the 10. The rules were then fixed (below), and because that fix was made after looking at the 30, it was also tested on a **holdout set** of 67 other circulars (11 must act, 56 must not, `config/holdout-set.json`) that played no part in the fix:
 
-| Scorer | Recall | Precision | Verdict |
-| --- | --- | --- | --- |
-| Fixed rules with the hard-rule floor | 30% (3 of 10) | 100% (3 of 3) | Below target: misses 7 must-act circulars |
-| Gemini 3.5 Flash-Lite with the rules as floor | not run yet | not run yet | Add `GEMINI_API_KEY`, then run the Backtest workflow |
+| Rules | The 30 (used to find the fix) | Holdout, 67 circulars never used for the fix |
+| --- | --- | --- |
+| Before the fix | Recall 30% (3 of 10), precision 100% | Recall 55% (6 of 11), precision 100% |
+| After the fix | Recall 100% (10 of 10), precision 100% | Recall 73% (8 of 11), precision 100% |
+| Gemini 3.5 Flash-Lite with the rules as floor | not run yet | not run yet |
 
-What the rules get wrong, and why:
+The holdout is the honest number: the fixed rules catch about three in four must-act circulars and raise no false alarms in the 76 must-not ones across both sets, but still miss some.
 
-- **Who it applies to.** Recovery agents, co-lending and pre-payment charges say they bind "regulated entities", which the rules don't read as NBFCs. The Key Facts Statement lists NBFCs as addressees, but it has no "Madam / Sir" line, which the rules need to find the addressee block. The KYC amendment never says whom it binds: that sits in the parent Master Direction. With no addressee found, the rules fall back to "banks only" (× 0.1) and score each of the five under 10.
-- **Topic weight.** Penal charges and floating-rate resets bind NBFCs but score 55 (fair practices 55 × 1.0 × 1.0), just under Action, because the fair-practices hard rule fires only on "Fair Practices Code" or "Responsible Business Conduct" in the title.
-- **No false alarms.** None of the 20 must-not circulars reached Action; the sanctions-list refreshes and the AI guidance land in "for teams' attention".
+What the first run showed, and what changed in `radar.mjs`:
 
-This is why the model is the primary scorer and the rules are only a floor: the rules are precise but blind to applicability written in prose. The backtest is the gate for the model too: if it misses any must-act circular, scoring moves to a larger model (a config change, `RADAR_MODEL`).
+- **Who it applies to.** Recovery agents, co-lending, pre-payment charges and a KYC amendment put duties on "the RE" or "REs" in the text without an addressee line, and the Key Facts Statement lists NBFCs under the date with no "Madam / Sir" line. The rules found no addressee and fell back to "banks only" (× 0.1). Now, when the addressee, the title and the Applicability paragraph name no one, a duty in the text on regulated entities or NBFCs ("the RE shall", "NBFCs should") counts as binding NBFCs, and addressees listed under the date are read even with no salutation.
+- **Topic weight.** Penal charges and floating-rate resets bound NBFCs but scored 55, just under Action. Now a circular that binds NBFCs on one of the profile's highest or high topics (digital lending, collections and recovery, fair practices, co-lending), named in its title, is Action, as the rubric says (60–89). Two topic phrases were added: "Key Facts Statement" and pre-payment, foreclosure and floating-rate reset charges.
+- **No false alarms**, before or after. The sanctions-list refreshes and the AI guidance land in "for teams' attention".
 
-Every circular, with the band each scorer gave it (✗ = wrong side of Action):
+Still missed on the holdout: two KYC instructions for all regulated entities whose title says "KYC" rather than "Know Your Customer" or that never say whom they bind (the scope sits in the parent Master Direction), and a change to how NBFCs treat default loss guarantees that sits under a prudential title. Fixing those by tuning on the holdout would spoil it as a test, so they are left for the model, or for a new holdout.
+
+This is why the model is the primary scorer and the rules are only a floor: the rules are precise but miss circulars that state their scope in unusual ways. The backtest is the gate for the model too: if it misses any must-act circular, scoring moves to a larger model (a config change, `RADAR_MODEL`).
+
+Every circular in the 30, with the band the fixed rules give it now (✗ = wrong side of Action):
 
 | Id | Circular | Answer key | Rules |
 | --- | --- | --- | --- |
 | [12848](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848&Mode=0) | Reserve Bank of India (Digital Lending) Directions, 2025 | Action | 96 Action (hard rule) |
 | [12514](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12514&Mode=0) | Guidelines on Default Loss Guarantee (DLG) in Digital Lending | Action | 60 Action (hard rule) |
-| [12378](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12378&Mode=0) | Outsourcing of Financial Services - Responsibilities of regulated entities employing Recovery Agents | Action | 6 None ✗ |
-| [12527](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12527&Mode=0) | Fair Lending Practice - Penal Charges in Loan Accounts | Action | 55 Attention ✗ |
-| [12529](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529&Mode=0) | Reset of Floating Interest Rate on Equated Monthly Instalments (EMI) based Personal Loans ( | Action | 55 Attention ✗ |
-| [12663](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663&Mode=0) | Key Facts Statement (KFS) for Loans & Advances | Action | 6 None ✗ |
-| [12888](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12888&Mode=0) | Reserve Bank of India (Co-Lending Arrangements) Directions, 2025 | Action | 8 None ✗ |
-| [12878](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0) | Reserve Bank of India (Pre-payment Charges on Loans) Directions, 2025 | Action | 9 None ✗ |
+| [12378](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12378&Mode=0) | Outsourcing of Financial Services - Responsibilities of regulated entities employing Recovery Agents | Action | 60 Action (hard rule) |
+| [12527](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12527&Mode=0) | Fair Lending Practice - Penal Charges in Loan Accounts | Action | 60 Action (hard rule) |
+| [12529](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529&Mode=0) | Reset of Floating Interest Rate on Equated Monthly Instalments (EMI) based Personal Loans ( | Action | 60 Action (hard rule) |
+| [12663](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663&Mode=0) | Key Facts Statement (KFS) for Loans & Advances | Action | 60 Action (hard rule) |
+| [12888](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12888&Mode=0) | Reserve Bank of India (Co-Lending Arrangements) Directions, 2025 | Action | 80 Action (hard rule) |
+| [12878](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878&Mode=0) | Reserve Bank of India (Pre-payment Charges on Loans) Directions, 2025 | Action | 88 Action (hard rule) |
 | [12942](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12942&Mode=0) | Reserve Bank of India (Non-Banking Financial Companies – Responsible Business Conduct) Directions, 2025 (Updated as on July 1, 2026) | Action | 88 Action (hard rule) |
-| [12866](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12866&Mode=0) | Reserve Bank of India (Know Your Customer (KYC)) (Amendment) Directions, 2025 | Action | 7 None ✗ |
+| [12866](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12866&Mode=0) | Reserve Bank of India (Know Your Customer (KYC)) (Amendment) Directions, 2025 | Action | 65 Action (hard rule) |
 | [13808](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13808&Mode=0) | Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026 | Not Action | 2 None |
 | [13806](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13806&Mode=0) | Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026 | Not Action | 2 None |
 | [13805](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13805&Mode=0) | Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026 | Not Action | 4 None |
@@ -95,7 +100,7 @@ The same results are on the [backtest page](https://lakshaytv-del.github.io/rbi-
 2. `node backtest.mjs --runs 3` scores them offline: the rules always, and the configured model when its key is set, combined exactly as the daily job does it (hard-rule floor, low-confidence bump). Three runs check that the model gives the same band each time; that is 90 free requests. It writes `data/backtest-results.json` and `site/backtest.html`.
 3. In GitHub: **Actions > Backtest > Run workflow** does both with the repository's secrets and commits the results. It also runs on any pull request that changes the backtest.
 
-To change a label, edit `config/backtest-set.json` and run it again.
+To change a label, edit `config/backtest-set.json` (or `config/holdout-set.json`) and run it again. `--set holdout` runs the holdout; its results are in `data/holdout-results.json`.
 
 ## PDFs
 
@@ -162,7 +167,7 @@ Node 22 (pinned in `package.json`, which Vercel and the workflow both use). Gemi
 
 ## What I'd do in v2
 
-- **Fix the rules' applicability gate** so "regulated entities" in the body and an addressee block with no salutation count as binding NBFCs, then re-run the backtest on a fresh set of circulars, not the same 30, so the fix isn't tuned to the test.
+- **A fresh holdout** for every round of rule changes, since this one has now been looked at; and a look at the three circulars the fixed rules still miss.
 - **Grow the answer key** to 100 circulars labelled by two people, and report where they disagree.
 - **Check explainer accuracy** on 10 Action items by hand: effective date and actions against the PDF (the spec's last metric).
 - **Press releases feed**, to catch draft directions before they are final.
