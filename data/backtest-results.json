@@ -1,26 +1,18 @@
 {
- "generatedAt": "2026-12-26T06:31:11.959Z",
+ "generatedAt": "2026-12-26T07:21:05.087Z",
  "labelledBy": "Proposed by Claude on 26 Dec 2026 from the profile and rubric. Lakhshya to confirm or change each label.",
  "threshold": 60,
  "scorer": null,
  "rules": {
-  "tp": 3,
-  "fn": 7,
+  "tp": 10,
+  "fn": 0,
   "fp": 0,
   "tn": 20,
   "total": 30,
-  "recall": 30,
+  "recall": 100,
   "precision": 100,
-  "accuracy": 76.7,
-  "missed": [
-   12378,
-   12527,
-   12529,
-   12663,
-   12888,
-   12878,
-   12866
-  ],
+  "accuracy": 100,
+  "missed": [],
   "falseAlarms": []
  },
  "ai": null,
@@ -68,13 +60,13 @@
    "why": "Duties of NBFCs that use recovery agents: calling hours, conduct",
    "textFrom": "page",
    "rules": {
-    "score": 6,
-    "final": 6,
-    "band": "none",
-    "hardRule": false,
+    "score": 60,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
     "topic": "collections_recovery",
-    "gate": 0.1,
-    "gateSource": "default"
+    "gate": 1,
+    "gateSource": "body_duty"
    },
    "ai": null
   },
@@ -86,9 +78,9 @@
    "textFrom": "page",
    "rules": {
     "score": 55,
-    "final": 55,
-    "band": "look",
-    "hardRule": false,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
     "topic": "fair_practices",
     "gate": 1,
     "gateSource": "addressee"
@@ -103,9 +95,9 @@
    "textFrom": "page",
    "rules": {
     "score": 55,
-    "final": 55,
-    "band": "look",
-    "hardRule": false,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
     "topic": "fair_practices",
     "gate": 1,
     "gateSource": "addressee"
@@ -119,13 +111,13 @@
    "why": "Key Facts Statement for all retail and MSME loans",
    "textFrom": "page",
    "rules": {
-    "score": 6,
-    "final": 6,
-    "band": "none",
-    "hardRule": false,
+    "score": 60,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
     "topic": "digital_lending",
-    "gate": 0.1,
-    "gateSource": "default"
+    "gate": 1,
+    "gateSource": "addressee"
    },
    "ai": null
   },
@@ -136,13 +128,13 @@
    "why": "Co-lending Directions 2025 for banks and NBFCs",
    "textFrom": "page",
    "rules": {
-    "score": 8,
-    "final": 8,
-    "band": "none",
-    "hardRule": false,
+    "score": 80,
+    "final": 80,
+    "band": "act",
+    "hardRule": true,
     "topic": "co_lending",
-    "gate": 0.1,
-    "gateSource": "default"
+    "gate": 1,
+    "gateSource": "body_duty"
    },
    "ai": null
   },
@@ -153,13 +145,13 @@
    "why": "Limits on foreclosure and pre-payment charges on loans",
    "textFrom": "page",
    "rules": {
-    "score": 9,
-    "final": 9,
-    "band": "none",
-    "hardRule": false,
+    "score": 88,
+    "final": 88,
+    "band": "act",
+    "hardRule": true,
     "topic": "fair_practices",
-    "gate": 0.1,
-    "gateSource": "default"
+    "gate": 1,
+    "gateSource": "body_duty"
    },
    "ai": null
   },
@@ -187,13 +179,13 @@
    "why": "KYC amendment that binds NBFCs and changes onboarding steps",
    "textFrom": "page",
    "rules": {
-    "score": 7,
-    "final": 7,
-    "band": "none",
-    "hardRule": false,
+    "score": 65,
+    "final": 65,
+    "band": "act",
+    "hardRule": true,
     "topic": "kyc_aml",
-    "gate": 0.1,
-    "gateSource": "default"
+    "gate": 1,
+    "gateSource": "body_duty"
    },
    "ai": null
   },

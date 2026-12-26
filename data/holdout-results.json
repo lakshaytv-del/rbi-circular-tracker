@@ -1,0 +1,786 @@
+{
+ "generatedAt": "2026-12-26T07:21:05.138Z",
+ "labelledBy": "Proposed by Claude on 26 Dec 2026 from each circular's text, before scoring it. Lakhshya to confirm.",
+ "threshold": 60,
+ "scorer": null,
+ "rules": {
+  "tp": 0,
+  "fn": 0,
+  "fp": 0,
+  "tn": 38,
+  "total": 38,
+  "recall": null,
+  "precision": null,
+  "accuracy": 100,
+  "missed": [],
+  "falseAlarms": []
+ },
+ "ai": null,
+ "quotaHit": false,
+ "missing": [
+  {
+   "id": 13807,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13804,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13803,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13770,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13760,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13741,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 12585,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 12943,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13236,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 12965,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13294,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13290,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13255,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13293,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13297,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13527,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13672,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13671,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13673,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13665,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 12865,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 12893,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13233,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 13242,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 12902,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 12957,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 12968,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 11920,
+   "reason": "not labelled yet"
+  },
+  {
+   "id": 9823,
+   "reason": "not labelled yet"
+  }
+ ],
+ "items": [
+  {
+   "id": 13801,
+   "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13800,
+   "title": "Reserve Bank of India (All India Financial Institutions - Miscellaneous) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13799,
+   "title": "Reserve Bank of India (Regional Rural Banks - Governance) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13798,
+   "title": "Reserve Bank of India (Local Area Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13797,
+   "title": "Reserve Bank of India (Payments Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13796,
+   "title": "Reserve Bank of India (Small Finance Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13793,
+   "title": "Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13792,
+   "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13791,
+   "title": "Reserve Bank of India (Regional Rural Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13790,
+   "title": "Reserve Bank of India (Local Area Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13789,
+   "title": "Reserve Bank of India (Payments Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13788,
+   "title": "Reserve Bank of India (Small Finance Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13785,
+   "title": "Reserve Bank of India (Rural Co-operative Banks – Concentration Risk Management) Repeal Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13784,
+   "title": "Reserve Bank of India (Rural Co-operative Banks – Credit Facilities) – Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13783,
+   "title": "Reserve Bank of India (Rural Co-operative Banks - Concentration Risk Management) Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 5,
+    "final": 5,
+    "band": "none",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13779,
+   "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13778,
+   "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13776,
+   "title": "Standing Liquidity Facility for Primary Dealers",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13773,
+   "title": "Risk Management and Inter-Bank Dealings - Foreign Exchange Risk Reserve (FERR) – Amendment",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13772,
+   "title": "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Guidelines, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13771,
+   "title": "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Repeal Guidelines, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13768,
+   "title": "Reserve Bank of India (Payment Banks - Know Your Customer) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13767,
+   "title": "Reserve Bank of India (Urban Co-operative Banks - Know Your Customer) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13766,
+   "title": "Reserve Bank of India (Regional Rural Banks - Know Your Customer) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13765,
+   "title": "Reserve Bank of India (Local Area Banks - Know Your Customer) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13764,
+   "title": "Reserve Bank of India (Small Finance Banks - Know Your Customer) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13759,
+   "title": "Section 42(1) of the Reserve Bank of India Act, 1934 - Change in Daily Minimum Cash Reserve Maintenance Requirement",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13752,
+   "title": "Reserve Bank of India (Domestic Money Transfer) Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 26,
+    "final": 26,
+    "band": "low",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 0.3,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13751,
+   "title": "Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 14,
+    "final": 14,
+    "band": "low",
+    "hardRule": false,
+    "topic": "it_outsourcing_data",
+    "gate": 0.3,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13750,
+   "title": "Foreign Exchange Management (Export and Import of Goods and Services) (Second Amendment) Regulations, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13749,
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1988 (2011) Taliban Sanctions List: Amendment of 05 Entries",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13747,
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Removal of 03 Entries",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13746,
+   "title": "Re-organisation of districts in the NCT of Delhi – Assignment and Review of Lead Bank Responsibility",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13745,
+   "title": "Delegation of Compounding of certain Contraventions under FEMA, 1999 to Regional Offices of the Reserve Bank",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13744,
+   "title": "Reserve Bank of India (Commercial Banks – Forthcoming Instructions) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13743,
+   "title": "Reserve Bank of India (Commercial Banks – Prudential Norms on Capital Adequacy) Eleventh Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 4,
+    "final": 4,
+    "band": "none",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13742,
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 03 Entries",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13740,
+   "title": "Reserve Bank of India (Commercial Banks - Miscellaneous) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  }
+ ]
+}
