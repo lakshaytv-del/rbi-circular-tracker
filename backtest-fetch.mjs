@@ -3,7 +3,8 @@
 // answer every time. Each Id is fetched once; pass --refresh to fetch them all again.
 // A page whose title lacks the answer key's "expect" phrase is saved with titleMatches: false,
 // and the backtest leaves it out, so a mistyped Id can't pass as the circular meant.
-// Usage: node backtest-fetch.mjs [--refresh]      (needs RBI's site: runs in GitHub Actions)
+// Usage: node backtest-fetch.mjs [--set holdout] [--refresh]   (needs RBI's site: runs in GitHub Actions)
+// An empty "expect" accepts any title: use it to read a circular's title before labelling it.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -16,6 +17,9 @@ export const SAVED_CHARS = 30000;
 const here = (p) => new URL(`./${p}`, import.meta.url);
 
 const norm = (s) => (s || '').toLowerCase().replace(/[–—-]/g, ' ').replace(/\s+/g, ' ').trim();
+/** Which answer key: "backtest" (the 30, the default) or another, e.g. --set holdout. */
+export const setName = (argv) => (argv.includes('--set') ? argv[argv.indexOf('--set') + 1] : 'backtest').replace(/[^a-z0-9-]/gi, '');
+
 /** Does the page's title contain the answer key's phrase? Dashes and case are ignored. */
 export const titleHas = (title, expect) => norm(title).includes(norm(expect));
 
@@ -51,8 +55,9 @@ async function get(url, tries = 3) {
 
 async function main() {
   const refresh = process.argv.includes('--refresh');
-  const set = JSON.parse(readFileSync(here('config/backtest-set.json'), 'utf8'));
-  const path = here('data/backtest-circulars.json');
+  const name = setName(process.argv);
+  const set = JSON.parse(readFileSync(here(`config/${name}-set.json`), 'utf8'));
+  const path = here(`data/${name}-circulars.json`);
   const saved = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
   let fetched = 0;
   let failed = 0;
@@ -79,7 +84,7 @@ async function main() {
   writeFileSync(path, JSON.stringify(kept, null, 1));
   console.log(`${fetched} fetched, ${failed} failed, ${Object.keys(kept).length} saved`);
   const mismatched = Object.values(kept).filter((r) => !r.titleMatches);
-  for (const r of mismatched) console.log(`::warning::Id ${r.id} is "${r.title}", which lacks "${r.expect}": fix the Id in config/backtest-set.json`);
+  for (const r of mismatched) console.log(`::warning::Id ${r.id} is "${r.title}", which lacks "${r.expect}": fix the Id in config/${name}-set.json`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

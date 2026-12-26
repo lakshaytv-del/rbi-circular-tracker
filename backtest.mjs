@@ -8,15 +8,17 @@
 //          exactly as the daily job does it: hard-rule floor and low-confidence bump
 //
 // Writes data/backtest-results.json and site/backtest.html, and prints a summary.
-// Usage: node backtest.mjs [--runs 3] [--rules-only] [--markdown]
+// Usage: node backtest.mjs [--set holdout] [--runs 3] [--rules-only] [--markdown]
+//   --set NAME    another answer key, config/NAME-set.json (default: backtest, the 30)
 //   --runs N      score each circular N times with the model, to check it gives the same band
 //                 (30 x N free requests; ignored when no key is set)
 //   --markdown    print the README table from the saved results (no scoring, no model calls)
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { scoreItem, THRESHOLD } from './radar.mjs';
+import { scoreItem, extractMeta, THRESHOLD } from './radar.mjs';
 import { combine, scoreCircular, loadConfig, createClient } from './score-llm.mjs';
+import { setName } from './backtest-fetch.mjs';
 
 const here = (p) => new URL(`./${p}`, import.meta.url);
 const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -27,10 +29,13 @@ export function backtestItems(set, saved) {
   const missing = [];
   for (const k of set.items) {
     const row = saved[k.id];
+    if (k.label !== 'act' && k.label !== 'not') { missing.push({ id: k.id, reason: 'not labelled yet' }); continue; }
     if (!row) { missing.push({ id: k.id, reason: 'not fetched yet' }); continue; }
     if (!row.titleMatches) { missing.push({ id: k.id, reason: `title is "${row.title}", expected "${k.expect}"` }); continue; }
+    // Addressee and reference are read again from the saved text, so a change to the rules is tested too.
+    const meta = extractMeta(row.bodyText || '');
     const item = {
-      rbiId: k.id, title: row.title, ref: row.ref, addressee: row.addressee, date: row.date,
+      rbiId: k.id, title: row.title, ref: meta.ref ?? row.ref, addressee: meta.addressee, date: row.date,
       pdf: row.pdf, textFrom: row.textFrom, bodyText: row.bodyText, source: 'by-id',
     };
     item.rule = scoreItem(item);
@@ -220,18 +225,20 @@ ${rows}
 async function main() {
   const args = process.argv.slice(2);
   // The README table comes from the last saved results, so printing it calls no model.
-  if (args.includes('--markdown')) { console.log(markdownTable(JSON.parse(readFileSync(here('data/backtest-results.json'), 'utf8')))); return; }
+  if (args.includes('--markdown')) { console.log(markdownTable(JSON.parse(readFileSync(here(`data/${setName(args)}-results.json`), 'utf8')))); return; }
   const runs = Math.max(1, Number(args[args.indexOf('--runs') + 1]) || 1);
-  const set = JSON.parse(readFileSync(here('config/backtest-set.json'), 'utf8'));
-  const savedPath = here('data/backtest-circulars.json');
+  const name = setName(args);
+  const set = JSON.parse(readFileSync(here(`config/${name}-set.json`), 'utf8'));
+  const savedPath = here(`data/${name}-circulars.json`);
   const saved = existsSync(savedPath) ? JSON.parse(readFileSync(savedPath, 'utf8')) : {};
   const cfg = loadConfig();
   const client = args.includes('--rules-only') ? null : await createClient(cfg);
   if (!client && !args.includes('--rules-only')) console.log(`::notice::${cfg.label} not run: add the ${cfg.keyEnv} secret. Rules only.`);
   const res = await runBacktest(set, saved, { client, cfg, runs: client ? runs : 1, log: (l) => console.log(l) });
   mkdirSync(here('site/'), { recursive: true });
-  writeFileSync(here('data/backtest-results.json'), JSON.stringify(res, null, 1));
-  writeFileSync(here('site/backtest.html'), backtestPage(res));
+  writeFileSync(here(`data/${name}-results.json`), JSON.stringify(res, null, 1));
+  // The page shows the main answer key; other sets (the holdout) only write their results file.
+  if (name === 'backtest') writeFileSync(here('site/backtest.html'), backtestPage(res));
   console.log(summary(res));
 }
 

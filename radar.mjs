@@ -62,6 +62,7 @@ export function htmlToText(html) {
 const MONTH_RE = '(January|February|March|April|May|June|July|August|September|October|November|December)';
 const DATE_LINE_RE = new RegExp(`^${MONTH_RE} \\d{1,2}, \\d{4}$`);
 const SALUTATION_RE = /^(Madam|Dear Sir|Sir\/Madam)/i;
+const ADDRESSEE_LINE_RE = /^(All |To,? |The (Chairm|Chief|Managing|CEO|Chairpersons))/;
 
 /**
  * The addressee is the block of lines between the circular's date line and the
@@ -78,7 +79,14 @@ export function findAddressee(text) {
     if (SALUTATION_RE.test(l)) return block.length ? block.join(' ').replace(/\s+/g, ' ') : null;
     block.push(l);
   }
-  return null;
+  // No salutation: some circulars list their addressees under the date and go straight to the title
+  // ("All Commercial Banks …", "All Non-Banking Financial Companies …"). Take those lines alone.
+  const listed = [];
+  for (const l of lines.slice(d + 1, d + 10)) {
+    if (!ADDRESSEE_LINE_RE.test(l)) break;
+    listed.push(l);
+  }
+  return listed.length ? listed.join(' ').replace(/\s+/g, ' ') : null;
 }
 
 /** Date printed on the circular itself (can differ from the feed pubDate). */
@@ -241,6 +249,21 @@ function applicabilityPara(text) {
   return m ? m[0] : null;
 }
 
+// "the RE shall", "REs should", "regulated entities are required to", "NBFCs shall": a duty on lenders.
+const DUTY_RE = [
+  /\b(?:REs?|NBFCs?)(?:'s?)?\s+(?:shall|should|must|are required|is required|are advised|are directed)\b/,
+  /\bregulated entit(?:y|ies)\b(?:\s*\(REs?\))?\s+(?:shall|should|must|are required|is required|are advised|are directed)\b/i,
+];
+
+/** The first sentence that puts a duty on regulated entities or NBFCs, or null. Banks-only wording doesn't count. */
+export function obligationOnAllREs(text) {
+  for (const re of DUTY_RE) {
+    const m = text.match(re);
+    if (m) return text.slice(Math.max(0, m.index - 80), m.index + 120).replace(/\s+/g, ' ').trim();
+  }
+  return null;
+}
+
 /**
  * Step 1: applicability gate. Order: addressee line, then entity type in the title,
  * then the Applicability paragraph. Returns { multiplier, source, evidence }.
@@ -259,14 +282,18 @@ export function applicability(item) {
     const m = classifyScope(para);
     if (m !== null) return { multiplier: m, source: 'applicability_para', evidence: para.slice(0, 200) };
   }
+  // Last: the text itself puts duties on every regulated entity ("REs shall …", "the RE shall …").
+  // Only reached when the addressee, the title and the Applicability paragraph name no one.
+  const duty = obligationOnAllREs(item.bodyText || '');
+  if (duty) return { multiplier: 1.0, source: 'body_duty', evidence: duty };
   return { multiplier: 0.1, source: 'default', evidence: null };
 }
 
 // Step 2: topic weights. Matched on the title first; body only if the title gives nothing.
 export const TOPICS = [
-  ['digital_lending', 60, /Digital Lending|Lending Service Provider|\bLSP\b|\bDLA\b|Key Fact Statement|Default Loss Guarantee|\bFLDG\b/i],
+  ['digital_lending', 60, /Digital Lending|Lending Service Provider|\bLSP\b|\bDLA\b|Key Facts? Statement|Default Loss Guarantee|\bFLDG\b/i],
   ['collections_recovery', 60, /Recovery Agent|recovery of (loans|dues)|Outsourcing of (Financial Services|recovery)/i],
-  ['fair_practices', 55, /Fair Practices|Responsible Business Conduct|Penal Charges|Grievance|Ombudsman|Interest Rate Reset/i],
+  ['fair_practices', 55, /Fair Practices|Fair Lending|Responsible Business Conduct|Penal Charges|Grievance|Ombudsman|Interest Rate Reset|Reset of Floating|Pre-?payment Charges|Foreclosure Charges/i],
   ['kyc_aml', 50, /Know Your Customer|\bKYC\b|V-CIP|CKYC|UAPA|Sanctions List|Anti-Money Laundering/i],
   ['co_lending', 50, /Co-Lending/i],
   ['payments_mandates', 45, /\bNACH\b|e-mandate|UPI AutoPay|Recurring (Payment|Transaction)/i],
@@ -277,11 +304,14 @@ export const TOPICS = [
 ];
 
 export function topic(item) {
-  for (const src of [item.title, (item.bodyText || '').slice(0, 2000)]) {
-    for (const [tag, weight, re] of TOPICS) if (re.test(src)) return { tag, weight };
+  for (const [from, src] of [['title', item.title], ['body', (item.bodyText || '').slice(0, 2000)]]) {
+    for (const [tag, weight, re] of TOPICS) if (re.test(src)) return { tag, weight, from };
   }
-  return { tag: 'other', weight: 10 };
+  return { tag: 'other', weight: 10, from: null };
 }
+
+/** The profile's highest and high topics (config/profile.md): binding NBFCs on one of these is Action. */
+export const CORE_TOPICS = ['digital_lending', 'collections_recovery', 'fair_practices', 'co_lending'];
 
 // Step 3: change severity, from the title.
 export function severity(item) {
@@ -301,7 +331,9 @@ export function scoreItem(item) {
   const top = topic(item);
   const sev = severity(item);
   const score = Math.min(100, Math.round(gate.multiplier * top.weight * sev));
-  const hardRule = HARD_RULE_RE.test(item.title) && gate.multiplier === 1.0;
+  // A circular that binds NBFCs on a highest or high topic named in its title is Action (rubric: 60–89).
+  const coreTitle = top.from === 'title' && CORE_TOPICS.includes(top.tag);
+  const hardRule = (HARD_RULE_RE.test(item.title) || coreTitle) && gate.multiplier === 1.0;
   return { score, gate, topic: top, severity: sev, hardRule, alert: hardRule || score >= THRESHOLD };
 }
 

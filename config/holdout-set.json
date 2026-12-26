@@ -1,0 +1,408 @@
+{
+ "about": "Holdout set: circulars kept out of config/backtest-set.json, used only to test rule changes made after looking at that set, so a fix isn't tuned to its own test. 'expect' starts empty and is filled with a title phrase once the circular has been read.",
+ "labelledBy": "Proposed by Claude on 26 Dec 2026 from each circular's text, before scoring it. Lakhshya to confirm.",
+ "items": [
+  {
+   "id": 13807,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13804,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13803,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13770,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13760,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13741,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 12585,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 12943,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13236,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 12965,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13294,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13290,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13255,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13293,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13297,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13527,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13672,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13671,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13673,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13665,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 12865,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 12893,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13233,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13242,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 12902,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 12957,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 12968,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 11920,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 9823,
+   "label": "?",
+   "expect": "",
+   "why": "to label after reading"
+  },
+  {
+   "id": 13801,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13800,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13799,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13798,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13797,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13796,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13793,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13792,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13791,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13790,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13789,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13788,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13785,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13784,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13783,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13779,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13778,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13776,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13773,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13772,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13771,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13768,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13767,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13766,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13765,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13764,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13759,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13752,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13751,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13750,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13749,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13747,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13746,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13745,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13744,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13743,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13742,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13740,
+   "label": "not",
+   "expect": "",
+   "why": "bank, payment operator, FEMA or sanctions-list item"
+  }
+ ]
+}
