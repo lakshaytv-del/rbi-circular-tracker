@@ -1,0 +1,37 @@
+{
+  "about": "Answer key for the backtest: 10 past circulars that must reach Action for the profile in config/profile.md, and 20 that must not. 'expect' is a phrase the circular's RBI title must contain, so a wrong Id is caught when the page is fetched.",
+  "labelledBy": "Proposed by Claude on 26 Dec 2026 from the profile and rubric. Lakhshya to confirm or change each label.",
+  "items": [
+    { "id": 12848, "label": "act", "expect": "Digital Lending", "why": "Digital Lending Directions 2025: the core rulebook for app-based lending by NBFCs" },
+    { "id": 12514, "label": "act", "expect": "Default Loss Guarantee", "why": "Default loss guarantee (FLDG) rules for digital lending partnerships" },
+    { "id": 12378, "label": "act", "expect": "Recovery Agents", "why": "Duties of NBFCs that use recovery agents: calling hours, conduct" },
+    { "id": 12527, "label": "act", "expect": "Penal Charges", "why": "Penal charges replace penal interest on loan accounts" },
+    { "id": 12529, "label": "act", "expect": "Floating Interest Rate", "why": "Fair practices on resetting floating-rate EMI personal loans" },
+    { "id": 12663, "label": "act", "expect": "Key Facts Statement", "why": "Key Facts Statement for all retail and MSME loans" },
+    { "id": 12888, "label": "act", "expect": "Co-Lending", "why": "Co-lending Directions 2025 for banks and NBFCs" },
+    { "id": 12878, "label": "act", "expect": "Pre-payment Charges", "why": "Limits on foreclosure and pre-payment charges on loans" },
+    { "id": 12942, "label": "act", "expect": "Responsible Business Conduct", "why": "NBFC conduct rules: fair practices, recovery, grievance handling" },
+    { "id": 12866, "label": "act", "expect": "Know Your Customer", "why": "KYC amendment that binds NBFCs and changes onboarding steps" },
+
+    { "id": 13808, "label": "not", "expect": "Payment Systems", "why": "Binds payment system operators, not lenders" },
+    { "id": 13806, "label": "not", "expect": "Operational Governance", "why": "Payment system operators' governance" },
+    { "id": 13805, "label": "not", "expect": "Asset Reconstruction", "why": "Binds asset reconstruction companies only" },
+    { "id": 13802, "label": "not", "expect": "Rural Co-operative Banks", "why": "Co-operative bank governance" },
+    { "id": 13795, "label": "not", "expect": "Commercial Banks", "why": "Bank governance" },
+    { "id": 13794, "label": "not", "expect": "Government Securities", "why": "Government securities market" },
+    { "id": 13787, "label": "not", "expect": "Branch Authorisation", "why": "Bank branch licensing" },
+    { "id": 13786, "label": "not", "expect": "FCNR", "why": "Foreign currency deposits at banks" },
+    { "id": 13782, "label": "not", "expect": "Artificial Intelligence", "why": "AI guidance for all regulated entities: binds NBFCs, but on a low-priority topic, so attention rather than action" },
+    { "id": 13781, "label": "not", "expect": "Lead Bank", "why": "Lead bank district change" },
+    { "id": 13780, "label": "not", "expect": "Foreign Exchange Management", "why": "FEMA regulation" },
+    { "id": 13777, "label": "not", "expect": "CRR", "why": "Bank reserve requirements" },
+    { "id": 13775, "label": "not", "expect": "Liquidity Adjustment Facility", "why": "Policy rate change for banks" },
+    { "id": 13774, "label": "not", "expect": "Universal Banks", "why": "Bank licensing" },
+    { "id": 13769, "label": "not", "expect": "Money Markets", "why": "Call and term money markets" },
+    { "id": 13763, "label": "not", "expect": "Know Your Customer", "why": "KYC amendment for commercial banks only, not NBFCs" },
+    { "id": 13762, "label": "not", "expect": "White Label ATM", "why": "ATM operators" },
+    { "id": 13761, "label": "not", "expect": "Automated Teller Machines", "why": "Bank ATM withdrawals" },
+    { "id": 13758, "label": "not", "expect": "UAPA", "why": "Sanctions-list refresh: addressed to NBFCs too, but the profile puts list updates out of scope" },
+    { "id": 13757, "label": "not", "expect": "UAPA", "why": "Sanctions-list refresh, as above" }
+  ]
+}
