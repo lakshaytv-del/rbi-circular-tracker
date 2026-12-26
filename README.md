@@ -37,13 +37,13 @@ A quiet month shows no Action items, so the proof is a backtest on 30 past circu
 
 Targets from the build spec: **recall 100%** (every must-act circular reaches Action) and **precision 80% or more** (Action items that are right).
 
-**Results, fixed rules only** (no AI key was set, so the model was not run). The first run, on 26 Dec 2026, showed the rules missing 7 of the 10. The rules were then fixed (below), and because that fix was made after looking at the 30, it was also tested on a **holdout set** of 67 other circulars (11 must act, 56 must not, `config/holdout-set.json`) that played no part in the fix:
+**Results.** The first run, on 26 Dec 2026, used the fixed rules only and showed them missing 7 of the 10. The rules were then fixed (below), and because that fix was made after looking at the 30, it was also tested on a **holdout set** of 67 other circulars (11 must act, 56 must not, `config/holdout-set.json`) that played no part in the fix:
 
 | Rules | The 30 (used to find the fix) | Holdout, 67 circulars never used for the fix |
 | --- | --- | --- |
 | Before the fix | Recall 30% (3 of 10), precision 100% | Recall 55% (6 of 11), precision 100% |
 | After the fix | Recall 100% (10 of 10), precision 100% | Recall 73% (8 of 11), precision 100% |
-| Gemini 3.5 Flash-Lite with the rules as floor | not run yet | not run yet |
+| Gemini 3.5 Flash-Lite with the rules as floor | Recall 100% (10 of 10), precision 83% (2 false alarms); the same band in all 3 runs for all 30 | Recall 73% (8 of 11), precision 73% (3 false alarms) |
 
 The holdout is the honest number: the fixed rules catch about three in four must-act circulars and raise no false alarms in the 76 must-not ones across both sets, but still miss some.
 
@@ -53,7 +53,9 @@ What the first run showed, and what changed in `radar.mjs`:
 - **Topic weight.** Penal charges and floating-rate resets bound NBFCs but scored 55, just under Action. Now a circular that binds NBFCs on one of the profile's highest or high topics (digital lending, collections and recovery, fair practices, co-lending), named in its title, is Action, as the rubric says (60–89). Two topic phrases were added: "Key Facts Statement" and pre-payment, foreclosure and floating-rate reset charges.
 - **No false alarms**, before or after. The sanctions-list refreshes and the AI guidance land in "for teams' attention".
 
-Still missed on the holdout: two KYC instructions for all regulated entities whose title says "KYC" rather than "Know Your Customer" or that never say whom they bind (the scope sits in the parent Master Direction), and a change to how NBFCs treat default loss guarantees that sits under a prudential title. Fixing those by tuning on the holdout would spoil it as a test, so they are left for the model, or for a new holdout.
+**Gemini, 26 Dec 2026** (gemini-3.5-flash-lite on the free tier, combined with the rules as the daily job does it; 30 circulars scored 3 times and the holdout once, 157 calls). Gemini caught nothing the fixed rules missed: on the holdout it scored the same three circulars 45, "for teams' attention". It also raised five false alarms the rules didn't, all on circulars that bind NBFCs only at the edge of the profile: two payment directions that bind card and payment participants (NBFCs among them), the sector-wide AI guidance, the payment systems miscellaneous directions and an NBFC credit risk management amendment. Some of those labels are arguable. By the spec's rule (any must-act circular missed means a larger model), Flash-Lite falls short on the holdout; a larger model is a config change (`RADAR_MODEL`).
+
+Still missed on the holdout: two KYC instructions for all regulated entities whose title says "KYC" rather than "Know Your Customer" or that never say whom they bind (the scope sits in the parent Master Direction), and a change to how NBFCs treat default loss guarantees that sits under a prudential title. Fixing those by tuning on the holdout would spoil it as a test, so they are left for a larger model, or for a new holdout.
 
 This is why the model is the primary scorer and the rules are only a floor: the rules are precise but miss circulars that state their scope in unusual ways. The backtest is the gate for the model too: if it misses any must-act circular, scoring moves to a larger model (a config change, `RADAR_MODEL`).
 
