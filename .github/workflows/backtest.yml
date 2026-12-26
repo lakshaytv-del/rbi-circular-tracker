@@ -19,6 +19,9 @@ on:
       runs:
         description: 'Times to score each circular with the AI model (checks it gives the same band)'
         default: '3'
+      model:
+        description: 'Model to score with, e.g. gemini-3.5-flash (empty: the one in config/radar.json)'
+        default: ''
       refresh:
         description: 'Fetch every circular from RBI again'
         type: boolean
@@ -49,12 +52,18 @@ jobs:
         run: |
           node backtest-fetch.mjs ${{ inputs.refresh && '--refresh' || '' }}
           node backtest-fetch.mjs --set holdout ${{ inputs.refresh && '--refresh' || '' }}
+      - name: Check the model
+        if: inputs.model != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API_RBI }}
+          WANTED: ${{ inputs.model }}
+        run: node gemini-models.mjs "$WANTED"
       - name: Score and measure
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API_RBI }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           RADAR_PROVIDER: ${{ vars.RADAR_PROVIDER }}
-          RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+          RADAR_MODEL: ${{ inputs.model || vars.RADAR_MODEL }}
         # Pull requests check the rules only, to save the free daily model quota for hand runs.
         # A hand run scores the 30 with the model "runs" times and the holdout once.
         run: |
