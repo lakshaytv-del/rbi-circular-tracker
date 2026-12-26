@@ -1,0 +1,736 @@
+{
+ "generatedAt": "2026-12-26T08:49:46.878Z",
+ "labelledBy": "Proposed by Claude on 26 Dec 2026 from the profile and rubric. Lakhshya to confirm or change each label.",
+ "threshold": 60,
+ "scorer": {
+  "provider": "gemini",
+  "label": "Gemini",
+  "model": "gemini-3.5-flash"
+ },
+ "rules": {
+  "tp": 10,
+  "fn": 0,
+  "fp": 0,
+  "tn": 20,
+  "total": 30,
+  "recall": 100,
+  "precision": 100,
+  "accuracy": 100,
+  "missed": [],
+  "falseAlarms": []
+ },
+ "ai": {
+  "tp": 10,
+  "fn": 0,
+  "fp": 0,
+  "tn": 3,
+  "total": 13,
+  "recall": 100,
+  "precision": 100,
+  "accuracy": 100,
+  "missed": [],
+  "falseAlarms": [],
+  "runs": 3,
+  "complete": false,
+  "consistency": {
+   "sameBand": 13,
+   "of": 13,
+   "differs": []
+  }
+ },
+ "quotaHit": true,
+ "missing": [],
+ "items": [
+  {
+   "id": 12848,
+   "title": "Reserve Bank of India (Digital Lending) Directions, 2025",
+   "label": "act",
+   "why": "Digital Lending Directions 2025: the core rulebook for app-based lending by NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 96,
+    "final": 96,
+    "band": "act",
+    "hardRule": true,
+    "topic": "digital_lending",
+    "gate": 1,
+    "gateSource": "applicability_para"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 0.98,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI issued Digital Lending Directions 2025 mandating rules for NBFCs on LSP due diligence, default loss guarantees, credit reporting, and DLA reporting."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12514,
+   "title": "Guidelines on Default Loss Guarantee (DLG) in Digital Lending",
+   "label": "act",
+   "why": "Default loss guarantee (FLDG) rules for digital lending partnerships",
+   "textFrom": "page",
+   "rules": {
+    "score": 60,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "digital_lending",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 1,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI permits Default Loss Guarantee up to 5% for digital lending operations by NBFCs subject to explicit contractual and due diligence conditions."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12378,
+   "title": "Outsourcing of Financial Services - Responsibilities of regulated entities employing Recovery Agents",
+   "label": "act",
+   "why": "Duties of NBFCs that use recovery agents: calling hours, conduct",
+   "textFrom": "page",
+   "rules": {
+    "score": 60,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "collections_recovery",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 0.98,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI strictly prohibits REs and their recovery agents from harassing debtors, contacting referees, or calling before 8:00 a.m. and after 7:00 p.m."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12527,
+   "title": "Fair Lending Practice - Penal Charges in Loan Accounts",
+   "label": "act",
+   "why": "Penal charges replace penal interest on loan accounts",
+   "textFrom": "page",
+   "rules": {
+    "score": 55,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 0.98,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI mandates NBFCs to levy default penalties only as non-capitalised penal charges instead of penal interest, effective January 1, 2024."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12529,
+   "title": "Reset of Floating Interest Rate on Equated Monthly Instalments (EMI) based Personal Loans (",
+   "label": "act",
+   "why": "Fair practices on resetting floating-rate EMI personal loans",
+   "textFrom": "page",
+   "rules": {
+    "score": 55,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 1,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI mandates NBFCs to establish a framework for resetting floating interest rates on personal loans, including borrower communication and switch options."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12663,
+   "title": "Key Facts Statement (KFS) for Loans & Advances",
+   "label": "act",
+   "why": "Key Facts Statement for all retail and MSME loans",
+   "textFrom": "page",
+   "rules": {
+    "score": 60,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "digital_lending",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 1,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI mandates a standardized Key Facts Statement and APR disclosures for all retail and MSME term loans issued by NBFCs from October 1, 2024."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12888,
+   "title": "Reserve Bank of India (Co-Lending Arrangements) Directions, 2025",
+   "label": "act",
+   "why": "Co-lending Directions 2025 for banks and NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 80,
+    "final": 80,
+    "band": "act",
+    "hardRule": true,
+    "topic": "co_lending",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 0.98,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI issued comprehensive directions for co-lending arrangements binding NBFCs, setting rules on minimum retention, blended interest rates, DLG, and disclosures."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12878,
+   "title": "Reserve Bank of India (Pre-payment Charges on Loans) Directions, 2025",
+   "label": "act",
+   "why": "Limits on foreclosure and pre-payment charges on loans",
+   "textFrom": "page",
+   "rules": {
+    "score": 88,
+    "final": 88,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 0.98,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI bars NBFCs from levying pre-payment charges on floating-rate individual non-business loans and sets rules for MSE loans effective January 1, 2026."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12942,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Responsible Business Conduct) Directions, 2025 (Updated as on July 1, 2026)",
+   "label": "act",
+   "why": "NBFC conduct rules: fair practices, recovery, grievance handling",
+   "textFrom": "page",
+   "rules": {
+    "score": 88,
+    "final": 88,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 0.95,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI issued comprehensive directions for NBFCs governing responsible lending conduct, Key Facts Statement, penal charges, and recovery agent oversight."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12866,
+   "title": "Reserve Bank of India (Know Your Customer (KYC)) (Amendment) Directions, 2025",
+   "label": "act",
+   "why": "KYC amendment that binds NBFCs and changes onboarding steps",
+   "textFrom": "page",
+   "rules": {
+    "score": 65,
+    "final": 65,
+    "band": "act",
+    "hardRule": true,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 50,
+      "confidence": 0.95,
+      "final": 60,
+      "band": "act",
+      "adjust": [
+       "hard_rule_floor"
+      ],
+      "why": "The circular amends KYC rules for regulated entities by extending low-risk periodic updation deadlines and mandating specific customer intimations."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13808,
+   "title": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026",
+   "label": "not",
+   "why": "Binds payment system operators, not lenders",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 45,
+      "confidence": 0.9,
+      "final": 45,
+      "band": "look",
+      "adjust": [],
+      "why": "RBI consolidates payment system directions covering QR codes, offline payments, accessibility, and fraud reporting for payment system providers and participants."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13806,
+   "title": "Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026",
+   "label": "not",
+   "why": "Payment system operators' governance",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 35,
+      "confidence": 0.85,
+      "final": 35,
+      "band": "look",
+      "adjust": [],
+      "why": "This circular sets operational governance rules for payment system operators, indirectly impacting retail NBFCs that rely on payment partners."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13805,
+   "title": "Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "Binds asset reconstruction companies only",
+   "textFrom": "page",
+   "rules": {
+    "score": 4,
+    "final": 4,
+    "band": "none",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 5,
+      "confidence": 0.98,
+      "final": 5,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular applies exclusively to Asset Reconstruction Companies regarding compliance and internal audit functions and does not bind retail lending NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13802,
+   "title": "Reserve Bank of India (Rural Co-operative Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "Co-operative bank governance",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     null
+    ]
+   }
+  },
+  {
+   "id": 13795,
+   "title": "Reserve Bank of India (Commercial Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "Bank governance",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13794,
+   "title": "Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
+   "label": "not",
+   "why": "Government securities market",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13787,
+   "title": "Reserve Bank of India (Commercial Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "Bank branch licensing",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13786,
+   "title": "Swap Facility for FCNR (B) Deposits",
+   "label": "not",
+   "why": "Foreign currency deposits at banks",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13782,
+   "title": "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
+   "label": "not",
+   "why": "AI guidance for all regulated entities: binds NBFCs, but on a low-priority topic, so attention rather than action",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "ai_governance",
+    "gate": 1,
+    "gateSource": "sector_title"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13781,
+   "title": "Re-organisation of districts in the NCT of Delhi - Lead Bank responsibility - North East district",
+   "label": "not",
+   "why": "Lead bank district change",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13780,
+   "title": "Foreign Exchange Management (Debt Instruments) (Fifth Amendment) Regulations, 2026",
+   "label": "not",
+   "why": "FEMA regulation",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13777,
+   "title": "Penal Interest on shortfall in CRR and SLR requirements - Change in Bank Rate",
+   "label": "not",
+   "why": "Bank reserve requirements",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13775,
+   "title": "Liquidity Adjustment Facility- Change in rates",
+   "label": "not",
+   "why": "Policy rate change for banks",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13774,
+   "title": "Reserve Bank of India (Universal Banks – Licensing) Amendment Guidelines, 2026",
+   "label": "not",
+   "why": "Bank licensing",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13769,
+   "title": "Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026",
+   "label": "not",
+   "why": "Call and term money markets",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "applicability_para"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13763,
+   "title": "Reserve Bank of India (Commercial Banks - Know Your Customer) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "KYC amendment for commercial banks only, not NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13762,
+   "title": "Reserve Bank of India (White Label ATM Operators) Directions, 2026",
+   "label": "not",
+   "why": "ATM operators",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13761,
+   "title": "Reserve Bank of India (Cash Withdrawal Transactions through Automated Teller Machines and Point of Sale Terminals) Directions, 2026",
+   "label": "not",
+   "why": "Bank ATM withdrawals",
+   "textFrom": "page",
+   "rules": {
+    "score": 12,
+    "final": 12,
+    "band": "low",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 0.3,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13758,
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 01 Entry",
+   "label": "not",
+   "why": "Sanctions-list refresh: addressed to NBFCs too, but the profile puts list updates out of scope",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": []
+   }
+  },
+  {
+   "id": 13757,
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 81 entries",
+   "label": "not",
+   "why": "Sanctions-list refresh, as above",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": []
+   }
+  }
+ ]
+}
