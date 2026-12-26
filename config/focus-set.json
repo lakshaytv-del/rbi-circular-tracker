@@ -1,0 +1,102 @@
+{
+ "about": "The 16 circulars that decide whether a larger model is worth it: the 11 must-act circulars of the holdout (three of which the rules and Flash-Lite miss) and the 5 that Flash-Lite flagged by mistake on 26 Dec. Labels are copied from config/backtest-set.json and config/holdout-set.json.",
+ "labelledBy": "Copied from the backtest and holdout answer keys (proposed by Claude on 26 Dec 2026). Lakhshya to confirm.",
+ "items": [
+  {
+   "id": 13672,
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "NBFC rules on recovery agents and recovery conduct"
+  },
+  {
+   "id": 13294,
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "Changes how NBFCs treat default loss guarantee in digital lending"
+  },
+  {
+   "id": 13236,
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "KYC amendment for NBFCs"
+  },
+  {
+   "id": 12957,
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "NBFC credit rules, with a chapter on digital lending"
+  },
+  {
+   "id": 12943,
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "KYC Directions for NBFCs"
+  },
+  {
+   "id": 12902,
+   "label": "act",
+   "expect": "Interest Rate on Advances",
+   "why": "Floating-rate reset and interest rules, for banks and NBFCs"
+  },
+  {
+   "id": 12893,
+   "label": "act",
+   "expect": "Know Your Customer (KYC)",
+   "why": "KYC amendment for all regulated entities, NBFCs included"
+  },
+  {
+   "id": 12865,
+   "label": "act",
+   "expect": "Updation/ Periodic Updation of KYC",
+   "why": "KYC updation duties for all regulated entities"
+  },
+  {
+   "id": 12585,
+   "label": "act",
+   "expect": "Fair Lending Practice",
+   "why": "New deadline for penal charges rules on NBFCs"
+  },
+  {
+   "id": 11920,
+   "label": "act",
+   "expect": "Loans Sourced by Banks and NBFCs over Di",
+   "why": "Fair practices for loans sourced over digital lending platforms (since repealed)"
+  },
+  {
+   "id": 9823,
+   "label": "act",
+   "expect": "Master Circular",
+   "why": "Fair Practices Code for NBFCs"
+  },
+  {
+   "id": 13808,
+   "label": "not",
+   "expect": "Payment Systems",
+   "why": "Binds payment system operators, not lenders"
+  },
+  {
+   "id": 13782,
+   "label": "not",
+   "expect": "Artificial Intelligence",
+   "why": "AI guidance for all regulated entities: binds NBFCs, but on a low-priority topic, so attention rather than action"
+  },
+  {
+   "id": 13807,
+   "label": "not",
+   "expect": "Digital Payments",
+   "why": "Binds payment system providers and participants, not lenders as lenders"
+  },
+  {
+   "id": 13760,
+   "label": "not",
+   "expect": "Digital Payments",
+   "why": "Card payment rules for payment system participants"
+  },
+  {
+   "id": 13255,
+   "label": "not",
+   "expect": "Non-Banking Financial Companies",
+   "why": "NBFC credit risk management: prudential, low priority"
+  }
+ ]
+}

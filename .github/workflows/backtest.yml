@@ -9,6 +9,7 @@ on:
     paths:
       - 'config/backtest-set.json'
       - 'config/holdout-set.json'
+      - 'config/focus-set.json'
       - 'radar.mjs'
       - 'score-llm.mjs'
       - 'backtest.mjs'
@@ -21,6 +22,9 @@ on:
         default: '3'
       model:
         description: 'Model to score with, e.g. gemini-3.5-flash (empty: the one in config/radar.json)'
+        default: ''
+      set:
+        description: 'Run one answer key only, e.g. focus (empty: the 30 and the holdout)'
         default: ''
       refresh:
         description: 'Fetch every circular from RBI again'
@@ -49,9 +53,12 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - name: Save the labelled circulars' text
+        env:
+          ONLY: ${{ inputs.set }}
         run: |
-          node backtest-fetch.mjs ${{ inputs.refresh && '--refresh' || '' }}
-          node backtest-fetch.mjs --set holdout ${{ inputs.refresh && '--refresh' || '' }}
+          for SET in ${ONLY:-backtest holdout}; do
+            node backtest-fetch.mjs --set "$SET" ${{ inputs.refresh && '--refresh' || '' }}
+          done
       - name: Check the model
         if: inputs.model != ''
         env:
@@ -64,22 +71,28 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           RADAR_PROVIDER: ${{ vars.RADAR_PROVIDER }}
           RADAR_MODEL: ${{ inputs.model || vars.RADAR_MODEL }}
+          ONLY: ${{ inputs.set }}
         # Pull requests check the rules only, to save the free daily model quota for hand runs.
-        # A hand run scores the 30 with the model "runs" times and the holdout once.
+        # A hand run scores the 30 with the model "runs" times and the holdout once, or one set if "set" is given.
         run: |
           MODEL=${{ github.event_name == 'pull_request' && '--rules-only' || '' }}
-          node backtest.mjs $MODEL --runs ${{ inputs.runs || '1' }} | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "Holdout set:" | tee -a "$GITHUB_STEP_SUMMARY"
-          node backtest.mjs --set holdout $MODEL --runs 1 | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -n "$ONLY" ]; then
+            echo "Set: $ONLY" | tee -a "$GITHUB_STEP_SUMMARY"
+            node backtest.mjs --set "$ONLY" $MODEL --runs ${{ inputs.runs || '1' }} | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            node backtest.mjs $MODEL --runs ${{ inputs.runs || '1' }} | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "Holdout set:" | tee -a "$GITHUB_STEP_SUMMARY"
+            node backtest.mjs --set holdout $MODEL --runs 1 | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # A pull request run scores with the rules only, so it keeps the saved texts but not its
           # results, which would replace the last model run's results and page.
-          git add data/backtest-circulars.json data/holdout-circulars.json
+          git add data/*-circulars.json
           if [ "${{ github.event_name }}" != "pull_request" ]; then
-            git add data/backtest-results.json data/holdout-results.json site/backtest.html
+            git add data/*-results.json site/backtest.html
           fi
           git diff --cached --quiet && exit 0
           git commit -m "Backtest results $(TZ=Asia/Kolkata date +%F) [skip ci]"
