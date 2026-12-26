@@ -1,1 +1,954 @@
-{}
+{
+ "13759": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular modifies the daily minimum cash reserve requirement specifically for scheduled banks, not NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "e3ca7bc9833d698c",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13760": {
+  "llm": {
+   "score": 60,
+   "tags": [
+    "digital_lending",
+    "fair_practices",
+    "payments_mandates"
+   ],
+   "applies_to_nbfc": "yes",
+   "why": "This master direction consolidates existing card payment, tokenisation, and security rules that apply to NBFCs issuing or accepting cards.",
+   "confidence": 0.95
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "de1121e48b952522",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z",
+  "explainer": null,
+  "explain_model": "gemini-3.5-flash-lite",
+  "explain_prompt_version": "explain-v1",
+  "explained_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13761": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "payments_mandates",
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular consolidates directions on ATM and PoS cash withdrawals for banks and payment system providers, not applying to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "4112c11fc1042b4b",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13762": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "payments_mandates"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies only to White Label ATM Operators and specific banks for ATM operations, not retail lending NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "7484c942f3c3af54",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13763": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "kyc_aml"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular specifically amends the KYC directions for commercial banks regarding money mule accounts and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "44afeb4b6c43dcf5",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13764": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "kyc_aml"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends KYC and fraud risk management directions specifically for small finance banks, so it does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "c63fe4b1bcadc7ed",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13765": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "kyc_aml"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends KYC and fraud risk management directions specifically for Local Area Banks, not NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "6cd9caf697e9be30",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13766": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "kyc_aml"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies specifically to Regional Rural Banks and does not bind NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "3a9351a4086f5f49",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13767": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "kyc_aml"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends KYC and account freezing directions specifically for urban co-operative banks, so it does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "2be300451e845d9e",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13768": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "kyc_aml"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends KYC and account monitoring directions specifically for payment banks, not NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "72ec50fd32d0a161",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13769": {
+  "llm": {
+   "score": 35,
+   "tags": [
+    "nbfc_prudential"
+   ],
+   "applies_to_nbfc": "yes",
+   "why": "The circular sets prudential borrowing limits for NBFCs in the term money market.",
+   "confidence": 0.95
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "be4100cc8d1e317f",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13770": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This FEMA circular is addressed exclusively to Authorised Persons for money-changing activities and does not apply to retail NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "be4e1e8f29d9d586",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13771": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular repeals and replaces licensing guidelines specifically for urban co-operative banks and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "21422acdba110d9f",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13772": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular establishes licensing and regulatory guidelines exclusively for urban co-operative banks and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "bba5426d86cd4dff",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13773": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to Authorised Dealers regarding foreign exchange risk reserves and does not bind NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "8696b03d29aa021c",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13774": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular details licensing and transition guidelines for Small Finance Banks becoming universal banks, which does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "272bdfabe1310091",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13775": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular changes the repo rate for LAF participants and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "7363937aad721c42",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13776": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular details the standing liquidity facility and repo rate changes for primary dealers, which is not relevant to NBFC retail lending.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "2cb0aaa8fa083ea9",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13777": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to banks regarding CRR and SLR shortfall penalties and does not affect NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "834c068b0f763a19",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13778": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular relates to foreign exchange management and non-resident investments in debt instruments, which is not relevant for retail NBFC lending.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "e3887caa8f1919e0",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13779": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular details directions on non-resident investment in debt instruments under FEMA, which does not apply to NBFC retail lending operations.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "9950cf4ffa28d1c9",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13780": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This regulation concerns foreign exchange and debt instruments for non-residents and does not apply to retail NBFC operations.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "b628509101ccc662",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13781": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular assigns lead bank responsibilities for a specific district in Delhi and is only applicable to scheduled commercial banks.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "f2321178df2e209d",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13782": {
+  "llm": {
+   "score": 30,
+   "tags": [
+    "ai_governance"
+   ],
+   "applies_to_nbfc": "yes",
+   "why": "This RBI guidance sets non-prescriptive principles for responsible AI adoption across the financial sector, indirectly touching NBFC governance.",
+   "confidence": 0.95
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "6ec6703bfb3bcb61",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13783": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular sets concentration risk management directions specifically for rural co-operative banks, so it does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "ef65433feaca056b",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13784": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends credit and housing loan directions specifically for rural co-operative banks and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "c8799c44f3ebd8e7",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13785": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular repeals and replaces concentration risk management directions specifically for rural co-operative banks, making it entirely irrelevant to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "0ce1c374d7f225a8",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13786": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies only to Authorised Dealer Category-I banks regarding FCNR(B) deposit swaps and is not relevant to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "cc59a552bf8fed85",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13787": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to commercial banks regarding branch authorization and banking outlets, and does not bind NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "beecc665d045aca8",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13788": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular specifically amends branch authorisation and business correspondent directions for small finance banks, so it does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "ce2de61999d65690",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13789": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular specifically amends branch authorisation and business correspondent guidelines for payments banks and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "7c4b3536cc4eb364",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13790": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "collections_recovery",
+    "it_outsourcing_data"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to Local Area Banks and does not bind NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "eea274db5d110082",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13791": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "collections_recovery",
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to Regional Rural Banks regarding branch authorization and business correspondent models, and does not bind NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "d6aa368ddda0514f",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13792": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular specifically amends branch authorisation and business correspondent guidelines for urban co-operative banks, not NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "138bc36d168edc07",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13793": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to Rural Co-operative Banks regarding branch authorisation and business correspondents, thus holding no relevance for NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "83538ba97257f975",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13794": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular sets directions for secondary market transactions in government securities for banks and eligible market participants, excluding NBFC retail operations.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "f8be60ec10f6fa72",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13795": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends governance and control functions specifically for commercial banks and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "567f36e0dd26ecad",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13796": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends governance and control functions specifically for Small Finance Banks, not NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "d3e32330136388da",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13797": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to payments banks regarding their governance framework and control functions, not NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "a2abd83a43caf5ad",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13798": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to Local Area Banks and contains no binding obligations for retail NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "992b4aced928f551",
+  "text_source": "page",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13799": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to Regional Rural Banks and does not bind NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "7c6cc503536c2647",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13800": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "nbfc_prudential",
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to All India Financial Institutions (AIFIs) and does not bind NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "b46d2b8bc1795d91",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13801": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends governance and control functions specifically for Urban Co-operative Banks and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "708cc638cebc2972",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13802": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to rural co-operative banks and contains no governance or compliance obligations for NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "d28f80a474c12764",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13803": {
+  "llm": {
+   "score": 45,
+   "tags": [
+    "nbfc_prudential"
+   ],
+   "applies_to_nbfc": "yes",
+   "why": "This circular amends governance and control function norms for NBFCs, falling under medium priority prudential and internal control requirements.",
+   "confidence": 0.95
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "ac0bf31dc468585f",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13804": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends directions exclusively for Credit Information Companies (CICs) and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "4d214634b1c162b0",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13805": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to Asset Reconstruction Companies (ARCs), not retail NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "4e993828189194e8",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13806": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular establishes operational governance directions for payment system operators and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "8a5c2bcd6120f1b5",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13807": {
+  "llm": {
+   "score": 65,
+   "tags": [
+    "digital_lending",
+    "payments_mandates"
+   ],
+   "applies_to_nbfc": "yes",
+   "why": "Consolidates rules on digital payment turnaround times, customer compensation, and dispute resolution for non-banks.",
+   "confidence": 0.95
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "aacbaaefb8b3ed24",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z",
+  "explainer": null,
+  "explain_model": "gemini-3.5-flash-lite",
+  "explain_prompt_version": "explain-v1",
+  "explained_at": "2026-12-26T08:44:01.200Z"
+ },
+ "13808": {
+  "llm": {
+   "score": 65,
+   "tags": [
+    "digital_lending",
+    "payments_mandates"
+   ],
+   "applies_to_nbfc": "yes",
+   "why": "This master direction consolidates rules on payment systems, offline digital payments, and QR codes affecting NBFC digital lending operations.",
+   "confidence": 0.9
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "score-v1",
+  "text_hash": "5fa77745646a17ff",
+  "text_source": "feed",
+  "scored_at": "2026-12-26T08:44:01.200Z",
+  "explainer": {
+   "id": 13808,
+   "what_changed": "The Reserve Bank of India has consolidated miscellaneous circulars pertaining to payment systems into a single set of master directions, covering QR codes, geo-tagging, offline payments, accessibility for persons with disabilities, fraud reporting, AePS touchpoint due diligence, NETC, UPI credit lines, cross-border payments, and exclusivity arrangements.",
+   "applies_to": "The provisions of these Directions shall be applicable to payment system providers and system participants.",
+   "effective_date": "These Directions shall be called the “Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026” and shall be effective immediately from the date of issuance.",
+   "actions": [
+    {
+     "team": "Compliance",
+     "action": "Ensure no new proprietary QR codes are launched for any payment transaction.",
+     "para": "4.1",
+     "deadline": "not stated"
+    },
+    {
+     "team": "IT",
+     "action": "Capture and maintain geographical coordinates for all payment touch points, maintaining a registry with merchant and payment acceptance infrastructure details.",
+     "para": "5.2",
+     "deadline": "not stated"
+    },
+    {
+     "team": "IT",
+     "action": "Report information on payment touch points to the Reserve Bank through CIMS as per prescribed templates, reporting additional touch points and updates within seven calendar days from operationalisation or modification.",
+     "para": "5.5",
+     "deadline": "not stated"
+    },
+    {
+     "team": "Product",
+     "action": "Comply with requirements for small value digital payments in offline mode if offering such solutions, ensuring proximity mode only, optional AFA, transaction limits of ₹500 per transaction and ₹2,000 total limit (or ₹1,000 and ₹5,000 for UPI Lite), customer consent, and sending transaction alerts.",
+     "para": "6.1",
+     "deadline": "not stated"
+    },
+    {
+     "team": "Product",
+     "action": "Review payment systems and devices in terms of accessibility to Persons with Disabilities and carry out necessary modifications based on Accessibility Standards issued by the Ministry of Finance and Supreme Court Directives.",
+     "para": "7.1",
+     "deadline": "not stated"
+    },
+    {
+     "team": "Compliance",
+     "action": "Report all payment frauds, including attempted incidents irrespective of value, through DAKSH within 7 calendar days from date of reporting by customer or date of detection.",
+     "para": "8.2",
+     "deadline": "not stated"
+    },
+    {
+     "team": "Credit",
+     "action": "Carry out due diligence of all AePS touchpoint operators before onboarding them, adopt periodic KYC updation, and conduct KYC if an ATO has remained inactive for a continuous period of three months.",
+     "para": "9.1",
+     "deadline": "not stated"
+    },
+    {
+     "team": "IT",
+     "action": "Monitor activities of ATOs through transaction monitoring systems on an ongoing basis, set operational parameters based on risk profile, and put in place adequate system level controls for technological integrations like APIs.",
+     "para": "9.3",
+     "deadline": "not stated"
+    },
+    {
+     "team": "Product",
+     "action": "Permit all authorised payment systems and instruments (non-bank PPIs, cards, and UPI) for linking with FASTags for various types of payments.",
+     "para": "10.1",
+     "deadline": "not stated"
+    },
+    {
+     "team": "Compliance",
+     "action": "Ensure no existing, new, or renewed agreements contain 'exclusivity' clauses restricting agents or sub-agents from entering into agency relationships with other overseas entities operating in-bound cross border money transfer services.",
+     "para": "13.4",
+     "deadline": "not stated"
+    }
+   ],
+   "supersedes": [
+    "DPSS.CO.PD. 591/02.27.001/2010-2011",
+    "DPSS.CO.PD No.1227/02.31.001/2019-20",
+    "DPSS.CO.PD.No.497/02.14.003/2020-21",
+    "CO.DPSS.POLC.No.S1264/02-14-003/2021-2022",
+    "CO.DPSS.OVRST.No.S1738/06-08-018/2021-2022",
+    "CO.DPSS.OVRST.No.S1619/06-08-005/2022-2023",
+    "CO.DPSS.POLC.No.S-567/02-23-001/2023-2024",
+    "CO.DPSS.POLC.No.S-708/02-12-004/2024-25",
+    "CO.DPSS.POLC.No.S339/02-01-001/2025-2026",
+    "CO.DPSS.ID.No.S20/06-08-017/2026-2027"
+   ],
+   "open_questions": [
+    "What is the exact timeline for the commencement of reporting touch point data in CIMS, as it is to be communicated by the Reserve Bank in due course?"
+   ]
+  },
+  "explain_model": "gemini-3.5-flash-lite",
+  "explain_prompt_version": "explain-v1",
+  "explained_at": "2026-12-26T08:44:01.200Z"
+ }
+}
