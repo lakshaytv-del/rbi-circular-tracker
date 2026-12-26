@@ -1,408 +1,408 @@
 {
  "about": "Holdout set: circulars kept out of config/backtest-set.json, used only to test rule changes made after looking at that set, so a fix isn't tuned to its own test. 'expect' starts empty and is filled with a title phrase once the circular has been read.",
- "labelledBy": "Proposed by Claude on 26 Dec 2026 from each circular's text, before scoring it. Lakhshya to confirm.",
+ "labelledBy": "Proposed by Claude on 26 Dec 2026 from each circular's title and text, before scoring it. Lakhshya to confirm.",
  "items": [
   {
-   "id": 13807,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13804,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13803,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13770,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13760,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13741,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 12585,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 12943,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13236,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 12965,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
+   "id": 13672,
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "NBFC rules on recovery agents and recovery conduct"
   },
   {
    "id": 13294,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "Changes how NBFCs treat default loss guarantee in digital lending"
   },
   {
-   "id": 13290,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13255,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13293,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13297,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13527,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13672,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13671,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13673,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13665,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 12865,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 12893,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13233,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 13242,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
-  },
-  {
-   "id": 12902,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
+   "id": 13236,
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "KYC amendment for NBFCs"
   },
   {
    "id": 12957,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "NBFC credit rules, with a chapter on digital lending"
   },
   {
-   "id": 12968,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
+   "id": 12943,
+   "label": "act",
+   "expect": "Non-Banking Financial Companies",
+   "why": "KYC Directions for NBFCs"
+  },
+  {
+   "id": 12902,
+   "label": "act",
+   "expect": "Interest Rate on Advances",
+   "why": "Floating-rate reset and interest rules, for banks and NBFCs"
+  },
+  {
+   "id": 12893,
+   "label": "act",
+   "expect": "Know Your Customer (KYC)",
+   "why": "KYC amendment for all regulated entities, NBFCs included"
+  },
+  {
+   "id": 12865,
+   "label": "act",
+   "expect": "Updation/ Periodic Updation of KYC",
+   "why": "KYC updation duties for all regulated entities"
+  },
+  {
+   "id": 12585,
+   "label": "act",
+   "expect": "Fair Lending Practice",
+   "why": "New deadline for penal charges rules on NBFCs"
   },
   {
    "id": 11920,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
+   "label": "act",
+   "expect": "Loans Sourced by Banks and NBFCs over Di",
+   "why": "Fair practices for loans sourced over digital lending platforms (since repealed)"
   },
   {
    "id": 9823,
-   "label": "?",
-   "expect": "",
-   "why": "to label after reading"
+   "label": "act",
+   "expect": "Master Circular",
+   "why": "Fair Practices Code for NBFCs"
+  },
+  {
+   "id": 13807,
+   "label": "not",
+   "expect": "Digital Payments",
+   "why": "Binds payment system providers and participants, not lenders as lenders"
+  },
+  {
+   "id": 13804,
+   "label": "not",
+   "expect": "Credit Information Companies",
+   "why": "Governance of credit information companies"
+  },
+  {
+   "id": 13803,
+   "label": "not",
+   "expect": "Non-Banking Financial Companies",
+   "why": "NBFC governance (control functions): binds NBFCs on a topic outside the profile"
   },
   {
    "id": 13801,
    "label": "not",
-   "expect": "",
+   "expect": "Urban Co-operative Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13800,
    "label": "not",
-   "expect": "",
+   "expect": "All India Financial Institutions",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13799,
    "label": "not",
-   "expect": "",
+   "expect": "Regional Rural Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13798,
    "label": "not",
-   "expect": "",
+   "expect": "Local Area Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13797,
    "label": "not",
-   "expect": "",
+   "expect": "Payments Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13796,
    "label": "not",
-   "expect": "",
+   "expect": "Small Finance Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13793,
    "label": "not",
-   "expect": "",
+   "expect": "Rural Co-operative Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13792,
    "label": "not",
-   "expect": "",
+   "expect": "Urban Co-operative Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13791,
    "label": "not",
-   "expect": "",
+   "expect": "Regional Rural Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13790,
    "label": "not",
-   "expect": "",
+   "expect": "Local Area Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13789,
    "label": "not",
-   "expect": "",
+   "expect": "Payments Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13788,
    "label": "not",
-   "expect": "",
+   "expect": "Small Finance Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13785,
    "label": "not",
-   "expect": "",
+   "expect": "Rural Co-operative Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13784,
    "label": "not",
-   "expect": "",
+   "expect": "Rural Co-operative Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13783,
    "label": "not",
-   "expect": "",
+   "expect": "Rural Co-operative Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13779,
    "label": "not",
-   "expect": "",
+   "expect": "Non-resident Investment in Debt Instrume",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13778,
    "label": "not",
-   "expect": "",
+   "expect": "Non-resident Investment in Debt Instrume",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13776,
    "label": "not",
-   "expect": "",
+   "expect": "Standing Liquidity Facility for Primary ",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13773,
    "label": "not",
-   "expect": "",
+   "expect": "FERR",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13772,
    "label": "not",
-   "expect": "",
+   "expect": "Urban Co-operative Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13771,
    "label": "not",
-   "expect": "",
+   "expect": "Urban Co-operative Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13770,
+   "label": "not",
+   "expect": "W.P.(C) 289 of 2024",
+   "why": "Addressed to authorised forex dealers"
   },
   {
    "id": 13768,
    "label": "not",
-   "expect": "",
+   "expect": "Payment Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13767,
    "label": "not",
-   "expect": "",
+   "expect": "Urban Co-operative Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13766,
    "label": "not",
-   "expect": "",
+   "expect": "Regional Rural Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13765,
    "label": "not",
-   "expect": "",
+   "expect": "Local Area Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13764,
    "label": "not",
-   "expect": "",
+   "expect": "Small Finance Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13760,
+   "label": "not",
+   "expect": "Digital Payments",
+   "why": "Card payment rules for payment system participants"
   },
   {
    "id": 13759,
    "label": "not",
-   "expect": "",
+   "expect": "1",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13752,
    "label": "not",
-   "expect": "",
+   "expect": "Domestic Money Transfer",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13751,
    "label": "not",
-   "expect": "",
+   "expect": "Master Directions on Cyber Resilience an",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13750,
    "label": "not",
-   "expect": "",
+   "expect": "Export and Import of Goods and Services",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13749,
    "label": "not",
-   "expect": "",
+   "expect": "2011",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13747,
    "label": "not",
-   "expect": "",
+   "expect": "Da'esh",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13746,
    "label": "not",
-   "expect": "",
+   "expect": "Re-organisation of districts in the NCT ",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13745,
    "label": "not",
-   "expect": "",
+   "expect": "Delegation of Compounding of certain Con",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13744,
    "label": "not",
-   "expect": "",
+   "expect": "Commercial Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13743,
    "label": "not",
-   "expect": "",
+   "expect": "Commercial Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
   },
   {
    "id": 13742,
    "label": "not",
-   "expect": "",
+   "expect": "Da'esh",
    "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13741,
+   "label": "not",
+   "expect": "Small Finance Banks",
+   "why": "Small finance banks only"
   },
   {
    "id": 13740,
    "label": "not",
-   "expect": "",
+   "expect": "Commercial Banks",
    "why": "bank, payment operator, FEMA or sanctions-list item"
+  },
+  {
+   "id": 13673,
+   "label": "not",
+   "expect": "Housing Finance Companies",
+   "why": "Housing finance companies only"
+  },
+  {
+   "id": 13671,
+   "label": "not",
+   "expect": "All India Financial Institutions",
+   "why": "All India financial institutions only"
+  },
+  {
+   "id": 13665,
+   "label": "not",
+   "expect": "Commercial Banks",
+   "why": "Commercial banks only"
+  },
+  {
+   "id": 13527,
+   "label": "not",
+   "expect": "Small Finance Banks",
+   "why": "Small finance banks only"
+  },
+  {
+   "id": 13297,
+   "label": "not",
+   "expect": "Commercial Banks",
+   "why": "Commercial banks only"
+  },
+  {
+   "id": 13293,
+   "label": "not",
+   "expect": "Non-Banking Financial Companies",
+   "why": "NBFC asset classification cross-reference: prudential"
+  },
+  {
+   "id": 13290,
+   "label": "not",
+   "expect": "MSME",
+   "why": "Bank lending to MSMEs"
+  },
+  {
+   "id": 13255,
+   "label": "not",
+   "expect": "Non-Banking Financial Companies",
+   "why": "NBFC credit risk management: prudential, low priority"
+  },
+  {
+   "id": 13242,
+   "label": "not",
+   "expect": "Commercial Banks",
+   "why": "Commercial banks only"
+  },
+  {
+   "id": 13233,
+   "label": "not",
+   "expect": "All India Financial Institutions",
+   "why": "All India financial institutions only"
+  },
+  {
+   "id": 12968,
+   "label": "not",
+   "expect": "All India Financial Institutions",
+   "why": "All India financial institutions only"
+  },
+  {
+   "id": 12965,
+   "label": "not",
+   "expect": "Non-Banking Financial Companies",
+   "why": "NBFC registration and scale-based regulation: low priority"
   }
  ]
 }

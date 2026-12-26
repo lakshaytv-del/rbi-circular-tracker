@@ -1,141 +1,266 @@
 {
- "generatedAt": "2026-12-26T07:21:05.138Z",
- "labelledBy": "Proposed by Claude on 26 Dec 2026 from each circular's text, before scoring it. Lakhshya to confirm.",
+ "generatedAt": "2026-12-26T07:23:47.201Z",
+ "labelledBy": "Proposed by Claude on 26 Dec 2026 from each circular's title and text, before scoring it. Lakhshya to confirm.",
  "threshold": 60,
  "scorer": null,
  "rules": {
-  "tp": 0,
-  "fn": 0,
+  "tp": 8,
+  "fn": 3,
   "fp": 0,
-  "tn": 38,
-  "total": 38,
-  "recall": null,
-  "precision": null,
-  "accuracy": 100,
-  "missed": [],
+  "tn": 56,
+  "total": 67,
+  "recall": 72.7,
+  "precision": 100,
+  "accuracy": 95.5,
+  "missed": [
+   13294,
+   12893,
+   12865
+  ],
   "falseAlarms": []
  },
  "ai": null,
  "quotaHit": false,
- "missing": [
+ "missing": [],
+ "items": [
   {
-   "id": 13807,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13804,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13803,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13770,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13760,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13741,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 12585,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 12943,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13236,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 12965,
-   "reason": "not labelled yet"
+   "id": 13672,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies - Responsible Business Conduct) Third Amendment Directions, 2026",
+   "label": "act",
+   "why": "NBFC rules on recovery agents and recovery conduct",
+   "textFrom": "page",
+   "rules": {
+    "score": 72,
+    "final": 72,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": null
   },
   {
    "id": 13294,
-   "reason": "not labelled yet"
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Income Recognition, Asset Classification and Provisioning) Amendment Directions, 2026",
+   "label": "act",
+   "why": "Changes how NBFCs treat default loss guarantee in digital lending",
+   "textFrom": "page",
+   "rules": {
+    "score": 39,
+    "final": 39,
+    "band": "look",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": null
   },
   {
-   "id": 13290,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13255,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13293,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13297,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13527,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13672,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13671,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13673,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13665,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 12865,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 12893,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13233,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 13242,
-   "reason": "not labelled yet"
-  },
-  {
-   "id": 12902,
-   "reason": "not labelled yet"
+   "id": 13236,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Know Your Customer) Amendment Directions, 2025",
+   "label": "act",
+   "why": "KYC amendment for NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 65,
+    "final": 65,
+    "band": "act",
+    "hardRule": true,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": null
   },
   {
    "id": 12957,
-   "reason": "not labelled yet"
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Credit Facilities) Directions, 2025 (updated as on July 15, 2026)",
+   "label": "act",
+   "why": "NBFC credit rules, with a chapter on digital lending",
+   "textFrom": "page",
+   "rules": {
+    "score": 96,
+    "final": 96,
+    "band": "act",
+    "hardRule": false,
+    "topic": "digital_lending",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": null
   },
   {
-   "id": 12968,
-   "reason": "not labelled yet"
+   "id": 12943,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Know Your Customer) Directions, 2025 (Updated as on December 29, 2025)",
+   "label": "act",
+   "why": "KYC Directions for NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 80,
+    "final": 80,
+    "band": "act",
+    "hardRule": true,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 12902,
+   "title": "Reserve Bank of India (Interest Rate on Advances) (Amendment Directions), 2025",
+   "label": "act",
+   "why": "Floating-rate reset and interest rules, for banks and NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 72,
+    "final": 72,
+    "band": "act",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": null
+  },
+  {
+   "id": 12893,
+   "title": "Reserve Bank of India (Know Your Customer (KYC)) (2nd Amendment) Directions, 2025",
+   "label": "act",
+   "why": "KYC amendment for all regulated entities, NBFCs included",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 12865,
+   "title": "Updation/ Periodic Updation of KYC – Revised Instructions",
+   "label": "act",
+   "why": "KYC updation duties for all regulated entities",
+   "textFrom": "page",
+   "rules": {
+    "score": 50,
+    "final": 50,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": null
+  },
+  {
+   "id": 12585,
+   "title": "Fair Lending Practice - Penal Charges in Loan Accounts: Extension of Timeline for Implementation of Instructions",
+   "label": "act",
+   "why": "New deadline for penal charges rules on NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 55,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": null
   },
   {
    "id": 11920,
-   "reason": "not labelled yet"
+   "title": "Loans Sourced by Banks and NBFCs over Digital Lending Platforms: Adherence to Fair Practices Code and Outsourcing Guidelines",
+   "label": "act",
+   "why": "Fair practices for loans sourced over digital lending platforms (since repealed)",
+   "textFrom": "page",
+   "rules": {
+    "score": 60,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "digital_lending",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": null
   },
   {
    "id": 9823,
-   "reason": "not labelled yet"
-  }
- ],
- "items": [
+   "title": "Master Circular - Fair Practices Code",
+   "label": "act",
+   "why": "Fair Practices Code for NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 55,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
+   "id": 13807,
+   "title": "Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026",
+   "label": "not",
+   "why": "Binds payment system providers and participants, not lenders as lenders",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13804,
+   "title": "Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026",
+   "label": "not",
+   "why": "Governance of credit information companies",
+   "textFrom": "page",
+   "rules": {
+    "score": 5,
+    "final": 5,
+    "band": "none",
+    "hardRule": false,
+    "topic": "credit_reporting",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13803,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "NBFC governance (control functions): binds NBFCs on a topic outside the profile",
+   "textFrom": "page",
+   "rules": {
+    "score": 13,
+    "final": 13,
+    "band": "low",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
   {
    "id": 13801,
    "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Second Amendment Directions, 2026",
@@ -494,6 +619,23 @@
    "ai": null
   },
   {
+   "id": 13770,
+   "title": "Compliance with Hon’ble Supreme Court Order dated April 30, 2025 in the matter of Pragya Prasun and Ors. vs Union of India and Ors. (W.P.(C) 289 of 2024) and Amar Jain vs Union of India and Ors. (W.P.(C) 49 of 2025)",
+   "label": "not",
+   "why": "Addressed to authorised forex dealers",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": null
+  },
+  {
    "id": 13768,
    "title": "Reserve Bank of India (Payment Banks - Know Your Customer) Amendment Directions, 2026",
    "label": "not",
@@ -575,6 +717,23 @@
     "topic": "kyc_aml",
     "gate": 0.1,
     "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13760,
+   "title": "Reserve Bank of India (Digital Payments – Card-based transaction) Directions, 2026",
+   "label": "not",
+   "why": "Card payment rules for payment system participants",
+   "textFrom": "page",
+   "rules": {
+    "score": 5,
+    "final": 5,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.3,
+    "gateSource": "addressee"
    },
    "ai": null
   },
@@ -766,6 +925,23 @@
    "ai": null
   },
   {
+   "id": 13741,
+   "title": "Reserve Bank of India (Small Finance Banks - Miscellaneous) Amendment Directions, 2026",
+   "label": "not",
+   "why": "Small finance banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
    "id": 13740,
    "title": "Reserve Bank of India (Commercial Banks - Miscellaneous) Second Amendment Directions, 2026",
    "label": "not",
@@ -778,6 +954,210 @@
     "hardRule": false,
     "topic": "other",
     "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13673,
+   "title": "Reserve Bank of India (Housing Finance Companies) Third Amendment Directions, 2026",
+   "label": "not",
+   "why": "Housing finance companies only",
+   "textFrom": "page",
+   "rules": {
+    "score": 8,
+    "final": 8,
+    "band": "none",
+    "hardRule": false,
+    "topic": "collections_recovery",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13671,
+   "title": "Reserve Bank of India (All India Financial Institutions - Responsible Business Conduct) Third Amendment Directions, 2026",
+   "label": "not",
+   "why": "All India financial institutions only",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13665,
+   "title": "Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Fourth Amendment Directions, 2026",
+   "label": "not",
+   "why": "Commercial banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13527,
+   "title": "Reserve Bank of India (Small Finance Banks – Credit Facilities) Third Amendment Directions, 2026",
+   "label": "not",
+   "why": "Small finance banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 4,
+    "final": 4,
+    "band": "none",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13297,
+   "title": "Reserve Bank of India (Commercial Banks – Credit Facilities) Amendment Directions, 2026",
+   "label": "not",
+   "why": "Commercial banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13293,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Credit Facilities) Amendment Directions, 2026",
+   "label": "not",
+   "why": "NBFC asset classification cross-reference: prudential",
+   "textFrom": "page",
+   "rules": {
+    "score": 39,
+    "final": 39,
+    "band": "look",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13290,
+   "title": "Lending to Micro, Small & Medium Enterprises (MSME) Sector (Amendment) Directions, 2026",
+   "label": "not",
+   "why": "Bank lending to MSMEs",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 13255,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Credit Risk Management) – Amendment Directions, 2026",
+   "label": "not",
+   "why": "NBFC credit risk management: prudential, low priority",
+   "textFrom": "page",
+   "rules": {
+    "score": 13,
+    "final": 13,
+    "band": "low",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13242,
+   "title": "Reserve Bank of India (Commercial Banks – Know Your Customer) Amendment Directions, 2025",
+   "label": "not",
+   "why": "Commercial banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": null
+  },
+  {
+   "id": 13233,
+   "title": "Reserve Bank of India (All India Financial Institutions – Know Your Customer) Amendment Directions, 2025",
+   "label": "not",
+   "why": "All India financial institutions only",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 12968,
+   "title": "Reserve Bank of India (All India Financial Institutions – Responsible Business Conduct) Directions, 2025 (Updated as on July 1, 2026)",
+   "label": "not",
+   "why": "All India financial institutions only",
+   "textFrom": "page",
+   "rules": {
+    "score": 9,
+    "final": 9,
+    "band": "none",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": null
+  },
+  {
+   "id": 12965,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Registration, Exemptions and Framework for Scale Based Regulation) Directions, 2025 (Updated as on July 01, 2026)",
+   "label": "not",
+   "why": "NBFC registration and scale-based regulation: low priority",
+   "textFrom": "page",
+   "rules": {
+    "score": 48,
+    "final": 48,
+    "band": "look",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 1,
     "gateSource": "title"
    },
    "ai": null
