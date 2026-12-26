@@ -1,0 +1,1946 @@
+{
+ "generatedAt": "2026-12-26T09:11:42.642Z",
+ "labelledBy": "Proposed by Claude on 26 Dec 2026 from each circular's title and text, before scoring it. Lakhshya to confirm.",
+ "threshold": 60,
+ "scorer": {
+  "provider": "gemini",
+  "label": "Gemini",
+  "model": "gemini-3.5-flash-lite",
+  "batch": 10,
+  "calls": 7
+ },
+ "rules": {
+  "tp": 8,
+  "fn": 3,
+  "fp": 0,
+  "tn": 56,
+  "total": 67,
+  "recall": 72.7,
+  "precision": 100,
+  "accuracy": 95.5,
+  "missed": [
+   13294,
+   12893,
+   12865
+  ],
+  "falseAlarms": []
+ },
+ "ai": {
+  "tp": 8,
+  "fn": 3,
+  "fp": 2,
+  "tn": 54,
+  "total": 67,
+  "recall": 72.7,
+  "precision": 80,
+  "accuracy": 92.5,
+  "missed": [
+   13294,
+   12902,
+   12865
+  ],
+  "falseAlarms": [
+   13673,
+   13255
+  ],
+  "runs": 1,
+  "complete": true,
+  "consistency": null
+ },
+ "quotaHit": false,
+ "missing": [],
+ "items": [
+  {
+   "id": 13672,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies - Responsible Business Conduct) Third Amendment Directions, 2026",
+   "label": "act",
+   "why": "NBFC rules on recovery agents and recovery conduct",
+   "textFrom": "page",
+   "rules": {
+    "score": 72,
+    "final": 72,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 1,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "The RBI has issued comprehensive new directions on loan recovery conduct and engagement of recovery agencies for NBFCs, taking effect January 1, 2027."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13294,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Income Recognition, Asset Classification and Provisioning) Amendment Directions, 2026",
+   "label": "act",
+   "why": "Changes how NBFCs treat default loss guarantee in digital lending",
+   "textFrom": "page",
+   "rules": {
+    "score": 39,
+    "final": 39,
+    "band": "look",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 50,
+      "confidence": 1,
+      "final": 50,
+      "band": "look",
+      "adjust": [],
+      "why": "This amendment permits NBFCs to factor in Default Loss Guarantee (DLG) arrangements when determining Expected Credit Loss provisions."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13236,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Know Your Customer) Amendment Directions, 2025",
+   "label": "act",
+   "why": "KYC amendment for NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 65,
+    "final": 65,
+    "band": "act",
+    "hardRule": true,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 65,
+      "confidence": 1,
+      "final": 65,
+      "band": "act",
+      "adjust": [],
+      "why": "This amendment clarifies CKYCR record-keeping responsibilities and confirms that NBFCs downloading current KYC records need not re-verify customer identity."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12957,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Credit Facilities) Directions, 2025 (updated as on July 15, 2026)",
+   "label": "act",
+   "why": "NBFC credit rules, with a chapter on digital lending",
+   "textFrom": "page",
+   "rules": {
+    "score": 96,
+    "final": 96,
+    "band": "act",
+    "hardRule": false,
+    "topic": "digital_lending",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 1,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "This master direction consolidates credit facility regulations, heavily impacting digital lending and fair practices compliance for NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12943,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Know Your Customer) Directions, 2025 (Updated as on December 29, 2025)",
+   "label": "act",
+   "why": "KYC Directions for NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 80,
+    "final": 80,
+    "band": "act",
+    "hardRule": true,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 55,
+      "confidence": 1,
+      "final": 60,
+      "band": "act",
+      "adjust": [
+       "hard_rule_floor"
+      ],
+      "why": "This master direction outlines comprehensive KYC and AML compliance rules and customer due diligence procedures for applicable NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12902,
+   "title": "Reserve Bank of India (Interest Rate on Advances) (Amendment Directions), 2025",
+   "label": "act",
+   "why": "Floating-rate reset and interest rules, for banks and NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 72,
+    "final": 72,
+    "band": "act",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 25,
+      "confidence": 0.9,
+      "final": 25,
+      "band": "low",
+      "adjust": [],
+      "why": "This circular primarily targets banks regarding interest rate advances and floating rate personal loans, not directly binding NBFCs."
+     }
+    ]
+   },
+   "disagreement": {
+    "right": "rules"
+   }
+  },
+  {
+   "id": 12893,
+   "title": "Reserve Bank of India (Know Your Customer (KYC)) (2nd Amendment) Directions, 2025",
+   "label": "act",
+   "why": "KYC amendment for all regulated entities, NBFCs included",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 60,
+      "confidence": 1,
+      "final": 60,
+      "band": "act",
+      "adjust": [],
+      "why": "This amendment refines KYC guidelines to protect disabled individuals and regulate occasional transactions, applying directly to NBFCs."
+     }
+    ]
+   },
+   "disagreement": {
+    "right": "ai"
+   }
+  },
+  {
+   "id": 12865,
+   "title": "Updation/ Periodic Updation of KYC – Revised Instructions",
+   "label": "act",
+   "why": "KYC updation duties for all regulated entities",
+   "textFrom": "page",
+   "rules": {
+    "score": 50,
+    "final": 50,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 50,
+      "confidence": 1,
+      "final": 50,
+      "band": "look",
+      "adjust": [],
+      "why": "This circular details revised instructions and camps for periodic KYC updation, impacting customer relationship workflows across regulated entities."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12585,
+   "title": "Fair Lending Practice - Penal Charges in Loan Accounts: Extension of Timeline for Implementation of Instructions",
+   "label": "act",
+   "why": "New deadline for penal charges rules on NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 55,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 90,
+      "confidence": 1,
+      "final": 90,
+      "band": "act",
+      "adjust": [],
+      "why": "This circular extends the timeline for implementing new penal charges frameworks in loan accounts across all NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 11920,
+   "title": "Loans Sourced by Banks and NBFCs over Digital Lending Platforms: Adherence to Fair Practices Code and Outsourcing Guidelines",
+   "label": "act",
+   "why": "Fair practices for loans sourced over digital lending platforms (since repealed)",
+   "textFrom": "page",
+   "rules": {
+    "score": 60,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "digital_lending",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 10,
+      "confidence": 1,
+      "final": 60,
+      "band": "act",
+      "adjust": [
+       "hard_rule_floor"
+      ],
+      "why": "This older circular regarding digital lending platforms has been formally repealed and replaced by newer master directions."
+     }
+    ]
+   }
+  },
+  {
+   "id": 9823,
+   "title": "Master Circular - Fair Practices Code",
+   "label": "act",
+   "why": "Fair Practices Code for NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 55,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 75,
+      "confidence": 0.95,
+      "final": 75,
+      "band": "act",
+      "adjust": [],
+      "why": "This master circular consolidates fair practices code, loan terms, and non-coercive recovery guidelines binding NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13807,
+   "title": "Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026",
+   "label": "not",
+   "why": "Binds payment system providers and participants, not lenders as lenders",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 35,
+      "confidence": 0.9,
+      "final": 35,
+      "band": "look",
+      "adjust": [],
+      "why": "These directions establish turnaround times and compensation for digital payments, binding payment system participants including non-banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13804,
+   "title": "Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026",
+   "label": "not",
+   "why": "Governance of credit information companies",
+   "textFrom": "page",
+   "rules": {
+    "score": 5,
+    "final": 5,
+    "band": "none",
+    "hardRule": false,
+    "topic": "credit_reporting",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular amends governance and compliance directions specifically for Credit Information Companies, not NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13803,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "NBFC governance (control functions): binds NBFCs on a topic outside the profile",
+   "textFrom": "page",
+   "rules": {
+    "score": 13,
+    "final": 13,
+    "band": "low",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 45,
+      "confidence": 0.95,
+      "final": 45,
+      "band": "look",
+      "adjust": [],
+      "why": "These amendment directions update governance, risk management, and internal audit functions for NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13801,
+   "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular targets governance rules for Urban Co-operative Banks and does not bind NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13800,
+   "title": "Reserve Bank of India (All India Financial Institutions - Miscellaneous) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular modifies governance and control function directions for All India Financial Institutions only."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13799,
+   "title": "Reserve Bank of India (Regional Rural Banks - Governance) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular governs Regional Rural Banks and does not apply to NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13798,
+   "title": "Reserve Bank of India (Local Area Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular addresses governance rules for Local Area Banks and has no direct application to NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13797,
+   "title": "Reserve Bank of India (Payments Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular updates governance and control functions exclusively for Payments Banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13796,
+   "title": "Reserve Bank of India (Small Finance Banks - Governance) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular amends governance frameworks specifically for Small Finance Banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13793,
+   "title": "Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular exclusively amends branch authorization and business correspondent guidelines for Rural Co-operative Banks and does not apply to NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13792,
+   "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular exclusively amends branch authorization and business correspondent guidelines for Urban Co-operative Banks and does not bind NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13791,
+   "title": "Reserve Bank of India (Regional Rural Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular sets branch authorization and business correspondent rules specifically for Regional Rural Banks, excluding NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13790,
+   "title": "Reserve Bank of India (Local Area Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular outlines branch authorization and business correspondent frameworks solely for Local Area Banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13789,
+   "title": "Reserve Bank of India (Payments Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular is addressed to Payments Banks regarding branch authorization and business correspondents, thus not binding NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13788,
+   "title": "Reserve Bank of India (Small Finance Banks - Branch Authorisation) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular governs branch authorizations and business correspondent rules strictly for Small Finance Banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13785,
+   "title": "Reserve Bank of India (Rural Co-operative Banks – Concentration Risk Management) Repeal Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular repeals concentration risk management directions specifically for Rural Co-operative Banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13784,
+   "title": "Reserve Bank of India (Rural Co-operative Banks – Credit Facilities) – Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular amends credit and housing loan regulations exclusively for Rural Co-operative Banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13783,
+   "title": "Reserve Bank of India (Rural Co-operative Banks - Concentration Risk Management) Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 5,
+    "final": 5,
+    "band": "none",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular introduces concentration risk management directions exclusively for Rural Co-operative Banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13779,
+   "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular regulates non-resident investments in debt instruments under FEMA and does not apply to retail NBFC lending operations."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13778,
+   "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular relates to non-resident investment in debt instruments via Authorised Persons and does not apply to retail NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13776,
+   "title": "Standing Liquidity Facility for Primary Dealers",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular addresses the standing liquidity facility exclusively for Primary Dealers following repo rate changes."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13773,
+   "title": "Risk Management and Inter-Bank Dealings - Foreign Exchange Risk Reserve (FERR) – Amendment",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular sets risk management rules and foreign exchange risk reserves for Authorised Dealers in derivatives."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13772,
+   "title": "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Guidelines, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This guideline governs licensing, scheduling and classification specifically for Urban Co-operative Banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13771,
+   "title": "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Repeal Guidelines, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This repeal guideline applies only to Urban Co-operative Banks and does not affect retail NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13770,
+   "title": "Compliance with Hon’ble Supreme Court Order dated April 30, 2025 in the matter of Pragya Prasun and Ors. vs Union of India and Ors. (W.P.(C) 289 of 2024) and Amar Jain vs Union of India and Ors. (W.P.(C) 49 of 2025)",
+   "label": "not",
+   "why": "Addressed to authorised forex dealers",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular directs Authorised Persons on compliance with Supreme Court orders concerning money changing activities."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13768,
+   "title": "Reserve Bank of India (Payment Banks - Know Your Customer) Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This amendment applies exclusively to Payment Banks regarding KYC and money mule account standard operating procedures."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13767,
+   "title": "Reserve Bank of India (Urban Co-operative Banks - Know Your Customer) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This amendment applies exclusively to Urban Co-operative Banks regarding KYC and money mule account standard operating procedures."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13766,
+   "title": "Reserve Bank of India (Regional Rural Banks - Know Your Customer) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This amendment applies exclusively to Regional Rural Banks regarding KYC and money mule account standard operating procedures."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13765,
+   "title": "Reserve Bank of India (Local Area Banks - Know Your Customer) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This amendment applies exclusively to Local Area Banks regarding KYC and money mule account standard operating procedures."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13764,
+   "title": "Reserve Bank of India (Small Finance Banks - Know Your Customer) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular is addressed to Small Finance Banks regarding KYC amendments and money mule operations, so it does not bind NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13760,
+   "title": "Reserve Bank of India (Digital Payments – Card-based transaction) Directions, 2026",
+   "label": "not",
+   "why": "Card payment rules for payment system participants",
+   "textFrom": "page",
+   "rules": {
+    "score": 5,
+    "final": 5,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.3,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "These consolidated directions on card-based transactions apply to authorised payment system operators and participating banks and non-bank PSOs, not NBFC retail lenders."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13759,
+   "title": "Section 42(1) of the Reserve Bank of India Act, 1934 - Change in Daily Minimum Cash Reserve Maintenance Requirement",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This notification changes the daily minimum cash reserve maintenance requirement for scheduled banks, thus not applying to NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13752,
+   "title": "Reserve Bank of India (Domestic Money Transfer) Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 26,
+    "final": 26,
+    "band": "low",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 0.3,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This master direction governs Domestic Money Transfer services offered by scheduled commercial banks and payment operators, excluding NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13751,
+   "title": "Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 14,
+    "final": 14,
+    "band": "low",
+    "hardRule": false,
+    "topic": "it_outsourcing_data",
+    "gate": 0.3,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "These master directions apply exclusively to authorised non-bank Payment System Operators, not retail lending NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13750,
+   "title": "Foreign Exchange Management (Export and Import of Goods and Services) (Second Amendment) Regulations, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This FEMA regulation amendment governs export and import of goods and services through Authorized Dealer banks and is out of scope."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13749,
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1988 (2011) Taliban Sanctions List: Amendment of 05 Entries",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 30,
+      "confidence": 1,
+      "final": 30,
+      "band": "look",
+      "adjust": [],
+      "why": "This circular updates the UNSC Taliban sanctions list under UAPA, binding NBFCs on medium-priority KYC and AML rules."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13747,
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Removal of 03 Entries",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 30,
+      "confidence": 1,
+      "final": 30,
+      "band": "look",
+      "adjust": [],
+      "why": "This circular notifies removals from the UNSC ISIL and Al-Qaida sanctions list, binding NBFCs under medium-priority AML guidelines."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13746,
+   "title": "Re-organisation of districts in the NCT of Delhi – Assignment and Review of Lead Bank Responsibility",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This notification assigns and reviews Lead Bank responsibilities following district re-organisation in Delhi, which does not apply to NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13745,
+   "title": "Delegation of Compounding of certain Contraventions under FEMA, 1999 to Regional Offices of the Reserve Bank",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular delegates compounding of FEMA contraventions to Regional Offices and is addressed to AD Category-I banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13744,
+   "title": "Reserve Bank of India (Commercial Banks – Forthcoming Instructions) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular applies exclusively to commercial banks regarding operational risk capital requirements and does not bind NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13743,
+   "title": "Reserve Bank of India (Commercial Banks – Prudential Norms on Capital Adequacy) Eleventh Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 4,
+    "final": 4,
+    "band": "none",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This notification modifies commercial bank capital adequacy norms on the leverage ratio and is not applicable to NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13742,
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 03 Entries",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 30,
+      "confidence": 1,
+      "final": 30,
+      "band": "look",
+      "adjust": [],
+      "why": "This updates UNSC sanctions lists under UAPA rules for regulated entities including NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13741,
+   "title": "Reserve Bank of India (Small Finance Banks - Miscellaneous) Amendment Directions, 2026",
+   "label": "not",
+   "why": "Small finance banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular amends directions specific to small finance banks regarding non-option derivatives and does not bind NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13740,
+   "title": "Reserve Bank of India (Commercial Banks - Miscellaneous) Second Amendment Directions, 2026",
+   "label": "not",
+   "why": "bank, payment operator, FEMA or sanctions-list item",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular applies only to commercial banks regarding non-option derivatives and does not bind NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13673,
+   "title": "Reserve Bank of India (Housing Finance Companies) Third Amendment Directions, 2026",
+   "label": "not",
+   "why": "Housing finance companies only",
+   "textFrom": "page",
+   "rules": {
+    "score": 8,
+    "final": 8,
+    "band": "none",
+    "hardRule": false,
+    "topic": "collections_recovery",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 90,
+      "confidence": 1,
+      "final": 90,
+      "band": "act",
+      "adjust": [],
+      "why": "This updates recovery agent conduct and rules for housing finance companies, aligning them with overall NBFC responsible business conduct."
+     }
+    ]
+   },
+   "disagreement": {
+    "right": "rules"
+   }
+  },
+  {
+   "id": 13671,
+   "title": "Reserve Bank of India (All India Financial Institutions - Responsible Business Conduct) Third Amendment Directions, 2026",
+   "label": "not",
+   "why": "All India financial institutions only",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 30,
+      "confidence": 1,
+      "final": 30,
+      "band": "look",
+      "adjust": [],
+      "why": "This issues recovery conduct rules for All India Financial Institutions, which are partners/peers rather than retail NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13665,
+   "title": "Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Fourth Amendment Directions, 2026",
+   "label": "not",
+   "why": "Commercial banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 30,
+      "confidence": 1,
+      "final": 30,
+      "band": "look",
+      "adjust": [],
+      "why": "This updates comprehensive recovery conduct and agency rules specifically for commercial banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13527,
+   "title": "Reserve Bank of India (Small Finance Banks – Credit Facilities) Third Amendment Directions, 2026",
+   "label": "not",
+   "why": "Small finance banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 4,
+    "final": 4,
+    "band": "none",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 30,
+      "confidence": 1,
+      "final": 30,
+      "band": "look",
+      "adjust": [],
+      "why": "This introduces prudential requirements for credit facilities linked to payment instruments like UPI for small finance banks."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13297,
+   "title": "Reserve Bank of India (Commercial Banks – Credit Facilities) Amendment Directions, 2026",
+   "label": "not",
+   "why": "Commercial banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This major amendment targets credit facilities, acquisition finance, and margin lending for commercial banks only."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13293,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Credit Facilities) Amendment Directions, 2026",
+   "label": "not",
+   "why": "NBFC asset classification cross-reference: prudential",
+   "textFrom": "page",
+   "rules": {
+    "score": 39,
+    "final": 39,
+    "band": "look",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 40,
+      "confidence": 0.95,
+      "final": 40,
+      "band": "look",
+      "adjust": [],
+      "why": "This circular updates asset classification and provisioning requirements for individual loan assets of NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13290,
+   "title": "Lending to Micro, Small & Medium Enterprises (MSME) Sector (Amendment) Directions, 2026",
+   "label": "not",
+   "why": "Bank lending to MSMEs",
+   "textFrom": "page",
+   "rules": {
+    "score": 1,
+    "final": 1,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular applies specifically to scheduled commercial banks regarding MSME collateral norms."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13255,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Credit Risk Management) – Amendment Directions, 2026",
+   "label": "not",
+   "why": "NBFC credit risk management: prudential, low priority",
+   "textFrom": "page",
+   "rules": {
+    "score": 13,
+    "final": 13,
+    "band": "low",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 90,
+      "confidence": 1,
+      "final": 90,
+      "band": "act",
+      "adjust": [],
+      "why": "This circular introduces new binding regulations on NBFCs regarding credit risk management and lending to related parties."
+     }
+    ]
+   },
+   "disagreement": {
+    "right": "rules"
+   }
+  },
+  {
+   "id": 13242,
+   "title": "Reserve Bank of India (Commercial Banks – Know Your Customer) Amendment Directions, 2025",
+   "label": "not",
+   "why": "Commercial banks only",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular is addressed exclusively to commercial banks concerning KYC and CKYCR responsibilities."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13233,
+   "title": "Reserve Bank of India (All India Financial Institutions – Know Your Customer) Amendment Directions, 2025",
+   "label": "not",
+   "why": "All India financial institutions only",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular applies solely to All India Financial Institutions regarding KYC and CKYCR responsibilities."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12968,
+   "title": "Reserve Bank of India (All India Financial Institutions – Responsible Business Conduct) Directions, 2025 (Updated as on July 1, 2026)",
+   "label": "not",
+   "why": "All India financial institutions only",
+   "textFrom": "page",
+   "rules": {
+    "score": 9,
+    "final": 9,
+    "band": "none",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 1,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular outlines responsible business conduct directions specifically for All India Financial Institutions."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12965,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Registration, Exemptions and Framework for Scale Based Regulation) Directions, 2025 (Updated as on July 01, 2026)",
+   "label": "not",
+   "why": "NBFC registration and scale-based regulation: low priority",
+   "textFrom": "page",
+   "rules": {
+    "score": 48,
+    "final": 48,
+    "band": "look",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 25,
+      "confidence": 0.95,
+      "final": 25,
+      "band": "low",
+      "adjust": [],
+      "why": "This master direction establishes general registration and scale-based regulatory frameworks for NBFCs."
+     }
+    ]
+   }
+  }
+ ]
+}
