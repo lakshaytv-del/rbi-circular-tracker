@@ -23,6 +23,9 @@ on:
       model:
         description: 'Model to score with, e.g. gemini-3.5-flash (empty: the one in config/radar.json)'
         default: ''
+      batch:
+        description: 'Circulars per model call (empty: scoreBatchSize in config/radar.json)'
+        default: ''
       set:
         description: 'Run one answer key only, e.g. focus (empty: the 30 and the holdout)'
         default: ''
@@ -72,6 +75,7 @@ jobs:
           RADAR_PROVIDER: ${{ vars.RADAR_PROVIDER }}
           RADAR_MODEL: ${{ inputs.model || vars.RADAR_MODEL }}
           ONLY: ${{ inputs.set }}
+          RADAR_BATCH: ${{ inputs.batch || vars.RADAR_BATCH }}
         # Pull requests check the rules only, to save the free daily model quota for hand runs.
         # A hand run scores the 30 with the model "runs" times and the holdout once, or one set if "set" is given.
         run: |

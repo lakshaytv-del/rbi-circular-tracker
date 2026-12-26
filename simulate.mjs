@@ -16,6 +16,18 @@ export function simulatedClient(items, { scores = {}, onCall = () => {} } = {}) 
     async generate(req) {
       calls.push(req);
       onCall(req);
+      // Several circulars in one call: answer each by its Id, as the batch schema asks.
+      if (req.schema.properties.results) {
+        const ids = [...req.text.matchAll(/<circular id="(\d+)">/g)].map((m) => Number(m[1]));
+        const usage = { input: Math.round((req.system.length + req.text.length) / 4), output: 120 * ids.length };
+        const results = ids.filter((i) => !(scores[i]?.omit)).map((i) => {
+          const item = items.get(i);
+          const s = item?.rule?.score ?? 0;
+          const { explainer, omit, ...over } = scores[i] ?? {};
+          return { id: i, applies_to_nbfc: item?.rule?.gate?.multiplier === 1 ? 'yes' : 'no', tags: [item?.rule?.topic?.tag ?? 'other'], score: s, why: `simulated: echoes the rule score of ${s}.`, confidence: 0.9, ...over };
+        });
+        return { usage, output: { results } };
+      }
       const id = Number(req.text.match(/RBI notification Id: (\d+)/)?.[1]);
       const usage = { input: Math.round((req.system.length + req.text.length) / 4), output: 120 };
       const { explainer, ...over } = scores[id] ?? {};

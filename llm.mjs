@@ -18,6 +18,8 @@ export function loadConfig(env = process.env) {
   delete cfg.providers;
   // A repository variable can switch the model without a code change.
   if (env.RADAR_MODEL?.trim()) cfg.model = env.RADAR_MODEL.trim();
+  // Circulars scored per call (1 = one at a time); a repository variable can change it too.
+  if (Number(env.RADAR_BATCH) >= 1) cfg.scoreBatchSize = Math.floor(Number(env.RADAR_BATCH));
   return cfg;
 }
 

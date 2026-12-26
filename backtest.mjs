@@ -17,7 +17,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { scoreItem, extractMeta, THRESHOLD } from './radar.mjs';
-import { combine, scoreCircular, loadConfig, createClient } from './score-llm.mjs';
+import { combine, scoreCircular, scoreBatch, loadConfig, createClient } from './score-llm.mjs';
 import { setName } from './backtest-fetch.mjs';
 
 const here = (p) => new URL(`./${p}`, import.meta.url);
@@ -86,7 +86,29 @@ export async function runBacktest(set, saved, { client = null, cfg = loadConfig(
 
   let quotaHit = false;
   let calls = 0;
-  if (client) {
+  const batch = cfg.scoreBatchSize ?? 1;
+  if (client && batch > 1) {
+    // Several circulars per call, as the daily job does with scoreBatchSize > 1.
+    for (let run = 1; run <= runs && !quotaHit; run++) {
+      for (let n = 0; n < items.length && !quotaHit; n += batch) {
+        const group = items.slice(n, n + batch);
+        if (calls++ > 0) await sleep((cfg.batchSecondsBetweenCalls ?? cfg.secondsBetweenCalls ?? 0) * 1000);
+        let scores = new Map();
+        try {
+          scores = (await scoreBatch(client, cfg, group.map((g) => g.item))).scores;
+        } catch (e) {
+          if (e.quota) quotaHit = true;
+          log(`run ${run}, ${group.map((g) => g.item.rbiId).join(', ')}: ${e.message}`);
+        }
+        for (const [k, { item }] of group.entries()) {
+          const llm = scores.get(item.rbiId);
+          if (!llm) { out[n + k].ai.runs.push(null); continue; }
+          const c = combine(item.rule, llm, cfg);
+          out[n + k].ai.runs.push({ score: llm.score, confidence: llm.confidence, final: c.final, band: c.band, adjust: c.adjust, why: llm.why });
+        }
+      }
+    }
+  } else if (client) {
     for (let run = 1; run <= runs && !quotaHit; run++) {
       for (const [n, { item }] of items.entries()) {
         if (quotaHit) break;
@@ -130,7 +152,7 @@ export async function runBacktest(set, saved, { client = null, cfg = loadConfig(
     generatedAt: new Date().toISOString(),
     labelledBy: set.labelledBy,
     threshold: THRESHOLD,
-    scorer: client ? { provider: cfg.provider, label: cfg.label, model: cfg.model } : null,
+    scorer: client ? { provider: cfg.provider, label: cfg.label, model: cfg.model, batch, calls } : null,
     rules,
     ai,
     quotaHit,

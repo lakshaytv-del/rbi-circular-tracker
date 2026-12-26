@@ -254,3 +254,45 @@ test('the page template shows the model\u2019s read beside the rule score', () =
   assert.match(t, /function claudeRead\(c\)/);
   assert.match(t, /c\.band \|\| lvOf/);
 });
+
+// Several circulars in one call (cfg.scoreBatchSize > 1).
+import { scoreBatch, batchContent } from './score-llm.mjs';
+
+test('batch: one call scores several circulars, each by its Id, cut like a single call', async () => {
+  const three = items.slice(0, 3);
+  const client = simulatedClient(byId, { scores: { [three[1].rbiId]: { score: 77, confidence: 0.8 } } });
+  const r = await scoreBatch(client, cfg, three);
+  assert.equal(client.calls.length, 1);
+  assert.deepEqual([...r.scores.keys()].sort(), three.map((i) => i.rbiId).sort());
+  assert.equal(r.scores.get(three[1].rbiId).score, 77);
+  const text = batchContent(three, 100);
+  assert.equal(text.match(/<circular id=/g).length, 3);
+  assert.match(text, /note="cut at 100 characters"/);
+});
+
+test('batch: an Id the reply leaves out is asked again once, then left to the rules', async () => {
+  const three = items.slice(0, 3);
+  const client = simulatedClient(byId, { scores: { [three[2].rbiId]: { omit: true } } });
+  const r = await scoreBatch(client, cfg, three);
+  assert.equal(client.calls.length, 2);
+  assert.equal(r.scores.size, 2);
+});
+
+test('daily job with batching: one call for three new circulars, all cached, no second call next run', async () => {
+  const three = items.slice(0, 3);
+  const bcfg = { ...cfg, scoreBatchSize: 8, batchSecondsBetweenCalls: 0 };
+  const client = simulatedClient(byId);
+  const first = await runLlmStep(three, { client, cfg: bcfg, cache: {} });
+  const scoreCalls = client.calls.filter((c) => c.schema.properties.results);
+  assert.equal(scoreCalls.length, 1);
+  assert.equal(first.stats.scored, 3);
+  for (const i of three) assert.equal(first.cache[String(i.rbiId)].batched, true);
+  const again = await runLlmStep(three, { client: simulatedClient(byId), cfg: bcfg, cache: first.cache });
+  assert.equal(again.stats.cached, 3);
+  assert.equal(again.stats.scored, 0);
+});
+
+test('batching is off by default and RADAR_BATCH turns it on', () => {
+  assert.equal(loadConfig({}).scoreBatchSize, 1);
+  assert.equal(loadConfig({ RADAR_BATCH: '10' }).scoreBatchSize, 10);
+});
