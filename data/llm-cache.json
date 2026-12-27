@@ -183,15 +183,15 @@
     "nbfc_prudential"
    ],
    "applies_to_nbfc": "yes",
-   "why": "The circular sets prudential borrowing limits for NBFCs in the term money market.",
+   "why": "This circular establishes updated prudential directions and borrowing limits for NBFC participation in call, notice and term money markets.",
    "confidence": 0.95
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "be4100cc8d1e317f",
+  "text_hash": "ac58787f34e316ee",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13770": {
   "llm": {
@@ -200,15 +200,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This FEMA circular is addressed exclusively to Authorised Persons for money-changing activities and does not apply to retail NBFCs.",
+   "why": "This circular applies only to Authorised Persons under FEMA regarding money changing activities and does not affect domestic retail NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "be4e1e8f29d9d586",
+  "text_hash": "ce82196aee907cbf",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13771": {
   "llm": {
@@ -217,15 +217,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular repeals and replaces licensing guidelines specifically for urban co-operative banks and does not apply to NBFCs.",
+   "why": "This circular applies exclusively to urban co-operative banks regarding their licensing and classification, and is not relevant to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "21422acdba110d9f",
+  "text_hash": "0e3237bc3270819d",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13772": {
   "llm": {
@@ -234,15 +234,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular establishes licensing and regulatory guidelines exclusively for urban co-operative banks and does not apply to NBFCs.",
+   "why": "These guidelines apply exclusively to urban co-operative banks and credit societies seeking banking licenses, not to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "bba5426d86cd4dff",
+  "text_hash": "b36fa1a259f4b398",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13773": {
   "llm": {
@@ -251,15 +251,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to Authorised Dealers regarding foreign exchange risk reserves and does not bind NBFCs.",
+   "why": "This circular applies only to authorised dealers regarding foreign exchange risk reserves and does not bind retail NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "8696b03d29aa021c",
+  "text_hash": "8b24e2213cb2ebcc",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13774": {
   "llm": {
@@ -268,15 +268,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular details licensing and transition guidelines for Small Finance Banks becoming universal banks, which does not apply to NBFCs.",
+   "why": "This circular sets licensing guidelines for small finance banks transitioning to universal banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "272bdfabe1310091",
+  "text_hash": "a5740cf9257efaf5",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13775": {
   "llm": {
@@ -285,15 +285,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular changes the repo rate for LAF participants and does not apply to NBFCs.",
+   "why": "This circular announces changes to the LAF repo rate and is not relevant to NBFC retail lending operations.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "7363937aad721c42",
+  "text_hash": "363bfec1599b9a44",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13776": {
   "llm": {
@@ -302,32 +302,32 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular details the standing liquidity facility and repo rate changes for primary dealers, which is not relevant to NBFC retail lending.",
+   "why": "This circular applies only to primary dealers and does not affect NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "2cb0aaa8fa083ea9",
+  "text_hash": "00a1da5251b9b917",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13777": {
   "llm": {
    "score": 0,
    "tags": [
-    "other"
+    "nbfc_prudential"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to banks regarding CRR and SLR shortfall penalties and does not affect NBFCs.",
+   "why": "This circular applies exclusively to banks regarding CRR and SLR shortfalls and carries no relevance for NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "834c068b0f763a19",
+  "text_hash": "852cda87b7a1b701",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13778": {
   "llm": {
@@ -336,15 +336,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular relates to foreign exchange management and non-resident investments in debt instruments, which is not relevant for retail NBFC lending.",
+   "why": "This circular governs foreign investments in debt instruments by non-residents and applies specifically to authorised persons, not retail NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "e3887caa8f1919e0",
+  "text_hash": "2c76698a608492e2",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13779": {
   "llm": {
@@ -353,15 +353,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular details directions on non-resident investment in debt instruments under FEMA, which does not apply to NBFC retail lending operations.",
+   "why": "This circular sets directions for non-resident investment in debt instruments under FEMA and does not apply to retail NBFC operations.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "9950cf4ffa28d1c9",
+  "text_hash": "0d5cbec2bc51e141",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13780": {
   "llm": {
@@ -370,15 +370,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This regulation concerns foreign exchange and debt instruments for non-residents and does not apply to retail NBFC operations.",
+   "why": "This regulation updates Foreign Exchange Management rules regarding debt instruments for non-residents and does not apply to NBFC retail lending operations.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "b628509101ccc662",
+  "text_hash": "2e01c053166c6f33",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13781": {
   "llm": {
@@ -387,32 +387,33 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular assigns lead bank responsibilities for a specific district in Delhi and is only applicable to scheduled commercial banks.",
+   "why": "This circular reassigns lead bank responsibilities for a specific district and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "f2321178df2e209d",
+  "text_hash": "8241ff37e2749cf7",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13782": {
   "llm": {
-   "score": 30,
+   "score": 45,
    "tags": [
-    "ai_governance"
+    "ai_governance",
+    "it_outsourcing_data"
    ],
    "applies_to_nbfc": "yes",
-   "why": "This RBI guidance sets non-prescriptive principles for responsible AI adoption across the financial sector, indirectly touching NBFC governance.",
-   "confidence": 0.95
+   "why": "This circular issues high-level, principles-based guidance on responsible artificial intelligence adoption for financial sector entities.",
+   "confidence": 0.9
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "6ec6703bfb3bcb61",
+  "text_hash": "b226853e3553bbaf",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13783": {
   "llm": {
@@ -421,15 +422,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular sets concentration risk management directions specifically for rural co-operative banks, so it does not apply to NBFCs.",
+   "why": "This circular applies exclusively to Rural Co-operative Banks and contains no binding obligations for retail lending NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "ef65433feaca056b",
+  "text_hash": "65ea3696ce77b8c5",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13784": {
   "llm": {
@@ -438,15 +439,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular amends credit and housing loan directions specifically for rural co-operative banks and does not apply to NBFCs.",
+   "why": "This circular applies exclusively to rural co-operative banks regarding housing loan credit facilities and has no relevance to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "c8799c44f3ebd8e7",
+  "text_hash": "9797f8cdc98ad36c",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13785": {
   "llm": {
@@ -455,15 +456,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular repeals and replaces concentration risk management directions specifically for rural co-operative banks, making it entirely irrelevant to NBFCs.",
+   "why": "This circular applies exclusively to rural co-operative banks regarding concentration risk management and has no relevance to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "0ce1c374d7f225a8",
+  "text_hash": "b2d95ec52d471863",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13786": {
   "llm": {
@@ -472,49 +473,51 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies only to Authorised Dealer Category-I banks regarding FCNR(B) deposit swaps and is not relevant to NBFCs.",
+   "why": "This circular applies only to Authorised Dealer Category-I banks regarding FCNR deposits and is not relevant to retail NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "cc59a552bf8fed85",
+  "text_hash": "e5393a5fbda5592e",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13787": {
   "llm": {
    "score": 0,
    "tags": [
-    "other"
+    "collections_recovery",
+    "it_outsourcing_data"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to commercial banks regarding branch authorization and banking outlets, and does not bind NBFCs.",
+   "why": "This circular applies exclusively to commercial banks regarding branch authorisation and business correspondents, so it does not bind NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "beecc665d045aca8",
+  "text_hash": "f0790745514e719e",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13788": {
   "llm": {
    "score": 0,
    "tags": [
-    "other"
+    "collections_recovery",
+    "digital_lending"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular specifically amends branch authorisation and business correspondent directions for small finance banks, so it does not apply to NBFCs.",
+   "why": "This circular applies exclusively to small finance banks regarding branch authorization and business correspondents, thus holding no relevance for NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "ce2de61999d65690",
+  "text_hash": "bce7833ded43f2f4",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13789": {
   "llm": {
@@ -523,33 +526,33 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular specifically amends branch authorisation and business correspondent guidelines for payments banks and does not apply to NBFCs.",
+   "why": "This circular specifically amends branch authorization and business correspondent rules for payments banks, which do not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "7c4b3536cc4eb364",
+  "text_hash": "d41cd45307c11815",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13790": {
   "llm": {
    "score": 0,
    "tags": [
     "collections_recovery",
-    "it_outsourcing_data"
+    "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to Local Area Banks and does not bind NBFCs.",
+   "why": "This circular applies exclusively to Local Area Banks regarding branch authorization and business correspondents, not NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "eea274db5d110082",
+  "text_hash": "e01e1ada5b09a369",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13791": {
   "llm": {
@@ -559,15 +562,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to Regional Rural Banks regarding branch authorization and business correspondent models, and does not bind NBFCs.",
+   "why": "This circular applies specifically to Regional Rural Banks regarding branch authorization and business correspondents, not NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "d6aa368ddda0514f",
+  "text_hash": "368dd826be56e319",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13792": {
   "llm": {
@@ -576,15 +579,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular specifically amends branch authorisation and business correspondent guidelines for urban co-operative banks, not NBFCs.",
+   "why": "This circular specifically amends branch authorization and business correspondent rules for Urban Co-operative Banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "138bc36d168edc07",
+  "text_hash": "756f850381f7e6f9",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13793": {
   "llm": {
@@ -593,15 +596,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to Rural Co-operative Banks regarding branch authorisation and business correspondents, thus holding no relevance for NBFCs.",
+   "why": "This circular specifically amends branch authorisation and Business Correspondent guidelines for Rural Co-operative Banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "83538ba97257f975",
+  "text_hash": "972e4086ab9052ca",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13794": {
   "llm": {
@@ -610,15 +613,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular sets directions for secondary market transactions in government securities for banks and eligible market participants, excluding NBFC retail operations.",
+   "why": "This circular sets secondary market transaction directions for government securities, which do not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "f8be60ec10f6fa72",
+  "text_hash": "99c5c46512de05b3",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13795": {
   "llm": {
@@ -627,15 +630,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular amends governance and control functions specifically for commercial banks and does not apply to NBFCs.",
+   "why": "This circular applies exclusively to commercial banks regarding internal governance and control functions, not NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "567f36e0dd26ecad",
+  "text_hash": "3181eaa22a3cc0b6",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13796": {
   "llm": {
@@ -644,15 +647,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular amends governance and control functions specifically for Small Finance Banks, not NBFCs.",
+   "why": "This circular amends governance directions specifically for small finance banks and does not apply to non-banking financial companies.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "d3e32330136388da",
+  "text_hash": "598c26fa4f875e6d",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13797": {
   "llm": {
@@ -661,32 +664,32 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to payments banks regarding their governance framework and control functions, not NBFCs.",
+   "why": "This circular applies exclusively to payments banks, setting governance rules for their control functions and risk management.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "a2abd83a43caf5ad",
+  "text_hash": "615c90a5b9987353",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13798": {
   "llm": {
    "score": 0,
    "tags": [
-    "other"
+    "nbfc_prudential"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to Local Area Banks and contains no binding obligations for retail NBFCs.",
+   "why": "This circular applies exclusively to Local Area Banks and does not bind NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash-lite",
   "prompt_version": "score-v1",
-  "text_hash": "992b4aced928f551",
+  "text_hash": "c3124d63052d37c1",
   "text_source": "page",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-27T08:55:22.973Z"
  },
  "13799": {
   "llm": {
