@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-27T04:50:51.034Z",
+ "generatedAt": "2026-12-27T08:41:31.869Z",
  "labelledBy": "Copied from the backtest and holdout answer keys (proposed by Claude on 26 Dec 2026). Lakhshya to confirm.",
  "threshold": 60,
  "scorer": {
   "provider": "gemini",
   "label": "Gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "batch": 1,
   "calls": 16
  },
@@ -26,16 +26,15 @@
   "falseAlarms": []
  },
  "ai": {
-  "tp": 8,
-  "fn": 3,
+  "tp": 9,
+  "fn": 2,
   "fp": 0,
   "tn": 5,
   "total": 16,
-  "recall": 72.7,
+  "recall": 81.8,
   "precision": 100,
-  "accuracy": 81.3,
+  "accuracy": 87.5,
   "missed": [
-   13294,
    12893,
    12865
   ],
@@ -65,12 +64,12 @@
    "ai": {
     "runs": [
      {
-      "score": 100,
-      "confidence": 1,
-      "final": 100,
+      "score": 95,
+      "confidence": 0.98,
+      "final": 95,
       "band": "act",
       "adjust": [],
-      "why": "RBI issued comprehensive binding directions for NBFCs on recovery agents, conduct, and technology-based device locking mechanisms."
+      "why": "RBI issued updated mandatory directions for NBFCs governing loan recovery conduct, call recording rules, device-locking mechanisms, and recovery agency engagement."
      }
     ]
    }
@@ -93,14 +92,17 @@
    "ai": {
     "runs": [
      {
-      "score": 50,
+      "score": 92,
       "confidence": 0.95,
-      "final": 50,
-      "band": "look",
+      "final": 92,
+      "band": "act",
       "adjust": [],
-      "why": "The circular outlines Expected Credit Loss provisioning and disclosure rules for loan portfolios covered by Default Loss Guarantee arrangements."
+      "why": "RBI permits NBFCs to factor Default Loss Guarantee coverage into Expected Credit Loss provisioning for digital lending and co-lending portfolios."
      }
     ]
+   },
+   "disagreement": {
+    "right": "ai"
    }
   },
   {
@@ -121,14 +123,14 @@
    "ai": {
     "runs": [
      {
-      "score": 45,
+      "score": 50,
       "confidence": 0.95,
       "final": 60,
       "band": "act",
       "adjust": [
        "hard_rule_floor"
       ],
-      "why": "The circular clarifies CKYCR record-reverification responsibilities for NBFCs downloading customer KYC data, falling under medium-priority KYC rules."
+      "why": "The RBI clarified that NBFCs downloading CKYCR records need not re-verify customer identity or address if uploaded by another regulated entity."
      }
     ]
    }
@@ -151,12 +153,12 @@
    "ai": {
     "runs": [
      {
-      "score": 90,
-      "confidence": 1,
-      "final": 90,
+      "score": 95,
+      "confidence": 0.95,
+      "final": 95,
       "band": "act",
       "adjust": [],
-      "why": "This comprehensive master direction consolidates core regulatory requirements for NBFCs spanning digital lending, collections, gold loans, project finance, and microfinance."
+      "why": "RBI issues consolidated Master Directions governing NBFC credit facilities, setting binding rules on digital lending, LSPs, default loss guarantees, and recovery agents."
      }
     ]
    }
@@ -179,14 +181,14 @@
    "ai": {
     "runs": [
      {
-      "score": 30,
-      "confidence": 1,
+      "score": 55,
+      "confidence": 0.95,
       "final": 60,
       "band": "act",
       "adjust": [
        "hard_rule_floor"
       ],
-      "why": "This master direction outlines updated KYC and AML compliance obligations for NBFCs."
+      "why": "The circular updates Master Directions on KYC and AML rules specifically applicable to NBFCs across all layers."
      }
     ]
    }
@@ -209,12 +211,12 @@
    "ai": {
     "runs": [
      {
-      "score": 85,
+      "score": 75,
       "confidence": 0.95,
-      "final": 85,
+      "final": 75,
       "band": "act",
       "adjust": [],
-      "why": "The circular amends instructions on resetting floating interest rates for personal loans, making the option to switch to fixed rates discretionary for NBFCs."
+      "why": "RBI makes offering a fixed-rate switch option optional for regulated entities during floating interest rate resets on personal loans."
      }
     ]
    }
@@ -237,12 +239,12 @@
    "ai": {
     "runs": [
      {
-      "score": 45,
+      "score": 55,
       "confidence": 0.95,
-      "final": 45,
+      "final": 55,
       "band": "look",
       "adjust": [],
-      "why": "The RBI amended KYC master directions to clarify rules regarding rejections, persons with disabilities, and occasional transactions, impacting NBFC compliance."
+      "why": "RBI has amended KYC Directions to explicitly include Aadhaar face authentication, require recording rejection reasons, and ensure liveness checks accommodate persons with disabilities."
      }
     ]
    }
@@ -265,12 +267,12 @@
    "ai": {
     "runs": [
      {
-      "score": 45,
+      "score": 50,
       "confidence": 0.95,
-      "final": 45,
+      "final": 50,
       "band": "look",
       "adjust": [],
-      "why": "This circular details revised instructions on periodic KYC updation and customer onboarding for all regulated entities including NBFCs."
+      "why": "RBI clarifies simplified procedures for customer onboarding and periodic KYC updation using CKYCR, e-KYC, V-CIP, and self-declarations for all regulated entities."
      }
     ]
    }
@@ -293,12 +295,12 @@
    "ai": {
     "runs": [
      {
-      "score": 85,
-      "confidence": 1,
-      "final": 85,
+      "score": 75,
+      "confidence": 0.95,
+      "final": 75,
       "band": "act",
       "adjust": [],
-      "why": "RBI extended the implementation timeline for penal charges in loan accounts guidelines to April 1, 2024."
+      "why": "RBI has extended the implementation deadline for penal charges instructions in loan accounts to April 1, 2024."
      }
     ]
    }
@@ -321,12 +323,12 @@
    "ai": {
     "runs": [
      {
-      "score": 65,
+      "score": 95,
       "confidence": 0.95,
-      "final": 65,
+      "final": 95,
       "band": "act",
       "adjust": [],
-      "why": "The circular mandates NBFCs using digital lending platforms to strictly follow Fair Practices Code and outsourcing guidelines, though now repealed."
+      "why": "This circular introduces binding digital lending and outsourcing compliance requirements for NBFCs partnering with digital platforms to source or collect loans."
      }
     ]
    }
@@ -349,12 +351,12 @@
    "ai": {
     "runs": [
      {
-      "score": 95,
-      "confidence": 1,
-      "final": 95,
+      "score": 75,
+      "confidence": 0.95,
+      "final": 75,
       "band": "act",
       "adjust": [],
-      "why": "This master circular outlines comprehensive binding guidelines on fair practices, loan transparency, interest rates, and recovery agents for NBFCs."
+      "why": "This Master Circular consolidates RBI's Fair Practices Code guidelines for NBFCs, covering loan terms disclosure, recovery practices, interest rates, and grievance redressal."
      }
     ]
    }
@@ -377,12 +379,12 @@
    "ai": {
     "runs": [
      {
-      "score": 10,
+      "score": 5,
       "confidence": 0.95,
-      "final": 10,
-      "band": "low",
+      "final": 5,
+      "band": "none",
       "adjust": [],
-      "why": "This consolidated master direction applies to payment system providers and banks, mentioning credit card issuing NBFCs only for specific fraud reporting."
+      "why": "This circular consolidates payment system directions for payment system operators and banks, which do not apply to retail lending NBFCs."
      }
     ]
    }
@@ -405,12 +407,12 @@
    "ai": {
     "runs": [
      {
-      "score": 30,
+      "score": 25,
       "confidence": 0.95,
-      "final": 30,
-      "band": "look",
+      "final": 25,
+      "band": "low",
       "adjust": [],
-      "why": "This circular sets out voluntary guidance on artificial intelligence for regulated entities, functioning as a medium-priority governance and technology framework."
+      "why": "RBI has issued voluntary guidance on the responsible adoption of artificial intelligence for financial sector entities including NBFCs."
      }
     ]
    }
@@ -433,12 +435,12 @@
    "ai": {
     "runs": [
      {
-      "score": 30,
-      "confidence": 0.95,
-      "final": 30,
+      "score": 40,
+      "confidence": 0.9,
+      "final": 40,
       "band": "look",
       "adjust": [],
-      "why": "Consolidates rules on digital payment turnaround times, dispute resolution and customer compensation for non-banks using payment rails."
+      "why": "Consolidates directions on customer protection in digital payments, including TATs, compensation, and ODR systems for failed transactions on NACH and UPI."
      }
     ]
    }
@@ -462,11 +464,11 @@
     "runs": [
      {
       "score": 0,
-      "confidence": 1,
+      "confidence": 0.95,
       "final": 0,
       "band": "none",
       "adjust": [],
-      "why": "This master direction on card-based transactions applies only to authorised payment system providers and participants, excluding NBFCs that do not issue cards."
+      "why": "This circular consolidates RBI directions for card-based payment transactions and tokenisation, which do not apply to an NBFC that does not issue cards."
      }
     ]
    }
@@ -489,12 +491,12 @@
    "ai": {
     "runs": [
      {
-      "score": 45,
+      "score": 50,
       "confidence": 0.95,
-      "final": 45,
+      "final": 50,
       "band": "look",
       "adjust": [],
-      "why": "RBI issued amended directions on credit risk management and lending to related parties for NBFCs."
+      "why": "RBI introduces mandatory frameworks, board policy requirements, and materiality thresholds for NBFCs lending to related parties effective April 1, 2026."
      }
     ]
    }
