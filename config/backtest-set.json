@@ -13,7 +13,7 @@
     { "id": 12942, "label": "act", "expect": "Responsible Business Conduct", "why": "NBFC conduct rules: fair practices, recovery, grievance handling" },
     { "id": 12866, "label": "act", "expect": "Know Your Customer", "why": "KYC amendment that binds NBFCs and changes onboarding steps" },
 
-    { "id": 13808, "label": "not", "expect": "Payment Systems", "why": "Binds payment system operators, not lenders" },
+    { "id": 13808, "label": "not", "expect": "Payment Systems", "why": "Payment systems rules: the profile runs no payment system (decided 27 Dec 2026)" },
     { "id": 13806, "label": "not", "expect": "Operational Governance", "why": "Payment system operators' governance" },
     { "id": 13805, "label": "not", "expect": "Asset Reconstruction", "why": "Binds asset reconstruction companies only" },
     { "id": 13802, "label": "not", "expect": "Rural Co-operative Banks", "why": "Co-operative bank governance" },

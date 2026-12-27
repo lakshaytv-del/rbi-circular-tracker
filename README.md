@@ -33,7 +33,7 @@ The provider is a config choice in `config/radar.json`: `gemini` (free, the defa
 
 ## Backtest: does the scoring work?
 
-A quiet month shows no Action items, so the proof is a backtest on 30 past circulars with a known answer: 10 that this NBFC profile must act on (digital lending, default loss guarantee, recovery agents, penal charges, floating-rate resets, Key Facts Statement, co-lending, pre-payment charges, NBFC conduct rules, a KYC amendment) and 20 it need not (bank-only, payment operators, FEMA, money markets, sanctions-list refreshes, and a bank-only KYC amendment). The answer key is `config/backtest-set.json`. **The labels were proposed by Claude from the profile and rubric, and still need a human check.**
+A quiet month shows no Action items, so the proof is a backtest on 30 past circulars with a known answer: 10 that this NBFC profile must act on (digital lending, default loss guarantee, recovery agents, penal charges, floating-rate resets, Key Facts Statement, co-lending, pre-payment charges, NBFC conduct rules, a KYC amendment) and 20 it need not (bank-only, payment operators, FEMA, money markets, sanctions-list refreshes, and a bank-only KYC amendment). The answer key is `config/backtest-set.json`. **The labels were proposed by Claude from the profile and rubric, and still need a human check.** One profile decision settles the payment circulars Gemini flagged: the lender issues no cards and runs no payment system, and uses NACH and UPI only to collect EMIs and disburse loans (decided 27 Dec 2026, now in `config/profile.md`), so card and payment-system directions are not Action.
 
 Targets from the build spec: **recall 100%** (every must-act circular reaches Action) and **precision 80% or more** (Action items that are right).
 
