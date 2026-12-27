@@ -1,0 +1,505 @@
+{
+ "generatedAt": "2026-12-27T08:41:31.869Z",
+ "labelledBy": "Copied from the backtest and holdout answer keys (proposed by Claude on 26 Dec 2026). Lakhshya to confirm.",
+ "threshold": 60,
+ "scorer": {
+  "provider": "gemini",
+  "label": "Gemini",
+  "model": "gemini-3.5-flash",
+  "batch": 1,
+  "calls": 16
+ },
+ "rules": {
+  "tp": 8,
+  "fn": 3,
+  "fp": 0,
+  "tn": 5,
+  "total": 16,
+  "recall": 72.7,
+  "precision": 100,
+  "accuracy": 81.3,
+  "missed": [
+   13294,
+   12893,
+   12865
+  ],
+  "falseAlarms": []
+ },
+ "ai": {
+  "tp": 9,
+  "fn": 2,
+  "fp": 0,
+  "tn": 5,
+  "total": 16,
+  "recall": 81.8,
+  "precision": 100,
+  "accuracy": 87.5,
+  "missed": [
+   12893,
+   12865
+  ],
+  "falseAlarms": [],
+  "runs": 1,
+  "complete": true,
+  "consistency": null
+ },
+ "quotaHit": false,
+ "missing": [],
+ "items": [
+  {
+   "id": 13672,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies - Responsible Business Conduct) Third Amendment Directions, 2026",
+   "label": "act",
+   "why": "NBFC rules on recovery agents and recovery conduct",
+   "textFrom": "page",
+   "rules": {
+    "score": 72,
+    "final": 72,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 0.98,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI issued updated mandatory directions for NBFCs governing loan recovery conduct, call recording rules, device-locking mechanisms, and recovery agency engagement."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13294,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Income Recognition, Asset Classification and Provisioning) Amendment Directions, 2026",
+   "label": "act",
+   "why": "Changes how NBFCs treat default loss guarantee in digital lending",
+   "textFrom": "page",
+   "rules": {
+    "score": 39,
+    "final": 39,
+    "band": "look",
+    "hardRule": false,
+    "topic": "nbfc_prudential",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 92,
+      "confidence": 0.95,
+      "final": 92,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI permits NBFCs to factor Default Loss Guarantee coverage into Expected Credit Loss provisioning for digital lending and co-lending portfolios."
+     }
+    ]
+   },
+   "disagreement": {
+    "right": "ai"
+   }
+  },
+  {
+   "id": 13236,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Know Your Customer) Amendment Directions, 2025",
+   "label": "act",
+   "why": "KYC amendment for NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 65,
+    "final": 65,
+    "band": "act",
+    "hardRule": true,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 50,
+      "confidence": 0.95,
+      "final": 60,
+      "band": "act",
+      "adjust": [
+       "hard_rule_floor"
+      ],
+      "why": "The RBI clarified that NBFCs downloading CKYCR records need not re-verify customer identity or address if uploaded by another regulated entity."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12957,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Credit Facilities) Directions, 2025 (updated as on July 15, 2026)",
+   "label": "act",
+   "why": "NBFC credit rules, with a chapter on digital lending",
+   "textFrom": "page",
+   "rules": {
+    "score": 96,
+    "final": 96,
+    "band": "act",
+    "hardRule": false,
+    "topic": "digital_lending",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 0.95,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI issues consolidated Master Directions governing NBFC credit facilities, setting binding rules on digital lending, LSPs, default loss guarantees, and recovery agents."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12943,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Know Your Customer) Directions, 2025 (Updated as on December 29, 2025)",
+   "label": "act",
+   "why": "KYC Directions for NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 80,
+    "final": 80,
+    "band": "act",
+    "hardRule": true,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 55,
+      "confidence": 0.95,
+      "final": 60,
+      "band": "act",
+      "adjust": [
+       "hard_rule_floor"
+      ],
+      "why": "The circular updates Master Directions on KYC and AML rules specifically applicable to NBFCs across all layers."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12902,
+   "title": "Reserve Bank of India (Interest Rate on Advances) (Amendment Directions), 2025",
+   "label": "act",
+   "why": "Floating-rate reset and interest rules, for banks and NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 72,
+    "final": 72,
+    "band": "act",
+    "hardRule": false,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 75,
+      "confidence": 0.95,
+      "final": 75,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI makes offering a fixed-rate switch option optional for regulated entities during floating interest rate resets on personal loans."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12893,
+   "title": "Reserve Bank of India (Know Your Customer (KYC)) (2nd Amendment) Directions, 2025",
+   "label": "act",
+   "why": "KYC amendment for all regulated entities, NBFCs included",
+   "textFrom": "page",
+   "rules": {
+    "score": 7,
+    "final": 7,
+    "band": "none",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 55,
+      "confidence": 0.95,
+      "final": 55,
+      "band": "look",
+      "adjust": [],
+      "why": "RBI has amended KYC Directions to explicitly include Aadhaar face authentication, require recording rejection reasons, and ensure liveness checks accommodate persons with disabilities."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12865,
+   "title": "Updation/ Periodic Updation of KYC – Revised Instructions",
+   "label": "act",
+   "why": "KYC updation duties for all regulated entities",
+   "textFrom": "page",
+   "rules": {
+    "score": 50,
+    "final": 50,
+    "band": "look",
+    "hardRule": false,
+    "topic": "kyc_aml",
+    "gate": 1,
+    "gateSource": "body_duty"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 50,
+      "confidence": 0.95,
+      "final": 50,
+      "band": "look",
+      "adjust": [],
+      "why": "RBI clarifies simplified procedures for customer onboarding and periodic KYC updation using CKYCR, e-KYC, V-CIP, and self-declarations for all regulated entities."
+     }
+    ]
+   }
+  },
+  {
+   "id": 12585,
+   "title": "Fair Lending Practice - Penal Charges in Loan Accounts: Extension of Timeline for Implementation of Instructions",
+   "label": "act",
+   "why": "New deadline for penal charges rules on NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 55,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 75,
+      "confidence": 0.95,
+      "final": 75,
+      "band": "act",
+      "adjust": [],
+      "why": "RBI has extended the implementation deadline for penal charges instructions in loan accounts to April 1, 2024."
+     }
+    ]
+   }
+  },
+  {
+   "id": 11920,
+   "title": "Loans Sourced by Banks and NBFCs over Digital Lending Platforms: Adherence to Fair Practices Code and Outsourcing Guidelines",
+   "label": "act",
+   "why": "Fair practices for loans sourced over digital lending platforms (since repealed)",
+   "textFrom": "page",
+   "rules": {
+    "score": 60,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "digital_lending",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 95,
+      "confidence": 0.95,
+      "final": 95,
+      "band": "act",
+      "adjust": [],
+      "why": "This circular introduces binding digital lending and outsourcing compliance requirements for NBFCs partnering with digital platforms to source or collect loans."
+     }
+    ]
+   }
+  },
+  {
+   "id": 9823,
+   "title": "Master Circular - Fair Practices Code",
+   "label": "act",
+   "why": "Fair Practices Code for NBFCs",
+   "textFrom": "page",
+   "rules": {
+    "score": 55,
+    "final": 60,
+    "band": "act",
+    "hardRule": true,
+    "topic": "fair_practices",
+    "gate": 1,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 75,
+      "confidence": 0.95,
+      "final": 75,
+      "band": "act",
+      "adjust": [],
+      "why": "This Master Circular consolidates RBI's Fair Practices Code guidelines for NBFCs, covering loan terms disclosure, recovery practices, interest rates, and grievance redressal."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13808,
+   "title": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026",
+   "label": "not",
+   "why": "Payment systems rules: the profile runs no payment system (decided 27 Dec 2026)",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 5,
+      "confidence": 0.95,
+      "final": 5,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular consolidates payment system directions for payment system operators and banks, which do not apply to retail lending NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13782,
+   "title": "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
+   "label": "not",
+   "why": "AI guidance for all regulated entities: binds NBFCs, but on a low-priority topic, so attention rather than action",
+   "textFrom": "page",
+   "rules": {
+    "score": 35,
+    "final": 35,
+    "band": "look",
+    "hardRule": false,
+    "topic": "ai_governance",
+    "gate": 1,
+    "gateSource": "sector_title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 25,
+      "confidence": 0.95,
+      "final": 25,
+      "band": "low",
+      "adjust": [],
+      "why": "RBI has issued voluntary guidance on the responsible adoption of artificial intelligence for financial sector entities including NBFCs."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13807,
+   "title": "Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026",
+   "label": "not",
+   "why": "Binds payment system providers and participants; the profile issues no cards and runs no payments, it only uses rails to collect EMIs and disburse loans (decided 27 Dec 2026)",
+   "textFrom": "page",
+   "rules": {
+    "score": 2,
+    "final": 2,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.1,
+    "gateSource": "default"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 40,
+      "confidence": 0.9,
+      "final": 40,
+      "band": "look",
+      "adjust": [],
+      "why": "Consolidates directions on customer protection in digital payments, including TATs, compensation, and ODR systems for failed transactions on NACH and UPI."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13760,
+   "title": "Reserve Bank of India (Digital Payments – Card-based transaction) Directions, 2026",
+   "label": "not",
+   "why": "Card transaction rules; the profile issues no cards (decided 27 Dec 2026)",
+   "textFrom": "page",
+   "rules": {
+    "score": 5,
+    "final": 5,
+    "band": "none",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 0.3,
+    "gateSource": "addressee"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 0,
+      "confidence": 0.95,
+      "final": 0,
+      "band": "none",
+      "adjust": [],
+      "why": "This circular consolidates RBI directions for card-based payment transactions and tokenisation, which do not apply to an NBFC that does not issue cards."
+     }
+    ]
+   }
+  },
+  {
+   "id": 13255,
+   "title": "Reserve Bank of India (Non-Banking Financial Companies – Credit Risk Management) – Amendment Directions, 2026",
+   "label": "not",
+   "why": "NBFC credit risk management: prudential, low priority",
+   "textFrom": "page",
+   "rules": {
+    "score": 13,
+    "final": 13,
+    "band": "low",
+    "hardRule": false,
+    "topic": "other",
+    "gate": 1,
+    "gateSource": "title"
+   },
+   "ai": {
+    "runs": [
+     {
+      "score": 50,
+      "confidence": 0.95,
+      "final": 50,
+      "band": "look",
+      "adjust": [],
+      "why": "RBI introduces mandatory frameworks, board policy requirements, and materiality thresholds for NBFCs lending to related parties effective April 1, 2026."
+     }
+    ]
+   }
+  }
+ ]
+}

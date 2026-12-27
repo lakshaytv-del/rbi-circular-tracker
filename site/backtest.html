@@ -18,7 +18,7 @@ footer{color:#666;font-size:13px;margin-top:24px}
 <p><a href="index.html">← Back to the tracker</a></p>
 <h1>Does the scoring work? A backtest on 30 past circulars</h1>
 <p class="lede">Ten past RBI circulars that an NBFC lender must act on, and twenty it need not, each scored the way the daily radar scores. Recall counts the must-act circulars that reached Action; precision counts the Action items that were right. Recall comes first: one missed digital lending or recovery agent direction costs more than an extra line in an email.</p>
-<div class="cards"><div class="card"><h2>Fixed rules</h2><p class="big">100% <span>recall</span></p><p class="big">100% <span>precision</span></p><p>10 of 10 must-alert circulars caught; 0 false alarms among 20. What the radar uses with no AI key.</p><p class="ok">Meets the targets (recall 100%, precision 80%+)</p></div><div class="card"><h2>Gemini with rules as floor</h2><p class="big">100% <span>recall</span></p><p class="big">83.3% <span>precision</span></p><p>10 of 10 must-alert circulars caught; 2 false alarms among 20. Same band in all 3 runs for 30 of 30.</p><p class="ok">Meets the targets (recall 100%, precision 80%+)</p></div></div>
+<div class="cards"><div class="card"><h2>Fixed rules</h2><p class="big">100% <span>recall</span></p><p class="big">100% <span>precision</span></p><p>10 of 10 must-alert circulars caught; 0 false alarms among 20. What the radar uses with no AI key.</p><p class="ok">Meets the targets (recall 100%, precision 80%+)</p></div><div class="card"><h2>Gemini (gemini-3.5-flash-lite) with rules as floor</h2><p class="big">100% <span>recall</span></p><p class="big">83.3% <span>precision</span></p><p>10 of 10 must-alert circulars caught; 2 false alarms among 20. Same band in all 3 runs for 30 of 30.</p><p class="ok">Meets the targets (recall 100%, precision 80%+)</p></div></div>
 <table><thead><tr><th>Id</th><th>Circular</th><th>Answer key</th><th>Rules</th><th>Gemini</th></tr></thead><tbody>
 <tr><td><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848&amp;Mode=0" target="_blank" rel="noopener">12848</a></td><td>Reserve Bank of India (Digital Lending) Directions, 2025<small>Digital Lending Directions 2025: the core rulebook for app-based lending by NBFCs</small></td><td>Action</td><td class="">96 Action<small>hard rule</small></td><td class="">100 Action<small>The circular issues comprehensive master directions on digital lending, default loss guarantee frameworks, and recovery agent conduct binding on NBFCs.</small></td></tr>
 <tr><td><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12514&amp;Mode=0" target="_blank" rel="noopener">12514</a></td><td>Guidelines on Default Loss Guarantee (DLG) in Digital Lending<small>Default loss guarantee (FLDG) rules for digital lending partnerships</small></td><td>Action</td><td class="">60 Action<small>hard rule</small></td><td class="">95 Action<small>The RBI issued comprehensive guidelines permitting and regulating Default Loss Guarantee arrangements in digital lending for NBFCs and banks.</small></td></tr>
@@ -50,6 +50,26 @@ footer{color:#666;font-size:13px;margin-top:24px}
 <tr><td><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13761&amp;Mode=0" target="_blank" rel="noopener">13761</a></td><td>Reserve Bank of India (Cash Withdrawal Transactions through Automated Teller Machines and Point of Sale Terminals) Directions, 2026<small>Bank ATM withdrawals</small></td><td>Not Action</td><td class="">12 Indirect</td><td class="">0 None<small>This circular consolidates directions on ATM and PoS cash withdrawals for banks and payment system providers, not NBFCs.</small></td></tr>
 <tr><td><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13758&amp;Mode=0" target="_blank" rel="noopener">13758</a></td><td>Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da&#39;esh) &amp; Al-Qaida Sanctions List: Amendment of 01 Entry<small>Sanctions-list refresh: addressed to NBFCs too, but the profile puts list updates out of scope</small></td><td>Not Action</td><td class="">35 Attention</td><td class="">0 None<small>This circular details sanctions-list updates which are explicitly excluded from the profile&#39;s KYC and AML rules scope.</small></td></tr>
 <tr><td><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13757&amp;Mode=0" target="_blank" rel="noopener">13757</a></td><td>Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da&#39;esh) &amp; Al-Qaida Sanctions List: Amendment of 81 entries<small>Sanctions-list refresh, as above</small></td><td>Not Action</td><td class="">35 Attention</td><td class="">25 Indirect<small>This circular notifies updates to the UNSC sanctions list for terrorist financing, which falls under the out-of-scope profile topic for sanctions refreshes.</small></td></tr>
+</tbody></table>
+<p class="lede">The 11 must-act circulars of the holdout and the 5 must-not circulars Flash-Lite raised as false alarms on 26 Dec, scored once by each model, one call per circular, with the profile as decided on 27 Dec (no cards or payments). Only circulars where a model is wrong or the two disagree get a row.</p><h2>Flash-Lite against Flash on the 16 circulars that decide it (27 Dec 2026)</h2>
+<table><thead><tr><th>Id</th><th>Circular</th><th>Answer key</th><th>Gemini 3.5 Flash-Lite</th><th>Gemini 3.5 Flash</th></tr></thead><tbody>
+<tr><td></td><td>All 16</td><td></td><td>8 of 11 caught; 0 false alarms</td><td>9 of 11 caught; 0 false alarms</td></tr>
+
+<tr><td><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13294&amp;Mode=0" target="_blank" rel="noopener">13294</a></td><td>Reserve Bank of India (Non-Banking Financial Companies – Income Recognition, Asset Classification and Provisioning) Amendment Directions, 2026<small>Changes how NBFCs treat default loss guarantee in digital lending</small></td><td>Action</td><td class="wrong">50 Attention</td><td class="">92 Action</td></tr>
+
+
+
+
+<tr><td><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12893&amp;Mode=0" target="_blank" rel="noopener">12893</a></td><td>Reserve Bank of India (Know Your Customer (KYC)) (2nd Amendment) Directions, 2025<small>KYC amendment for all regulated entities, NBFCs included</small></td><td>Action</td><td class="wrong">45 Attention</td><td class="wrong">55 Attention</td></tr>
+<tr><td><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12865&amp;Mode=0" target="_blank" rel="noopener">12865</a></td><td>Updation/ Periodic Updation of KYC – Revised Instructions<small>KYC updation duties for all regulated entities</small></td><td>Action</td><td class="wrong">45 Attention</td><td class="wrong">50 Attention</td></tr>
+
+
+
+
+
+
+
+
 </tbody></table>
 <footer><p>Answer key: Proposed by Claude on 26 Dec 2026 from the profile and rubric. Lakhshya to confirm or change each label. Run 2026-12-26. Red cells are on the wrong side of Action. Read the circular before acting on any label.</p></footer>
 </main></body></html>

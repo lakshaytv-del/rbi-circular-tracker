@@ -3,12 +3,12 @@
   "providers": {
     "gemini": {
       "label": "Gemini",
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash",
       "keyEnv": "GEMINI_API_KEY",
       "keyEnvAlso": ["GEMINI_API_RBI"],
       "secondsBetweenCalls": 5,
       "batchSecondsBetweenCalls": 20,
-      "note": "Free tier: no card needed, about 500 requests a day for this model (Dec 2026). Free-tier prompts may be used by Google to improve its products; the radar sends only public RBI circulars and the profile in config/."
+      "note": "Free tier: no card needed. Flash has a much lower free daily request limit than Flash-Lite (a 26 Dec 2026 backtest stopped after 13 calls); when it runs out, the rest of that day's circulars keep their rule scores and are scored on a later day. Free-tier prompts may be used by Google to improve its products; the radar sends only public RBI circulars and the profile in config/."
     },
     "anthropic": {
       "label": "Claude",
