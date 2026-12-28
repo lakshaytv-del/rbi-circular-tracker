@@ -203,11 +203,38 @@ export function markdownTable(res) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /** A standalone page with the results, next to the tracker on GitHub Pages and Vercel. */
-export function backtestPage(res) {
+/**
+ * A side-by-side of model runs on one answer-key set (the 16 focus circulars), shown under the
+ * main table. Each run is a saved results file; only circulars where a run lands on the wrong
+ * side of Action, or where the runs disagree, get a row.
+ */
+export function compareSection(title, runs) {
+  if (!runs.length) return '';
+  const side = (o) => o.ai?.runs?.[0]?.band ?? o.rules.band;
+  const head = runs.map((r) => `<th>${esc(r.name)}</th>`).join('');
+  const sums = runs.map((r) => `<td>${r.res.ai.tp} of ${r.res.ai.tp + r.res.ai.fn} caught; ${r.res.ai.fp} false alarm${r.res.ai.fp === 1 ? '' : 's'}</td>`).join('');
+  const ids = runs[0].res.items.map((o) => o.id);
+  const rows = ids.map((id) => {
+    const per = runs.map((r) => r.res.items.find((o) => o.id === id));
+    const first = per[0];
+    const wrong = per.map((o) => (side(o) === 'act') !== (o.label === 'act'));
+    const differ = new Set(per.map((o) => side(o) === 'act')).size > 1;
+    if (!differ && !wrong.some(Boolean)) return '';
+    const cells = per.map((o, i) => `<td class="${wrong[i] ? 'wrong' : ''}">${esc(o.ai?.runs?.[0]?.final ?? o.rules.final)} ${esc(BAND[side(o)])}</td>`).join('');
+    return `<tr><td><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=${id}&amp;Mode=0" target="_blank" rel="noopener">${id}</a></td><td>${esc(first.title)}<small>${esc(first.why)}</small></td><td>${first.label === 'act' ? 'Action' : 'Not Action'}</td>${cells}</tr>`;
+  }).join('\n');
+  return `<h2>${esc(title)}</h2>
+<table><thead><tr><th>Id</th><th>Circular</th><th>Answer key</th>${head}</tr></thead><tbody>
+<tr><td></td><td>All ${ids.length}</td><td></td>${sums}</tr>
+${rows}
+</tbody></table>`;
+}
+
+export function backtestPage(res, extra = '') {
   const ai = Boolean(res.ai);
   const card = (name, m, note) => `<div class="card"><h2>${esc(name)}</h2><p class="big">${fmt(m.recall)} <span>recall</span></p><p class="big">${fmt(m.precision)} <span>precision</span></p><p>${m.tp} of ${m.tp + m.fn} must-alert circulars caught; ${m.fp} false alarm${m.fp === 1 ? '' : 's'} among ${m.fp + m.tn}.${note ? ` ${esc(note)}` : ''}</p><p class="${meetsTargets(m) ? 'ok' : 'no'}">${meetsTargets(m) ? 'Meets the targets' : 'Below the targets'} (recall 100%, precision 80%+)</p></div>`;
   const cards = [card('Fixed rules', res.rules, 'What the radar uses with no AI key.')];
-  if (ai) cards.push(card(`${res.scorer.label} with rules as floor`, res.ai, res.ai.consistency ? `Same band in all ${res.ai.runs} runs for ${res.ai.consistency.sameBand} of ${res.ai.consistency.of}.` : ''));
+  if (ai) cards.push(card(`${res.scorer.label}${res.scorer.model ? ` (${res.scorer.model})` : ''} with rules as floor`, res.ai, res.ai.consistency ? `Same band in all ${res.ai.runs} runs for ${res.ai.consistency.sameBand} of ${res.ai.consistency.of}.` : ''));
   else cards.push('<div class="card muted"><h2>AI model</h2><p>Not run yet: no API key was set when this backtest ran. The page fills in after the Backtest workflow runs with the Gemini key.</p></div>');
   const rows = res.items.map((o) => {
     const wrong = (band) => (band === 'act') !== (o.label === 'act');
@@ -239,15 +266,26 @@ footer{color:#666;font-size:13px;margin-top:24px}
 <table><thead><tr><th>Id</th><th>Circular</th><th>Answer key</th><th>Rules</th>${ai ? `<th>${esc(res.scorer.label)}</th>` : ''}</tr></thead><tbody>
 ${rows}
 </tbody></table>
+${extra}
 <footer><p>Answer key: ${esc(res.labelledBy)} Run ${esc(res.generatedAt.slice(0, 10))}. Red cells are on the wrong side of Action. Read the circular before acting on any label.</p></footer>
 </main></body></html>
 `;
+}
+
+// The model comparison on the 16 focus circulars, from runs saved in data/runs/ (see config/model-compare.json).
+function pageFromSaved(res) {
+  const listPath = here('config/model-compare.json');
+  if (!existsSync(listPath)) return backtestPage(res);
+  const list = JSON.parse(readFileSync(listPath, 'utf8'));
+  const runs = list.runs.filter((r) => existsSync(here(r.file))).map((r) => ({ name: r.name, res: JSON.parse(readFileSync(here(r.file), 'utf8')) }));
+  return backtestPage(res, `<p class="lede">${esc(list.note)}</p>` + compareSection(list.title, runs));
 }
 
 async function main() {
   const args = process.argv.slice(2);
   // The README table comes from the last saved results, so printing it calls no model.
   if (args.includes('--markdown')) { console.log(markdownTable(JSON.parse(readFileSync(here(`data/${setName(args)}-results.json`), 'utf8')))); return; }
+  if (args.includes('--page')) { writeFileSync(here('site/backtest.html'), pageFromSaved(JSON.parse(readFileSync(here('data/backtest-results.json'), 'utf8')))); return; }
   const runs = Math.max(1, Number(args[args.indexOf('--runs') + 1]) || 1);
   const name = setName(args);
   const set = JSON.parse(readFileSync(here(`config/${name}-set.json`), 'utf8'));
@@ -260,7 +298,7 @@ async function main() {
   mkdirSync(here('site/'), { recursive: true });
   writeFileSync(here(`data/${name}-results.json`), JSON.stringify(res, null, 1));
   // The page shows the main answer key; other sets (the holdout) only write their results file.
-  if (name === 'backtest') writeFileSync(here('site/backtest.html'), backtestPage(res));
+  if (name === 'backtest') writeFileSync(here('site/backtest.html'), pageFromSaved(res));
   console.log(summary(res));
 }
 

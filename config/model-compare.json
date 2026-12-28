@@ -1,0 +1,8 @@
+{
+ "title": "Flash-Lite against Flash on the 16 circulars that decide it (27 Dec 2026)",
+ "note": "The 11 must-act circulars of the holdout and the 5 must-not circulars Flash-Lite raised as false alarms on 26 Dec, scored once by each model, one call per circular, with the profile as decided on 27 Dec (no cards or payments). Only circulars where a model is wrong or the two disagree get a row.",
+ "runs": [
+  { "name": "Gemini 3.5 Flash-Lite", "file": "data/runs/focus-flash-lite-new-profile-2026-12-27.json" },
+  { "name": "Gemini 3.5 Flash", "file": "data/runs/focus-flash-new-profile-2026-12-27.json" }
+ ]
+}

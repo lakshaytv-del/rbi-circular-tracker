@@ -131,3 +131,17 @@ test('backtest with batching: both circulars in one call, results per circular',
   assert.equal(res.ai.recall, 100);
   assert.equal(res.ai.consistency.sameBand, 2);
 });
+
+test('model comparison: rows only where a model is wrong or the models disagree', async () => {
+  const { compareSection } = await import('./backtest.mjs');
+  const item = (id, label, band, final) => ({ id, label, title: `C${id}`, why: '', rules: { band: 'none', final: 0 }, ai: { runs: [{ band, final }] } });
+  const res = (items) => ({ items, ai: { tp: items.filter((o) => o.label === 'act' && o.ai.runs[0].band === 'act').length, fn: items.filter((o) => o.label === 'act' && o.ai.runs[0].band !== 'act').length, fp: items.filter((o) => o.label !== 'act' && o.ai.runs[0].band === 'act').length } });
+  const a = res([item(1, 'act', 'act', 90), item(2, 'act', 'look', 45), item(3, 'not', 'none', 0)]);
+  const b = res([item(1, 'act', 'act', 95), item(2, 'act', 'act', 92), item(3, 'not', 'none', 5)]);
+  const html = compareSection('Lite vs Flash', [{ name: 'Lite', res: a }, { name: 'Flash', res: b }]);
+  assert.match(html, /1 of 2 caught; 0 false alarms/);
+  assert.match(html, /2 of 2 caught; 0 false alarms/);
+  assert.match(html, /Id=2&amp;/);
+  assert.doesNotMatch(html, /Id=1&amp;|Id=3&amp;/);
+  assert.equal(compareSection('none', []), '');
+});

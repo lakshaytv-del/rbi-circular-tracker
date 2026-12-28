@@ -22,7 +22,7 @@ const DLD = 12848; // real Digital Lending Directions, 2025
 test('config: Gemini free tier by default; Claude or another model is a config change', async () => {
   const g = loadConfig({});
   assert.equal(g.provider, 'gemini');
-  assert.equal(g.model, 'gemini-3.5-flash-lite');
+  assert.equal(g.model, 'gemini-3.5-flash');
   assert.equal(g.keyEnv, 'GEMINI_API_KEY');
   const a = loadConfig({ RADAR_PROVIDER: 'anthropic' });
   assert.equal(a.model, 'claude-haiku-5-5');
@@ -82,7 +82,7 @@ test('a new prompt version or model rescores; the same circular read from its ow
   assert.ok(cachedScoreFits(cache[UAPA], fromPage, cfg), 'feed text vs page text: layout only');
   assert.ok(!cachedScoreFits(cache[UAPA], { ...item, bodyText: item.bodyText + ' Corrigendum.' }, cfg), 'RBI edited the text');
   assert.ok(!cachedScoreFits(cache[UAPA], item, { ...cfg, scorePrompt: 'prompts/score-v2.md' }));
-  assert.ok(!cachedScoreFits(cache[UAPA], item, { ...cfg, model: 'gemini-3.5-flash' }));
+  assert.ok(!cachedScoreFits(cache[UAPA], item, { ...cfg, model: 'gemini-3.5-flash-lite' }));
   assert.equal(textHash('a  b\n c'), textHash('a b c'));
 });
 
@@ -168,7 +168,7 @@ test('Gemini request: the model, the key in a header, a system instruction and a
   const g = fakeGemini([ok({ applies_to_nbfc: 'no', tags: ['kyc_aml'], score: 4, why: 'UN list refresh.', confidence: 0.9 })]);
   const r = await runLlmStep(one(UAPA), { client: g.client, cfg, cache: {} });
   const req = g.requests[0];
-  assert.match(req.url, /\/v1beta\/models\/gemini-3\.5-flash-lite:generateContent$/);
+  assert.match(req.url, /\/v1beta\/models\/gemini-3\.5-flash:generateContent$/);
   assert.equal(req.headers['x-goog-api-key'], 'test-key');
   assert.match(req.body.systemInstruction.parts[0].text, /NBFC/);
   assert.equal(req.body.generationConfig.responseMimeType, 'application/json');

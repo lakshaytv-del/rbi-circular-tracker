@@ -8,7 +8,7 @@ Every morning a GitHub Action reads RBI's notification feed and listing page, sc
 
 Two scores, kept side by side.
 
-**AI model (primary).** Each new circular is scored once by Google's Gemini 3.5 Flash-Lite, on its free tier, against an NBFC lending profile (`config/profile.md`) and a 0–100 rubric (`config/rubric.md`), using the prompts in `prompts/`. The model returns, as schema-checked JSON, whether the circular binds NBFCs, the profile topics it touches, a score, a one-line reason and its confidence. Action items also get an explainer: what changed, who it applies to, the effective date and actions by team, each tied to a paragraph number that must appear in the circular text, or the explainer is dropped.
+**AI model (primary).** Each new circular is scored once by Google's Gemini 3.5 Flash, on its free tier, against an NBFC lending profile (`config/profile.md`) and a 0–100 rubric (`config/rubric.md`), using the prompts in `prompts/`. The model returns, as schema-checked JSON, whether the circular binds NBFCs, the profile topics it touches, a score, a one-line reason and its confidence. Action items also get an explainer: what changed, who it applies to, the effective date and actions by team, each tied to a paragraph number that must appear in the circular text, or the explainer is dropped.
 
 **Fixed rules (floor and fallback).** Score = who it applies to × topic weight × type of change, all in `radar.mjs`:
 
@@ -57,7 +57,16 @@ What the first run showed, and what changed in `radar.mjs`:
 
 **Batching, 26 Dec 2026.** Scoring 10 circulars in one call cuts the 97 calls to 10 (`scoreBatchSize`, or the `batch` input of the Backtest workflow). On Flash-Lite the headline numbers held: recall 100% on the 30 and 73% on the holdout, precision 83% and 80%. But 5 of the 97 circulars landed on the other side of Action than when scored one at a time. One was a housing finance recovery circular scored 90, next to the NBFC recovery circular in the same call, which looks like one circular's text leaking into another's score. Scored one at a time, Flash-Lite gave the same band in all 3 runs. So batching stays off for the daily job, which scores only a few circulars a day anyway; it is there for backtests that would not otherwise fit in a free daily limit. Both runs are saved in `data/runs/`.
 
-Still missed on the holdout: two KYC instructions for all regulated entities whose title says "KYC" rather than "Know Your Customer" or that never say whom they bind (the scope sits in the parent Master Direction), and a change to how NBFCs treat default loss guarantees that sits under a prudential title. Fixing those by tuning on the holdout would spoil it as a test, so they are left for a larger model, or for a new holdout.
+**Flash against Flash-Lite, 27 Dec 2026.** Both models scored the same 16 circulars once, one call per circular, with the profile as decided on 27 Dec (no cards or payments): the holdout's 11 must-act circulars and the 5 must-not circulars Flash-Lite raised as false alarms on 26 Dec (`config/focus-set.json`).
+
+| Model, with the rules as floor | Must-act caught (of 11) | False alarms (of 5) |
+| --- | --- | --- |
+| Gemini 3.5 Flash-Lite | 8 | 0 |
+| Gemini 3.5 Flash | 9 | 0 |
+
+Flash also caught the default loss guarantee change (scored 92), which the rules and Flash-Lite miss. Both models still score the two KYC instructions 50 to 55, "for teams' attention". The new profile is what cleared Flash-Lite's false alarms: on 26 Dec, under the old profile, it raised 3 of these 5. Since Flash caught more with no more false alarms, daily scoring now uses Flash (`config/radar.json`). Flash has a much lower free daily limit than Flash-Lite, so on a busy day the oldest new circulars keep their rule scores until a later run. A model change also re-scores every circular in the tracker's window once, so the first day or two after the switch show more rule scores. Both runs are in `data/runs/` and on the [backtest page](https://lakshaytv-del.github.io/rbi-circular-tracker/backtest.html).
+
+Still missed on the holdout: two KYC instructions for all regulated entities whose title says "KYC" rather than "Know Your Customer" or that never say whom they bind (the scope sits in the parent Master Direction), and a change to how NBFCs treat default loss guarantees that sits under a prudential title. Fixing those by tuning on the holdout would spoil it as a test, so they were left for a larger model, or for a new holdout. Flash caught the default loss guarantee change; the two KYC instructions are still missed.
 
 This is why the model is the primary scorer and the rules are only a floor: the rules are precise but miss circulars that state their scope in unusual ways. The backtest is the gate for the model too: if it misses any must-act circular, scoring moves to a larger model (a config change, `RADAR_MODEL`).
 
