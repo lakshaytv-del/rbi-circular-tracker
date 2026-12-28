@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-27T08:58:49.465Z",
-  "today": "2026-12-27",
-  "cutoff": "2026-11-28",
+  "generatedAt": "2026-12-28T10:04:40.557Z",
+  "today": "2026-12-28",
+  "cutoff": "2026-11-29",
   "days": 30,
   "threshold": 60,
   "ai": {
     "provider": "gemini",
     "label": "Gemini",
-    "model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash",
     "on": true,
     "stats": {
-      "scored": 30,
-      "cached": 10,
+      "scored": 13,
+      "cached": 0,
       "explained": 0,
-      "failed": 0,
-      "skipped": 0,
-      "quotaHit": false,
-      "inputTokens": 149599,
-      "outputTokens": 2281
+      "failed": 1,
+      "skipped": 26,
+      "quotaHit": true,
+      "inputTokens": 68141,
+      "outputTokens": 9351
     }
   },
   "feedIds": [
@@ -32,7 +32,10 @@
     13800,
     13799
   ],
-  "log": [],
+  "log": [
+    "gemini: could not score 13797: Gemini HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "gemini: Gemini free daily quota used up: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h. No more calls this run; the rest use rules and are scored on a later run."
+  ],
   "circulars": [
     {
       "id": 13808,
@@ -52,108 +55,21 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.6,
-      "final": 65,
-      "band": "act",
+      "final": 15,
+      "band": "low",
       "scoredBy": "ai",
       "llm": {
-        "score": 65,
+        "score": 15,
         "tags": [
-          "digital_lending",
           "payments_mandates"
         ],
-        "applies_to_nbfc": "yes",
-        "why": "This master direction consolidates rules on payment systems, offline digital payments, and QR codes affecting NBFC digital lending operations.",
-        "confidence": 0.9
+        "applies_to_nbfc": "no",
+        "why": "This consolidated direction applies to payment system operators and participants, imposing no obligations on retail lending NBFCs.",
+        "confidence": 0.95
       },
       "adjust": [],
-      "disagreement": {
-        "rule": 2,
-        "ai": 65,
-        "gap": 63
-      },
-      "explainer": {
-        "id": 13808,
-        "what_changed": "The Reserve Bank of India has consolidated miscellaneous circulars pertaining to payment systems into a single set of master directions, covering QR codes, geo-tagging, offline payments, accessibility for persons with disabilities, fraud reporting, AePS touchpoint due diligence, NETC, UPI credit lines, cross-border payments, and exclusivity arrangements.",
-        "applies_to": "The provisions of these Directions shall be applicable to payment system providers and system participants.",
-        "effective_date": "These Directions shall be called the “Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026” and shall be effective immediately from the date of issuance.",
-        "actions": [
-          {
-            "team": "Compliance",
-            "action": "Ensure no new proprietary QR codes are launched for any payment transaction.",
-            "para": "4.1",
-            "deadline": "not stated"
-          },
-          {
-            "team": "IT",
-            "action": "Capture and maintain geographical coordinates for all payment touch points, maintaining a registry with merchant and payment acceptance infrastructure details.",
-            "para": "5.2",
-            "deadline": "not stated"
-          },
-          {
-            "team": "IT",
-            "action": "Report information on payment touch points to the Reserve Bank through CIMS as per prescribed templates, reporting additional touch points and updates within seven calendar days from operationalisation or modification.",
-            "para": "5.5",
-            "deadline": "not stated"
-          },
-          {
-            "team": "Product",
-            "action": "Comply with requirements for small value digital payments in offline mode if offering such solutions, ensuring proximity mode only, optional AFA, transaction limits of ₹500 per transaction and ₹2,000 total limit (or ₹1,000 and ₹5,000 for UPI Lite), customer consent, and sending transaction alerts.",
-            "para": "6.1",
-            "deadline": "not stated"
-          },
-          {
-            "team": "Product",
-            "action": "Review payment systems and devices in terms of accessibility to Persons with Disabilities and carry out necessary modifications based on Accessibility Standards issued by the Ministry of Finance and Supreme Court Directives.",
-            "para": "7.1",
-            "deadline": "not stated"
-          },
-          {
-            "team": "Compliance",
-            "action": "Report all payment frauds, including attempted incidents irrespective of value, through DAKSH within 7 calendar days from date of reporting by customer or date of detection.",
-            "para": "8.2",
-            "deadline": "not stated"
-          },
-          {
-            "team": "Credit",
-            "action": "Carry out due diligence of all AePS touchpoint operators before onboarding them, adopt periodic KYC updation, and conduct KYC if an ATO has remained inactive for a continuous period of three months.",
-            "para": "9.1",
-            "deadline": "not stated"
-          },
-          {
-            "team": "IT",
-            "action": "Monitor activities of ATOs through transaction monitoring systems on an ongoing basis, set operational parameters based on risk profile, and put in place adequate system level controls for technological integrations like APIs.",
-            "para": "9.3",
-            "deadline": "not stated"
-          },
-          {
-            "team": "Product",
-            "action": "Permit all authorised payment systems and instruments (non-bank PPIs, cards, and UPI) for linking with FASTags for various types of payments.",
-            "para": "10.1",
-            "deadline": "not stated"
-          },
-          {
-            "team": "Compliance",
-            "action": "Ensure no existing, new, or renewed agreements contain 'exclusivity' clauses restricting agents or sub-agents from entering into agency relationships with other overseas entities operating in-bound cross border money transfer services.",
-            "para": "13.4",
-            "deadline": "not stated"
-          }
-        ],
-        "supersedes": [
-          "DPSS.CO.PD. 591/02.27.001/2010-2011",
-          "DPSS.CO.PD No.1227/02.31.001/2019-20",
-          "DPSS.CO.PD.No.497/02.14.003/2020-21",
-          "CO.DPSS.POLC.No.S1264/02-14-003/2021-2022",
-          "CO.DPSS.OVRST.No.S1738/06-08-018/2021-2022",
-          "CO.DPSS.OVRST.No.S1619/06-08-005/2022-2023",
-          "CO.DPSS.POLC.No.S-567/02-23-001/2023-2024",
-          "CO.DPSS.POLC.No.S-708/02-12-004/2024-25",
-          "CO.DPSS.POLC.No.S339/02-01-001/2025-2026",
-          "CO.DPSS.ID.No.S20/06-08-017/2026-2027"
-        ],
-        "open_questions": [
-          "What is the exact timeline for the commencement of reporting touch point data in CIMS, as it is to be communicated by the Reserve Bank in due course?"
-        ]
-      }
+      "disagreement": null,
+      "explainer": null
     },
     {
       "id": 13807,
@@ -173,25 +89,20 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.6,
-      "final": 65,
-      "band": "act",
+      "final": 20,
+      "band": "low",
       "scoredBy": "ai",
       "llm": {
-        "score": 65,
+        "score": 20,
         "tags": [
-          "digital_lending",
           "payments_mandates"
         ],
-        "applies_to_nbfc": "yes",
-        "why": "Consolidates rules on digital payment turnaround times, customer compensation, and dispute resolution for non-banks.",
+        "applies_to_nbfc": "no",
+        "why": "These consolidated directions apply to payment system operators and participants under the PSS Act, imposing no direct obligations on retail lending NBFCs.",
         "confidence": 0.95
       },
       "adjust": [],
-      "disagreement": {
-        "rule": 2,
-        "ai": 65,
-        "gap": 63
-      },
+      "disagreement": null,
       "explainer": null
     },
     {
@@ -212,17 +123,17 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.6,
-      "final": 0,
+      "final": 5,
       "band": "none",
       "scoredBy": "ai",
       "llm": {
-        "score": 0,
+        "score": 5,
         "tags": [
-          "other"
+          "payments_mandates"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular establishes operational governance directions for payment system operators and does not apply to NBFCs.",
-        "confidence": 1
+        "why": "These directions apply exclusively to payment system operators and providers, placing no compliance obligations on retail lending NBFCs.",
+        "confidence": 0.95
       },
       "adjust": [],
       "disagreement": null,
@@ -255,7 +166,7 @@
           "other"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to Asset Reconstruction Companies (ARCs), not retail NBFCs.",
+        "why": "This circular applies exclusively to Asset Reconstruction Companies regarding their compliance and internal audit functions, so it does not bind NBFCs.",
         "confidence": 1
       },
       "adjust": [],
@@ -280,17 +191,17 @@
       "topic": "credit_reporting",
       "weight": 40,
       "severity": 1.3,
-      "final": 0,
-      "band": "none",
+      "final": 30,
+      "band": "look",
       "scoredBy": "ai",
       "llm": {
-        "score": 0,
+        "score": 30,
         "tags": [
-          "other"
+          "credit_reporting"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular amends directions exclusively for Credit Information Companies (CICs) and does not apply to NBFCs.",
-        "confidence": 1
+        "why": "This circular establishes compliance and internal audit framework requirements specifically for Credit Information Companies.",
+        "confidence": 0.95
       },
       "adjust": [],
       "disagreement": null,
@@ -323,7 +234,7 @@
           "nbfc_prudential"
         ],
         "applies_to_nbfc": "yes",
-        "why": "This circular amends governance and control function norms for NBFCs, falling under medium priority prudential and internal control requirements.",
+        "why": "RBI issued amended governance directions for NBFCs, consolidating rules on compliance, risk management, internal audit functions, and mandatory Risk-Based Internal Audit frameworks.",
         "confidence": 0.95
       },
       "adjust": [],
@@ -361,7 +272,7 @@
           "other"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to rural co-operative banks and contains no governance or compliance obligations for NBFCs.",
+        "why": "This circular amends governance and control function directions specifically for Rural Co-operative Banks and does not apply to NBFCs.",
         "confidence": 1
       },
       "adjust": [],
@@ -395,7 +306,7 @@
           "other"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular amends governance and control functions specifically for Urban Co-operative Banks and does not apply to NBFCs.",
+        "why": "This circular amends governance and control function guidelines specifically for Urban Co-operative Banks and does not apply to NBFCs.",
         "confidence": 1
       },
       "adjust": [],
@@ -426,11 +337,10 @@
       "llm": {
         "score": 0,
         "tags": [
-          "nbfc_prudential",
           "other"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to All India Financial Institutions (AIFIs) and does not bind NBFCs.",
+        "why": "This circular sets governance and control function requirements specifically for All India Financial Institutions (AIFIs) and does not apply to NBFCs.",
         "confidence": 1
       },
       "adjust": [],
@@ -464,7 +374,7 @@
           "other"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to Regional Rural Banks and does not bind NBFCs.",
+        "why": "This circular amends governance and control function requirements specifically for Regional Rural Banks and does not apply to NBFCs.",
         "confidence": 1
       },
       "adjust": [],
@@ -495,10 +405,10 @@
       "llm": {
         "score": 0,
         "tags": [
-          "nbfc_prudential"
+          "other"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to Local Area Banks and does not bind NBFCs.",
+        "why": "This circular amends governance and control function requirements specifically for Local Area Banks and does not apply to NBFCs.",
         "confidence": 1
       },
       "adjust": [],
@@ -523,18 +433,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to payments banks, setting governance rules for their control functions and risk management.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -566,7 +468,7 @@
           "other"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular amends governance directions specifically for small finance banks and does not apply to non-banking financial companies.",
+        "why": "This circular applies exclusively to Small Finance Banks regarding governance and control functions, imposing no requirements on NBFCs.",
         "confidence": 1
       },
       "adjust": [],
@@ -600,7 +502,7 @@
           "other"
         ],
         "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to commercial banks regarding internal governance and control functions, not NBFCs.",
+        "why": "This circular amends governance and control function requirements specifically for commercial banks and does not apply to NBFCs.",
         "confidence": 1
       },
       "adjust": [],
@@ -625,18 +527,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.6,
-      "final": 0,
+      "final": 2,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular sets secondary market transaction directions for government securities, which do not apply to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -659,18 +553,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular specifically amends branch authorisation and Business Correspondent guidelines for Rural Co-operative Banks and does not apply to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -693,18 +579,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular specifically amends branch authorization and business correspondent rules for Urban Co-operative Banks and does not apply to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -727,19 +605,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "collections_recovery",
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies specifically to Regional Rural Banks regarding branch authorization and business correspondents, not NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -762,19 +631,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "collections_recovery",
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to Local Area Banks regarding branch authorization and business correspondents, not NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -797,18 +657,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular specifically amends branch authorization and business correspondent rules for payments banks, which do not apply to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -831,19 +683,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "collections_recovery",
-          "digital_lending"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to small finance banks regarding branch authorization and business correspondents, thus holding no relevance for NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -866,19 +709,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "collections_recovery",
-          "it_outsourcing_data"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to commercial banks regarding branch authorisation and business correspondents, so it does not bind NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -901,18 +735,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies only to Authorised Dealer Category-I banks regarding FCNR deposits and is not relevant to retail NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -935,18 +761,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 0.7,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to rural co-operative banks regarding concentration risk management and has no relevance to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -969,18 +787,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to rural co-operative banks regarding housing loan credit facilities and has no relevance to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1003,18 +813,10 @@
       "topic": "nbfc_prudential",
       "weight": 30,
       "severity": 1.6,
-      "final": 0,
+      "final": 5,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to Rural Co-operative Banks and contains no binding obligations for retail lending NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1037,19 +839,10 @@
       "topic": "ai_governance",
       "weight": 35,
       "severity": 1,
-      "final": 45,
+      "final": 35,
       "band": "look",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 45,
-        "tags": [
-          "ai_governance",
-          "it_outsourcing_data"
-        ],
-        "applies_to_nbfc": "yes",
-        "why": "This circular issues high-level, principles-based guidance on responsible artificial intelligence adoption for financial sector entities.",
-        "confidence": 0.9
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1072,18 +865,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular reassigns lead bank responsibilities for a specific district and does not apply to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1106,18 +891,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This regulation updates Foreign Exchange Management rules regarding debt instruments for non-residents and does not apply to NBFC retail lending operations.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1140,18 +917,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.6,
-      "final": 0,
+      "final": 2,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular sets directions for non-resident investment in debt instruments under FEMA and does not apply to retail NBFC operations.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1174,18 +943,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.6,
-      "final": 0,
+      "final": 2,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular governs foreign investments in debt instruments by non-residents and applies specifically to authorised persons, not retail NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1208,18 +969,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "nbfc_prudential"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to banks regarding CRR and SLR shortfalls and carries no relevance for NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1242,18 +995,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies only to primary dealers and does not affect NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1276,18 +1021,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular announces changes to the LAF repo rate and is not relevant to NBFC retail lending operations.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1310,18 +1047,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular sets licensing guidelines for small finance banks transitioning to universal banks and does not apply to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1344,18 +1073,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies only to authorised dealers regarding foreign exchange risk reserves and does not bind retail NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1378,18 +1099,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "These guidelines apply exclusively to urban co-operative banks and credit societies seeking banking licenses, not to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1412,18 +1125,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 0.7,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to urban co-operative banks regarding their licensing and classification, and is not relevant to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1446,18 +1151,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies only to Authorised Persons under FEMA regarding money changing activities and does not affect domestic retail NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -1480,24 +1177,12 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.6,
-      "final": 35,
-      "band": "look",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 35,
-        "tags": [
-          "nbfc_prudential"
-        ],
-        "applies_to_nbfc": "yes",
-        "why": "This circular establishes updated prudential directions and borrowing limits for NBFC participation in call, notice and term money markets.",
-        "confidence": 0.95
-      },
+      "final": 2,
+      "band": "none",
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
-      "disagreement": {
-        "rule": 2,
-        "ai": 35,
-        "gap": 33
-      },
+      "disagreement": null,
       "explainer": null
     }
   ]

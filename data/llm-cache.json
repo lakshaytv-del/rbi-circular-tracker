@@ -630,15 +630,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to commercial banks regarding internal governance and control functions, not NBFCs.",
+   "why": "This circular amends governance and control function requirements specifically for commercial banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "3181eaa22a3cc0b6",
+  "text_hash": "6dbb384fc20a6f7a",
   "text_source": "page",
-  "scored_at": "2026-12-27T08:55:22.973Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13796": {
   "llm": {
@@ -647,15 +647,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular amends governance directions specifically for small finance banks and does not apply to non-banking financial companies.",
+   "why": "This circular applies exclusively to Small Finance Banks regarding governance and control functions, imposing no requirements on NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "598c26fa4f875e6d",
+  "text_hash": "46be0a72f5f741da",
   "text_source": "page",
-  "scored_at": "2026-12-27T08:55:22.973Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13797": {
   "llm": {
@@ -678,18 +678,18 @@
   "llm": {
    "score": 0,
    "tags": [
-    "nbfc_prudential"
+    "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to Local Area Banks and does not bind NBFCs.",
+   "why": "This circular amends governance and control function requirements specifically for Local Area Banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "c3124d63052d37c1",
+  "text_hash": "9bc9ddb2cee10651",
   "text_source": "page",
-  "scored_at": "2026-12-27T08:55:22.973Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13799": {
   "llm": {
@@ -698,33 +698,32 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to Regional Rural Banks and does not bind NBFCs.",
+   "why": "This circular amends governance and control function requirements specifically for Regional Rural Banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
   "text_hash": "7c6cc503536c2647",
   "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13800": {
   "llm": {
    "score": 0,
    "tags": [
-    "nbfc_prudential",
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to All India Financial Institutions (AIFIs) and does not bind NBFCs.",
+   "why": "This circular sets governance and control function requirements specifically for All India Financial Institutions (AIFIs) and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
   "text_hash": "b46d2b8bc1795d91",
   "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13801": {
   "llm": {
@@ -733,15 +732,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular amends governance and control functions specifically for Urban Co-operative Banks and does not apply to NBFCs.",
+   "why": "This circular amends governance and control function guidelines specifically for Urban Co-operative Banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
   "text_hash": "708cc638cebc2972",
   "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13802": {
   "llm": {
@@ -750,15 +749,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to rural co-operative banks and contains no governance or compliance obligations for NBFCs.",
+   "why": "This circular amends governance and control function directions specifically for Rural Co-operative Banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
   "text_hash": "d28f80a474c12764",
   "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13803": {
   "llm": {
@@ -767,32 +766,32 @@
     "nbfc_prudential"
    ],
    "applies_to_nbfc": "yes",
-   "why": "This circular amends governance and control function norms for NBFCs, falling under medium priority prudential and internal control requirements.",
+   "why": "RBI issued amended governance directions for NBFCs, consolidating rules on compliance, risk management, internal audit functions, and mandatory Risk-Based Internal Audit frameworks.",
    "confidence": 0.95
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
   "text_hash": "ac0bf31dc468585f",
   "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13804": {
   "llm": {
-   "score": 0,
+   "score": 30,
    "tags": [
-    "other"
+    "credit_reporting"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular amends directions exclusively for Credit Information Companies (CICs) and does not apply to NBFCs.",
-   "confidence": 1
+   "why": "This circular establishes compliance and internal audit framework requirements specifically for Credit Information Companies.",
+   "confidence": 0.95
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
   "text_hash": "4d214634b1c162b0",
   "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13805": {
   "llm": {
@@ -801,157 +800,65 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to Asset Reconstruction Companies (ARCs), not retail NBFCs.",
+   "why": "This circular applies exclusively to Asset Reconstruction Companies regarding their compliance and internal audit functions, so it does not bind NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
   "text_hash": "4e993828189194e8",
   "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13806": {
   "llm": {
-   "score": 0,
+   "score": 5,
    "tags": [
-    "other"
-   ],
-   "applies_to_nbfc": "no",
-   "why": "This circular establishes operational governance directions for payment system operators and does not apply to NBFCs.",
-   "confidence": 1
-  },
-  "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
-  "prompt_version": "score-v1",
-  "text_hash": "8a5c2bcd6120f1b5",
-  "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z"
- },
- "13807": {
-  "llm": {
-   "score": 65,
-   "tags": [
-    "digital_lending",
     "payments_mandates"
    ],
-   "applies_to_nbfc": "yes",
-   "why": "Consolidates rules on digital payment turnaround times, customer compensation, and dispute resolution for non-banks.",
+   "applies_to_nbfc": "no",
+   "why": "These directions apply exclusively to payment system operators and providers, placing no compliance obligations on retail lending NBFCs.",
    "confidence": 0.95
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "8a5c2bcd6120f1b5",
+  "text_source": "feed",
+  "scored_at": "2026-12-28T09:53:16.972Z"
+ },
+ "13807": {
+  "llm": {
+   "score": 20,
+   "tags": [
+    "payments_mandates"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "These consolidated directions apply to payment system operators and participants under the PSS Act, imposing no direct obligations on retail lending NBFCs.",
+   "confidence": 0.95
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
   "text_hash": "aacbaaefb8b3ed24",
   "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z",
-  "explainer": null,
-  "explain_model": "gemini-3.5-flash-lite",
-  "explain_prompt_version": "explain-v1",
-  "explained_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  },
  "13808": {
   "llm": {
-   "score": 65,
+   "score": 15,
    "tags": [
-    "digital_lending",
     "payments_mandates"
    ],
-   "applies_to_nbfc": "yes",
-   "why": "This master direction consolidates rules on payment systems, offline digital payments, and QR codes affecting NBFC digital lending operations.",
-   "confidence": 0.9
+   "applies_to_nbfc": "no",
+   "why": "This consolidated direction applies to payment system operators and participants, imposing no obligations on retail lending NBFCs.",
+   "confidence": 0.95
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
   "text_hash": "5fa77745646a17ff",
   "text_source": "feed",
-  "scored_at": "2026-12-26T08:44:01.200Z",
-  "explainer": {
-   "id": 13808,
-   "what_changed": "The Reserve Bank of India has consolidated miscellaneous circulars pertaining to payment systems into a single set of master directions, covering QR codes, geo-tagging, offline payments, accessibility for persons with disabilities, fraud reporting, AePS touchpoint due diligence, NETC, UPI credit lines, cross-border payments, and exclusivity arrangements.",
-   "applies_to": "The provisions of these Directions shall be applicable to payment system providers and system participants.",
-   "effective_date": "These Directions shall be called the “Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026” and shall be effective immediately from the date of issuance.",
-   "actions": [
-    {
-     "team": "Compliance",
-     "action": "Ensure no new proprietary QR codes are launched for any payment transaction.",
-     "para": "4.1",
-     "deadline": "not stated"
-    },
-    {
-     "team": "IT",
-     "action": "Capture and maintain geographical coordinates for all payment touch points, maintaining a registry with merchant and payment acceptance infrastructure details.",
-     "para": "5.2",
-     "deadline": "not stated"
-    },
-    {
-     "team": "IT",
-     "action": "Report information on payment touch points to the Reserve Bank through CIMS as per prescribed templates, reporting additional touch points and updates within seven calendar days from operationalisation or modification.",
-     "para": "5.5",
-     "deadline": "not stated"
-    },
-    {
-     "team": "Product",
-     "action": "Comply with requirements for small value digital payments in offline mode if offering such solutions, ensuring proximity mode only, optional AFA, transaction limits of ₹500 per transaction and ₹2,000 total limit (or ₹1,000 and ₹5,000 for UPI Lite), customer consent, and sending transaction alerts.",
-     "para": "6.1",
-     "deadline": "not stated"
-    },
-    {
-     "team": "Product",
-     "action": "Review payment systems and devices in terms of accessibility to Persons with Disabilities and carry out necessary modifications based on Accessibility Standards issued by the Ministry of Finance and Supreme Court Directives.",
-     "para": "7.1",
-     "deadline": "not stated"
-    },
-    {
-     "team": "Compliance",
-     "action": "Report all payment frauds, including attempted incidents irrespective of value, through DAKSH within 7 calendar days from date of reporting by customer or date of detection.",
-     "para": "8.2",
-     "deadline": "not stated"
-    },
-    {
-     "team": "Credit",
-     "action": "Carry out due diligence of all AePS touchpoint operators before onboarding them, adopt periodic KYC updation, and conduct KYC if an ATO has remained inactive for a continuous period of three months.",
-     "para": "9.1",
-     "deadline": "not stated"
-    },
-    {
-     "team": "IT",
-     "action": "Monitor activities of ATOs through transaction monitoring systems on an ongoing basis, set operational parameters based on risk profile, and put in place adequate system level controls for technological integrations like APIs.",
-     "para": "9.3",
-     "deadline": "not stated"
-    },
-    {
-     "team": "Product",
-     "action": "Permit all authorised payment systems and instruments (non-bank PPIs, cards, and UPI) for linking with FASTags for various types of payments.",
-     "para": "10.1",
-     "deadline": "not stated"
-    },
-    {
-     "team": "Compliance",
-     "action": "Ensure no existing, new, or renewed agreements contain 'exclusivity' clauses restricting agents or sub-agents from entering into agency relationships with other overseas entities operating in-bound cross border money transfer services.",
-     "para": "13.4",
-     "deadline": "not stated"
-    }
-   ],
-   "supersedes": [
-    "DPSS.CO.PD. 591/02.27.001/2010-2011",
-    "DPSS.CO.PD No.1227/02.31.001/2019-20",
-    "DPSS.CO.PD.No.497/02.14.003/2020-21",
-    "CO.DPSS.POLC.No.S1264/02-14-003/2021-2022",
-    "CO.DPSS.OVRST.No.S1738/06-08-018/2021-2022",
-    "CO.DPSS.OVRST.No.S1619/06-08-005/2022-2023",
-    "CO.DPSS.POLC.No.S-567/02-23-001/2023-2024",
-    "CO.DPSS.POLC.No.S-708/02-12-004/2024-25",
-    "CO.DPSS.POLC.No.S339/02-01-001/2025-2026",
-    "CO.DPSS.ID.No.S20/06-08-017/2026-2027"
-   ],
-   "open_questions": [
-    "What is the exact timeline for the commencement of reporting touch point data in CIMS, as it is to be communicated by the Reserve Bank in due course?"
-   ]
-  },
-  "explain_model": "gemini-3.5-flash-lite",
-  "explain_prompt_version": "explain-v1",
-  "explained_at": "2026-12-26T08:44:01.200Z"
+  "scored_at": "2026-12-28T09:53:16.972Z"
  }
 }
