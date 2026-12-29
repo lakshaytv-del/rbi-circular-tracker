@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T10:04:40.557Z",
-  "today": "2026-12-28",
-  "cutoff": "2026-11-29",
+  "generatedAt": "2026-12-29T09:45:32.387Z",
+  "today": "2026-12-29",
+  "cutoff": "2026-11-30",
   "days": 30,
   "threshold": 60,
   "ai": {
@@ -10,17 +10,18 @@
     "model": "gemini-3.5-flash",
     "on": true,
     "stats": {
-      "scored": 13,
-      "cached": 0,
+      "scored": 0,
+      "cached": 10,
       "explained": 0,
-      "failed": 1,
+      "failed": 5,
       "skipped": 26,
       "quotaHit": true,
-      "inputTokens": 68141,
-      "outputTokens": 9351
+      "inputTokens": 0,
+      "outputTokens": 0
     }
   },
   "feedIds": [
+    13809,
     13808,
     13807,
     13806,
@@ -29,14 +30,43 @@
     13803,
     13802,
     13801,
-    13800,
-    13799
+    13800
   ],
   "log": [
+    "gemini: could not score 13809: Gemini HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "gemini: could not score 13798: Gemini HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
     "gemini: could not score 13797: Gemini HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "gemini: could not score 13796: Gemini HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "gemini: could not score 13795: Gemini HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
     "gemini: Gemini free daily quota used up: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h. No more calls this run; the rest use rules and are scored on a later run."
   ],
   "circulars": [
+    {
+      "id": 13809,
+      "title": "Customer Service by Authorised Persons – Cross-border Transactions",
+      "ref": "RBI/2026-27/350",
+      "date": "2026-12-29",
+      "published": "2026-12-29",
+      "addressee": "To All Authorised Persons",
+      "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13809&Mode=0",
+      "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTI3503EA23F08B6BC429FB31034542EBB00FB.PDF",
+      "source": "feed",
+      "score": 6,
+      "alert": false,
+      "hardRule": false,
+      "gate": 0.1,
+      "gateSource": "addressee",
+      "topic": "fair_practices",
+      "weight": 55,
+      "severity": 1,
+      "final": 6,
+      "band": "none",
+      "scoredBy": "rules",
+      "llm": null,
+      "adjust": [],
+      "disagreement": null,
+      "explainer": null
+    },
     {
       "id": 13808,
       "title": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026",
@@ -356,7 +386,7 @@
       "addressee": null,
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13799&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT34325C705544EE347A8B33E9027A896B9CC.PDF",
-      "source": "feed",
+      "source": "listing",
       "score": 1,
       "alert": false,
       "hardRule": false,
@@ -399,18 +429,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular amends governance and control function requirements specifically for Local Area Banks and does not apply to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -459,18 +481,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular applies exclusively to Small Finance Banks regarding governance and control functions, imposing no requirements on NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -493,18 +507,10 @@
       "topic": "other",
       "weight": 10,
       "severity": 1.3,
-      "final": 0,
+      "final": 1,
       "band": "none",
-      "scoredBy": "ai",
-      "llm": {
-        "score": 0,
-        "tags": [
-          "other"
-        ],
-        "applies_to_nbfc": "no",
-        "why": "This circular amends governance and control function requirements specifically for commercial banks and does not apply to NBFCs.",
-        "confidence": 1
-      },
+      "scoredBy": "rules",
+      "llm": null,
       "adjust": [],
       "disagreement": null,
       "explainer": null
@@ -908,7 +914,7 @@
       "addressee": null,
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13779&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/481MD0412202608B5237576CB42A1B20F7B2EAD66F3F0.PDF",
-      "source": "listing",
+      "source": "by-id",
       "score": 2,
       "alert": false,
       "hardRule": false,
@@ -934,7 +940,7 @@
       "addressee": "To, All Authorised Persons",
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13778&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT325D84D5ADBC17A44FFB0615FF4731BD2DF.PDF",
-      "source": "listing",
+      "source": "by-id",
       "score": 2,
       "alert": false,
       "hardRule": false,
@@ -960,7 +966,7 @@
       "addressee": "All banks,",
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13777&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT324A4E0A99BE8F2472B8C90FF984DAF6B59.PDF",
-      "source": "listing",
+      "source": "by-id",
       "score": 1,
       "alert": false,
       "hardRule": false,
@@ -986,7 +992,7 @@
       "addressee": "All Primary Dealers,",
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13776&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT32366A794858143490B99E794EA3D85A239.PDF",
-      "source": "listing",
+      "source": "by-id",
       "score": 1,
       "alert": false,
       "hardRule": false,
@@ -1012,7 +1018,7 @@
       "addressee": "All Liquidity Adjustment Facility (LAF) participants",
       "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13775&Mode=0",
       "pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NT322F91B07DBE0674CE7966FC8FB121BC8ED.PDF",
-      "source": "listing",
+      "source": "by-id",
       "score": 1,
       "alert": false,
       "hardRule": false,
