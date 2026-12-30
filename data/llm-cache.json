@@ -613,15 +613,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular sets secondary market transaction directions for government securities, which do not apply to NBFCs.",
+   "why": "This circular regulates secondary market transactions in government securities, which is out of scope for a retail lending NBFC.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "99c5c46512de05b3",
+  "text_hash": "b99037ce88f79c36",
   "text_source": "page",
-  "scored_at": "2026-12-27T08:55:22.973Z"
+  "scored_at": "2026-12-30T09:26:00.053Z"
  },
  "13795": {
   "llm": {
@@ -630,15 +630,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular amends governance and control function requirements specifically for commercial banks and does not apply to NBFCs.",
+   "why": "This circular applies exclusively to commercial banks regarding governance and control functions, imposing no direct obligations on NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "6dbb384fc20a6f7a",
+  "text_hash": "2770c31e5156cb3f",
   "text_source": "page",
-  "scored_at": "2026-12-28T09:53:16.972Z"
+  "scored_at": "2026-12-30T09:26:00.053Z"
  },
  "13796": {
   "llm": {
@@ -647,15 +647,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to Small Finance Banks regarding governance and control functions, imposing no requirements on NBFCs.",
+   "why": "This circular applies exclusively to Small Finance Banks regarding control functions governance and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "46be0a72f5f741da",
+  "text_hash": "ce38a25d50492392",
   "text_source": "page",
-  "scored_at": "2026-12-28T09:53:16.972Z"
+  "scored_at": "2026-12-30T09:26:00.053Z"
  },
  "13797": {
   "llm": {
@@ -664,15 +664,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular applies exclusively to payments banks, setting governance rules for their control functions and risk management.",
+   "why": "This circular amends governance and control function directions specifically for Payments Banks and does not apply to retail lending NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "615c90a5b9987353",
+  "text_hash": "a3d01f8f2af5dd58",
   "text_source": "page",
-  "scored_at": "2026-12-27T08:55:22.973Z"
+  "scored_at": "2026-12-30T09:26:00.053Z"
  },
  "13798": {
   "llm": {
@@ -681,15 +681,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular amends governance and control function requirements specifically for Local Area Banks and does not apply to NBFCs.",
+   "why": "This circular amends governance directions specifically for Local Area Banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "9bc9ddb2cee10651",
+  "text_hash": "c7322f47af0f80a5",
   "text_source": "page",
-  "scored_at": "2026-12-28T09:53:16.972Z"
+  "scored_at": "2026-12-30T09:26:00.053Z"
  },
  "13799": {
   "llm": {
@@ -860,5 +860,175 @@
   "text_hash": "5fa77745646a17ff",
   "text_source": "feed",
   "scored_at": "2026-12-28T09:53:16.972Z"
+ },
+ "13809": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies to Authorised Persons under FEMA regarding cross-border foreign exchange transactions, which is out of scope for the NBFC.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "3cc114be1f806c28",
+  "text_source": "feed",
+  "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13810": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to commercial banks trading on the India International Bullion Exchange and does not affect retail lending NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "1f8abc422e1bf040",
+  "text_source": "pdf",
+  "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13811": {
+  "llm": {
+   "score": 15,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "yes",
+   "why": "This circular consolidates guidelines on government-sponsored credit schemes primarily relevant to banks and rural lending, creating no direct obligations for retail NBFCs.",
+   "confidence": 0.9
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "f0bb527cc47cd24e",
+  "text_source": "feed",
+  "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13812": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies specifically to commercial banks regarding digital banking channels authorisation and does not apply to NBFCs.",
+   "confidence": 0.95
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "38134d1092eb7cb4",
+  "text_source": "feed",
+  "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13813": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to Small Finance Banks regarding digital banking channels and does not impose any obligations on NBFCs.",
+   "confidence": 0.98
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "8e7940a705d4349d",
+  "text_source": "feed",
+  "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13814": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies specifically to Payments Banks regarding digital banking channels authorization and does not apply to NBFCs.",
+   "confidence": 0.98
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "3894df03c7c47384",
+  "text_source": "feed",
+  "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13815": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies specifically to Local Area Banks regarding digital banking channels authorisation and does not apply to NBFCs.",
+   "confidence": 0.98
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "e017e157c5e59a1d",
+  "text_source": "feed",
+  "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13816": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular amends digital banking channel authorisation guidelines specifically for Regional Rural Banks and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "457636581106fcdd",
+  "text_source": "feed",
+  "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13817": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies exclusively to Urban Co-operative Banks regarding digital banking channel authorisations and technology risk frameworks.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "0359cb536b6d9003",
+  "text_source": "feed",
+  "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13818": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular applies specifically to Rural Co-operative Banks regarding digital banking channels authorisation and does not apply to NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "1127f229b2b81146",
+  "text_source": "feed",
+  "scored_at": "2026-12-30T09:26:00.053Z"
  }
 }
