@@ -613,15 +613,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular regulates secondary market transactions in government securities, which is out of scope for a retail lending NBFC.",
+   "why": "This circular specifies directions for secondary market transactions in government securities, which is out of scope for a retail lending NBFC.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "b99037ce88f79c36",
+  "text_hash": "edcdbbc53a34cc58",
   "text_source": "page",
-  "scored_at": "2026-12-30T09:26:00.053Z"
+  "scored_at": "2026-12-31T09:31:23.283Z"
  },
  "13795": {
   "llm": {
@@ -664,15 +664,15 @@
     "other"
    ],
    "applies_to_nbfc": "no",
-   "why": "This circular amends governance and control function directions specifically for Payments Banks and does not apply to retail lending NBFCs.",
+   "why": "This circular prescribes governance and internal control function directions specifically for Payments Banks and does not apply to NBFCs.",
    "confidence": 1
   },
   "provider": "gemini",
   "model": "gemini-3.5-flash",
   "prompt_version": "score-v1",
-  "text_hash": "a3d01f8f2af5dd58",
+  "text_hash": "96815c194864582d",
   "text_source": "page",
-  "scored_at": "2026-12-30T09:26:00.053Z"
+  "scored_at": "2026-12-31T09:31:23.283Z"
  },
  "13798": {
   "llm": {
@@ -1030,5 +1030,22 @@
   "text_hash": "1127f229b2b81146",
   "text_source": "feed",
   "scored_at": "2026-12-30T09:26:00.053Z"
+ },
+ "13819": {
+  "llm": {
+   "score": 0,
+   "tags": [
+    "other"
+   ],
+   "applies_to_nbfc": "no",
+   "why": "This circular relates to FEMA legacy FC-GPR filings and applies to Authorised Dealer Banks, which is out of scope for retail lending NBFCs.",
+   "confidence": 1
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "prompt_version": "score-v1",
+  "text_hash": "4a5f0c9e3e092816",
+  "text_source": "feed",
+  "scored_at": "2026-12-31T09:31:23.283Z"
  }
 }
