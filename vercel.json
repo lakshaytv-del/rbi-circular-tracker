@@ -8,6 +8,10 @@
     "api/explain.mjs": {
       "maxDuration": 60,
       "includeFiles": "{config,prompts,providers,data}/**"
+    },
+    "api/ask.mjs": {
+      "maxDuration": 30,
+      "includeFiles": "config/**"
     }
   },
   "headers": [

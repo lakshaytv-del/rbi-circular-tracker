@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Daily tracker of RBI circulars, scored for relevance to NBFC lenders.",
   "scripts": {
-    "test": "node --test radar.test.mjs notify.test.mjs llm.test.mjs explainer.test.mjs pdf.test.mjs backtest.test.mjs",
+    "test": "node --test radar.test.mjs notify.test.mjs llm.test.mjs explainer.test.mjs pdf.test.mjs backtest.test.mjs ask.test.mjs",
     "backtest": "node backtest.mjs",
     "dry-run": "node dry-run.mjs",
     "refresh": "node tracker.mjs",
